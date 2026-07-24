@@ -4,6 +4,7 @@
 
 ## Posts
 
+- [The Generator Was the Wrong Instinct](https://consciousagency.io/posts/the-generator-was-the-wrong-instinct.md): A slide generator that had worked for two years broke the moment I pointed it at an editable file, and why editability quietly turns a quality problem into a verification problem.
 - [Proof Is a Technology](https://consciousagency.io/posts/proof-is-a-technology.md): Babylon verified by application, the Greeks verified the inference. 2,500 years later, that fork decides how much you can trust an unsupervised AI agent.
 - [Notation Is Compute](https://consciousagency.io/posts/notation-is-compute.md): Multiplication in Roman numerals was expert work; in place-value it's a child's procedure. What Brahmagupta and al-Khwarizmi knew about spec design.
 - [When Physics Was the Test Suite](https://consciousagency.io/posts/when-physics-was-the-test-suite.md): Calculus ran 150 years on undefined foundations and nothing collapsed. The reason is the oldest test-coverage story in engineering.
