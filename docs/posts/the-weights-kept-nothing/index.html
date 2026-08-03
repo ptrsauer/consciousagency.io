@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weights Kept Nothing · Conscious Agency</title>
+<meta name="description" content="I trained a small language model on 97,437 chunks of my own notes. It answered zero of 131 questions correctly. The real fix turned out to be a search index bug.">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="Conscious Agency" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Weights Kept Nothing",
+  "datePublished": "2026-08-03",
+  "author": {"@type": "Person", "name": "Peter Sauer"},
+  "url": "https://consciousagency.io/posts/the-weights-kept-nothing/"
+}
+</script>
+
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="/">Conscious Agency</a>
+  <nav><a href="/about/">About</a> <a href="/feed.xml">RSS</a></nav>
+</header>
+<main>
+
+<article>
+  <header>
+    <h1>The Weights Kept Nothing</h1>
+    <p class="post-meta">
+      <time datetime="2026-08-03">August 03, 2026</time>
+      · <a href="/posts/the-weights-kept-nothing.md">markdown version</a>
+    </p>
+  </header>
+  <p>I trained a small language model on my entire personal knowledge base. 8,281 files, 97,437 chunks, a night of pipeline work. Then I asked it 131 questions whose answers were certainly in my notes, and it answered exactly zero of them correctly. Not one. Even a second model judging semantic equivalence agreed: zero.</p>
+<p>I count this as the cleanest result I have gotten from an experiment in a long time, and the reason is the surprise that came after it.</p>
+<h2>Why I built an oracle</h2>
+<p>Every inference starts from zero. A model has no memory of the conversation it had yesterday and no memory of the notes I have been writing for years. Tools help. I keep a search index over my notes, my agents consult it, and it works well enough that I stopped noticing it. But retrieval is work. Every answer means a query, a rank, a rerank, context assembled by hand. It felt like the model was reading my notes over my shoulder instead of knowing them.</p>
+<p>So the idea: train a small model on the whole corpus until the facts live in the weights. An oracle. No search step, no context assembly, just a question and an answer from memory. The literature warned me this does not work. A documented experiment with the same design reached 7 percent accuracy where retrieval-based memory reached more than 40 percent [1]. I ran mine anyway. Experiments exist to test what you doubt, and the setup was cheap: a local two-billion-parameter model, LoRA adapters, one evening of pipeline code, my own Mac as the training machine.</p>
+<h2>The setup was stricter than the training</h2>
+<p>I wrote 150 test questions first, before any training, and froze them. Single facts, cross-file chains, dated facts, abbreviations, and questions my notes cannot answer at all, the last ones to measure whether the model knows what it does not know. Every gold answer pointed to its source file, and I locked every source file out of the training data, so the test could not leak into the weights.</p>
+<p>Then I measured the thing I was trying to beat: my existing search. Given the top five results, it surfaced the correct source for 73 percent of the answerable questions. That was the bar.</p>
+<h2>The weights kept nothing</h2>
+<p>After 600 iterations over the full corpus, the model scored zero out of 131. Its answers were fluent and confidently wrong. Asked what an abbreviation meant, it explained that the letters stand for something close but invented. Asked who a family member is, it delivered a polite essay about the name being common. Zero is below the published baseline for this kind of experiment, and it is also the honest number, re-measured after I fixed a bug in my own evaluation pipeline first.</p>
+<p>One thing did transfer into the weights: behavior. The model learned to say &ldquo;I don&rsquo;t know.&rdquo; Asked 19 questions that my notes cannot answer, it correctly declined 10 of them. That is the most interesting result of the whole experiment. Behavior is trainable. Facts are not. The second variant, trained on distilled question-answer pairs instead of raw text, answered more fluently and believed more nonsense: its decline rate fell to 4 of 19. Better style, worse honesty.</p>
+<figure style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 210" role="img" aria-label="Three horizontal bars measuring how often each approach found the correct answer in my notes. Fine-tuned weights: 0 percent. Plain search before an index fix: 29 percent. Plain search after the fix: 73 percent." style="max-width: 620px; width: 100%; height: auto;">
+  <text x="300" y="28" text-anchor="middle" font-family="var(--sans, sans-serif)" font-size="12.5" letter-spacing="1.5" fill="var(--muted, #9a978f)">FOUND THE ANSWER</text>
+  <text x="12" y="72" font-family="var(--serif, serif)" font-size="15" fill="var(--fg, #e6e4df)">fine-tuned weights</text>
+  <rect x="300" y="56" width="1" height="18" fill="var(--rule, #555)"/>
+  <text x="306" y="70" font-family="var(--sans, sans-serif)" font-size="13" fill="var(--fg, #e6e4df)">0 of 131</text>
+  <text x="12" y="122" font-family="var(--serif, serif)" font-size="15" fill="var(--fg, #e6e4df)">search, before the fix</text>
+  <rect x="300" y="106" width="111" height="18" fill="var(--accent, #059669)"/>
+  <text x="306" y="100" font-family="var(--sans, sans-serif)" font-size="13" fill="var(--fg, #e6e4df)">29 percent</text>
+  <text x="12" y="172" font-family="var(--serif, serif)" font-size="15" fill="var(--fg, #e6e4df)">search, after the fix</text>
+  <rect x="300" y="156" width="280" height="18" fill="var(--accent, #059669)"/>
+  <text x="306" y="150" font-family="var(--sans, sans-serif)" font-size="13" fill="var(--fg, #e6e4df)">73 percent</text>
+  <text x="300" y="200" text-anchor="middle" font-family="var(--sans, sans-serif)" font-size="12" fill="var(--muted, #9a978f)">bars are linear in the measured share of questions</text>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Three ways to answer a question from my notes, measured on the same 150 test questions. The training run is the bottom of the chart, and it is not close.</figcaption>
+</figure>
+
+<h2>The fix was a search index, not a model</h2>
+<p>While I was debugging the baseline, I found something strange. My main instruction file and 276 curated memory files were not in the search index at all. A symlink had never been followed, and an exclusion pattern had silently swallowed a whole directory. Every agent in my setup had been searching without my most important files for months.</p>
+<p>Fixing the index, no training involved, lifted retrieval quality from 29 percent to 53 percent, measured the same way as before. And once I also counted answers that were merely retrievable from the top five results rather than surfacing their exact source file, the number was 73 percent. The honest version: the metric changed slightly between the two measurements, and the direction did not.</p>
+<p>The training had learned nothing. The cleanup had changed everything. I spent a night trying to rebuild my brain in silicon, and the actual memory, the notes, had a hole in the drawer.</p>
+<h2>What I would do instead</h2>
+<p>The field has settled this question, and the answer is less romantic than an oracle: behavior belongs in weights, knowledge belongs in context. Keep the volatile facts in a store you can update, delete, and timestamp. Use fine-tuning for the stable things, tone, format, judgment [5]. The leading open memory layers reach 92 to 95 percent on the reference benchmarks [2], and my unglamorous search reaches 73. Fine-tuned weights reach zero. Retrieval is not a compromise. It is the technology [4,6].</p>
+<p>Three fixes would help my setup more than any training run. A threshold that says &ldquo;no confident answer in the notes&rdquo; instead of silently returning the top five, because that silence is how retrieval lies. Chunk context, so every snippet knows which document it came from, a technique Anthropic documented with a 49 percent reduction in retrieval failures [3]. An alias layer, because my notes speak in abbreviations and my questions do not. Each of these is a search problem. None of them is a training problem.</p>
+<p>I still want an oracle. But the experiment taught me where the memory actually lives: in the index, the files, and the discipline of writing things down. The weights kept nothing. The index kept everything. I know where I will spend my next evening.</p>
+<p><em>Sources:</em><br>
+[1] <em>LoRA as parametric memory: a failed experiment</em>, Z. Peng (2026). <a href="https://zedongpeng.com/blog/2026/failure-of-parametric-memory/">zedongpeng.com</a><br>
+[2] <em>AI memory benchmarks 2026</em>, mem0 (2026). <a href="https://mem0.ai/blog/ai-memory-benchmarks-in-2026">mem0.ai</a><br>
+[3] <em>Introducing contextual retrieval</em>, Anthropic (2024). <a href="https://www.anthropic.com/engineering/contextual-retrieval">anthropic.com/engineering</a><br>
+[4] <em>llm-wiki pattern</em>, A. Karpathy (2026). <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">gist.github.com</a><br>
+[5] <em>Continual learning via sparse memory finetuning</em>, J. Lin et al., Meta (2025). <a href="https://arxiv.org/abs/2510.15103">arxiv.org</a><br>
+[6] <em>Research notes: filesystem memory scores 74 percent on LoCoMo</em>, Letta (2025). <a href="https://www.letta.com/research/">letta.com</a></p>
+</article>
+
+</main>
+<footer class="site-footer">
+  <p>Peter Sauer · <a href="/llms.txt">llms.txt</a> · every post also available as plain <a href="/llms-full.txt">markdown</a> · <a href="/imprint/">Legal Notice (Impressum)</a> · <a href="/privacy/">Privacy Policy</a></p>
+</footer>
+</body>
+</html>
