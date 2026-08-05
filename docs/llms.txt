@@ -4,6 +4,7 @@
 
 ## Posts
 
+- [The Weights Kept Nothing. So I Built a Measuring Machine](https://consciousagency.io/posts/so-i-built-a-measuring-machine.md): I closed the last post with three fixes that would help more than any training run. One shipped, two died, and the week produced something better than all three.
 - [The Weights Kept Nothing](https://consciousagency.io/posts/the-weights-kept-nothing.md): I trained a small language model on 97,437 chunks of my own notes. It answered zero of 131 questions correctly. The real fix turned out to be a search index bug.
 - [The Half-Life of a Loop](https://consciousagency.io/posts/the-half-life-of-a-loop.md): An unsupervised loop does not fail at some length. It decays on a fixed schedule, and the schedule has a name.
 - [The Generator Was the Wrong Instinct](https://consciousagency.io/posts/the-generator-was-the-wrong-instinct.md): A slide generator that had worked for a year broke the moment I pointed it at an editable file, and why editability quietly turns a quality problem into a verification problem.

@@ -5,6 +5,128 @@
   <link>https://consciousagency.io</link>
   <description>Research, experiments, and reflections by Peter Sauer.</description>
   <item>
+    <title>The Weights Kept Nothing. So I Built a Measuring Machine</title>
+    <link>https://consciousagency.io/posts/so-i-built-a-measuring-machine/</link>
+    <guid>https://consciousagency.io/posts/so-i-built-a-measuring-machine/</guid>
+    <pubDate>Wed, 05 Aug 2026 00:00:00 +0000</pubDate>
+    <description>&lt;p&gt;The &lt;a href=&quot;/posts/the-weights-kept-nothing/&quot;&gt;last post&lt;/a&gt; ended with a list. I had trained a small language model on my entire knowledge base, watched it answer 0 of 131 questions correctly, and closed with three fixes that I claimed would help my setup more than any training run: an alias layer, chunk context, and a threshold that admits when the notes hold no answer. Three search problems. Not one of them a training problem.&lt;/p&gt;
+&lt;p&gt;Then I spent a week measuring all three. One shipped. Two died. And the week produced something that was not on the list at all, which turned out to be worth more than anything that was.&lt;/p&gt;
+&lt;figure style=&quot;margin: 2.5rem auto; text-align: center;&quot;&gt;
+&lt;svg viewBox=&quot;0 0 640 206&quot; role=&quot;img&quot; aria-label=&quot;Scorecard of the three fixes proposed at the end of the previous post. The alias layer is live in production and lifted the weakest category from 0.30 to 0.43. Chunk context had no effect, zero change on all six metrics. A confidence threshold has no usable cutoff, area under the curve 0.74 at a price of three to one.&quot; style=&quot;max-width: 620px; width: 100%; height: auto;&quot;&gt;
+  &lt;text x=&quot;320&quot; y=&quot;20&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot; letter-spacing=&quot;2&quot;&gt;THREE FIXES, ONE WEEK LATER&lt;/text&gt;
+  &lt;line x1=&quot;0&quot; y1=&quot;34&quot; x2=&quot;640&quot; y2=&quot;34&quot; stroke=&quot;var(--rule, #2c2e2d)&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;circle cx=&quot;14&quot; cy=&quot;58&quot; r=&quot;5&quot; fill=&quot;var(--accent, #059669)&quot;/&gt;
+  &lt;text x=&quot;32&quot; y=&quot;63&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;15&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;an alias layer&lt;/text&gt;
+  &lt;text x=&quot;250&quot; y=&quot;63&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;13.5&quot; fill=&quot;var(--accent, #059669)&quot;&gt;live in production&lt;/text&gt;
+  &lt;text x=&quot;250&quot; y=&quot;81&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;12&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;weakest category 0.30 to 0.43&lt;/text&gt;
+  &lt;line x1=&quot;32&quot; y1=&quot;88&quot; x2=&quot;640&quot; y2=&quot;88&quot; stroke=&quot;var(--rule, #2c2e2d)&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;circle cx=&quot;14&quot; cy=&quot;104&quot; r=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;text x=&quot;32&quot; y=&quot;109&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;15&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;chunk context&lt;/text&gt;
+  &lt;text x=&quot;250&quot; y=&quot;109&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;13.5&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;no effect&lt;/text&gt;
+  &lt;text x=&quot;250&quot; y=&quot;127&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;12&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;0.00 change on all 6 metrics&lt;/text&gt;
+  &lt;line x1=&quot;32&quot; y1=&quot;134&quot; x2=&quot;640&quot; y2=&quot;134&quot; stroke=&quot;var(--rule, #2c2e2d)&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;circle cx=&quot;14&quot; cy=&quot;150&quot; r=&quot;5&quot; fill=&quot;none&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;text x=&quot;32&quot; y=&quot;155&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;15&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;a confidence threshold&lt;/text&gt;
+  &lt;text x=&quot;250&quot; y=&quot;155&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;13.5&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;no cutoff exists&lt;/text&gt;
+  &lt;text x=&quot;250&quot; y=&quot;173&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;12&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;AUROC 0.74, price 3 to 1&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption style=&quot;font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;&quot;&gt;The list at the end of the last post, checked against measurements. One of the three survived contact with the test set.&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2&gt;The machine came before the experiments&lt;/h2&gt;
+&lt;p&gt;Before touching the search, I froze a test set. 178 questions, each written against a verified source and pointing at the file that answers it, plus 19 questions my notes cannot answer at all, which measure whether the system knows what it does not know. Then I locked the file and stopped editing it.&lt;/p&gt;
+&lt;p&gt;The loop around it is unglamorous. Every night the frozen questions run against a frozen copy of the search index, the run appends one row to a history file, and a flag goes up when a number drops. Nothing about it is clever. What it changes is the kind of sentence I am allowed to say about my own system. &amp;ldquo;This feels better&amp;rdquo; is no longer available. There is a row, and the row has a number in it.&lt;/p&gt;
+&lt;figure style=&quot;margin: 2.5rem auto; text-align: center;&quot;&gt;
+&lt;svg viewBox=&quot;0 0 640 216&quot; role=&quot;img&quot; aria-label=&quot;The measuring loop. 178 frozen questions run against a frozen copy of the search index. The run appends a row to a metrics history, which raises a regression flag when a number drops. The flag feeds back into the next change, and the loop repeats every night.&quot; style=&quot;max-width: 620px; width: 100%; height: auto;&quot;&gt;
+  &lt;defs&gt;&lt;marker id=&quot;mm-arrow&quot; markerWidth=&quot;9&quot; markerHeight=&quot;9&quot; refX=&quot;6.5&quot; refY=&quot;3&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0,0 L6.5,3 L0,6 Z&quot; fill=&quot;var(--fg, #e6e4df)&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;
+  &lt;text x=&quot;320&quot; y=&quot;22&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot; letter-spacing=&quot;2&quot;&gt;THE MEASURING MACHINE&lt;/text&gt;
+  &lt;rect x=&quot;40&quot; y=&quot;54&quot; width=&quot;176&quot; height=&quot;46&quot; fill=&quot;none&quot; stroke=&quot;var(--fg, #e6e4df)&quot; stroke-width=&quot;1.2&quot;/&gt;
+  &lt;text x=&quot;128&quot; y=&quot;82&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14.5&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;178 frozen questions&lt;/text&gt;
+  &lt;rect x=&quot;424&quot; y=&quot;54&quot; width=&quot;176&quot; height=&quot;46&quot; fill=&quot;none&quot; stroke=&quot;var(--fg, #e6e4df)&quot; stroke-width=&quot;1.2&quot;/&gt;
+  &lt;text x=&quot;512&quot; y=&quot;82&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14.5&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;frozen index copy&lt;/text&gt;
+  &lt;rect x=&quot;424&quot; y=&quot;140&quot; width=&quot;176&quot; height=&quot;46&quot; fill=&quot;none&quot; stroke=&quot;var(--fg, #e6e4df)&quot; stroke-width=&quot;1.2&quot;/&gt;
+  &lt;text x=&quot;512&quot; y=&quot;168&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14.5&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;metrics history&lt;/text&gt;
+  &lt;rect x=&quot;40&quot; y=&quot;140&quot; width=&quot;176&quot; height=&quot;46&quot; fill=&quot;none&quot; stroke=&quot;var(--fg, #e6e4df)&quot; stroke-width=&quot;1.2&quot;/&gt;
+  &lt;text x=&quot;128&quot; y=&quot;168&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14.5&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;regression flag&lt;/text&gt;
+  &lt;line x1=&quot;216&quot; y1=&quot;77.0&quot; x2=&quot;418&quot; y2=&quot;77.0&quot; stroke=&quot;var(--fg, #e6e4df)&quot; stroke-width=&quot;1.2&quot; marker-end=&quot;url(#mm-arrow)&quot;/&gt;
+  &lt;line x1=&quot;512.0&quot; y1=&quot;100&quot; x2=&quot;512.0&quot; y2=&quot;134&quot; stroke=&quot;var(--fg, #e6e4df)&quot; stroke-width=&quot;1.2&quot; marker-end=&quot;url(#mm-arrow)&quot;/&gt;
+  &lt;line x1=&quot;424&quot; y1=&quot;163.0&quot; x2=&quot;222&quot; y2=&quot;163.0&quot; stroke=&quot;var(--fg, #e6e4df)&quot; stroke-width=&quot;1.2&quot; marker-end=&quot;url(#mm-arrow)&quot;/&gt;
+  &lt;line x1=&quot;128.0&quot; y1=&quot;140&quot; x2=&quot;128.0&quot; y2=&quot;106&quot; stroke=&quot;var(--accent, #059669)&quot; stroke-width=&quot;1.4&quot; stroke-dasharray=&quot;5 4&quot; marker-end=&quot;url(#mm-arrow)&quot;/&gt;
+  &lt;text x=&quot;320&quot; y=&quot;67&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11.5&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;every night&lt;/text&gt;
+  &lt;text x=&quot;520&quot; y=&quot;124&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11.5&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;one row per run&lt;/text&gt;
+  &lt;text x=&quot;320&quot; y=&quot;153&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11.5&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;when a number drops&lt;/text&gt;
+  &lt;text x=&quot;120&quot; y=&quot;124&quot; text-anchor=&quot;end&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11.5&quot; fill=&quot;var(--accent, #059669)&quot;&gt;next change&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption style=&quot;font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;&quot;&gt;The test set is frozen. The index changes. The metrics decide whether the change lived or died.&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2&gt;The one that worked&lt;/h2&gt;
+&lt;p&gt;The alias layer was the cheapest of the three and the only one that survived.&lt;/p&gt;
+&lt;p&gt;My knowledge base already held a knowledge graph with 94 entity aliases: nicknames mapped to people, abbreviations to concepts, project shorthand to project files. The search had never once consulted them. So I added a lookup lane. A query that matches an alias pulls the target file in as a high confidence candidate, and those hits are protected from being reranked back into obscurity.&lt;/p&gt;
+&lt;p&gt;The category the change targets went from 0.30 to 0.43 recall at five. Everything else moved by a point or two. And the mean reciprocal rank fell by two points, because forcing alias hits to the front pushes better ranked results down elsewhere. That cost is real and I kept it anyway, since the questions I actually ask are full of nicknames and abbreviations. The trade is visible, which is the entire reason for having the machine.&lt;/p&gt;
+&lt;figure style=&quot;margin: 2.5rem auto; text-align: center;&quot;&gt;
+&lt;svg viewBox=&quot;0 0 640 236&quot; role=&quot;img&quot; aria-label=&quot;Four retrieval metrics before and after adding the alias lane, measured on the same frozen index with 159 answerable questions. Alias recall at five rises from 0.30 to 0.43. Overall recall at ten rises from 0.42 to 0.44. Canonical top-five precision rises from 0.49 to 0.51. Mean reciprocal rank falls from 0.35 to 0.33.&quot; style=&quot;max-width: 620px; width: 100%; height: auto;&quot;&gt;
+  &lt;text x=&quot;320&quot; y=&quot;20&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot; letter-spacing=&quot;2&quot;&gt;THE ALIAS LANE, MEASURED&lt;/text&gt;
+  &lt;circle cx=&quot;262&quot; cy=&quot;36&quot; r=&quot;4.5&quot; fill=&quot;none&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;text x=&quot;274&quot; y=&quot;40&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11.5&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;before&lt;/text&gt;
+  &lt;circle cx=&quot;330&quot; cy=&quot;36&quot; r=&quot;4.5&quot; fill=&quot;var(--accent, #059669)&quot;/&gt;
+  &lt;text x=&quot;342&quot; y=&quot;40&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11.5&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;after&lt;/text&gt;
+  &lt;line x1=&quot;258&quot; y1=&quot;204&quot; x2=&quot;566&quot; y2=&quot;204&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-opacity=&quot;0.5&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;line x1=&quot;258&quot; y1=&quot;204&quot; x2=&quot;258&quot; y2=&quot;208&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-opacity=&quot;0.5&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;text x=&quot;258&quot; y=&quot;222&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;.2&lt;/text&gt;
+  &lt;line x1=&quot;346&quot; y1=&quot;204&quot; x2=&quot;346&quot; y2=&quot;208&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-opacity=&quot;0.5&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;text x=&quot;346&quot; y=&quot;222&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;.3&lt;/text&gt;
+  &lt;line x1=&quot;434&quot; y1=&quot;204&quot; x2=&quot;434&quot; y2=&quot;208&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-opacity=&quot;0.5&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;text x=&quot;434&quot; y=&quot;222&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;.4&lt;/text&gt;
+  &lt;line x1=&quot;522&quot; y1=&quot;204&quot; x2=&quot;522&quot; y2=&quot;208&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-opacity=&quot;0.5&quot; stroke-width=&quot;1&quot;/&gt;
+  &lt;text x=&quot;522&quot; y=&quot;222&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;11&quot; fill=&quot;var(--fg-soft, #a3a19b)&quot;&gt;.5&lt;/text&gt;
+  &lt;text x=&quot;246&quot; y=&quot;71&quot; text-anchor=&quot;end&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;alias recall@5&lt;/text&gt;
+  &lt;line x1=&quot;346&quot; y1=&quot;66&quot; x2=&quot;460.4&quot; y2=&quot;66&quot; stroke=&quot;var(--accent, #059669)&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;circle cx=&quot;346&quot; cy=&quot;66&quot; r=&quot;4.5&quot; fill=&quot;none&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;circle cx=&quot;460.4&quot; cy=&quot;66&quot; r=&quot;4.5&quot; fill=&quot;var(--accent, #059669)&quot;/&gt;
+  &lt;text x=&quot;471.4&quot; y=&quot;70&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;12&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;0.43&lt;/text&gt;
+  &lt;text x=&quot;246&quot; y=&quot;105&quot; text-anchor=&quot;end&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;recall@10, all questions&lt;/text&gt;
+  &lt;line x1=&quot;451.6&quot; y1=&quot;100&quot; x2=&quot;469.2&quot; y2=&quot;100&quot; stroke=&quot;var(--accent, #059669)&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;circle cx=&quot;451.6&quot; cy=&quot;100&quot; r=&quot;4.5&quot; fill=&quot;none&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;circle cx=&quot;469.2&quot; cy=&quot;100&quot; r=&quot;4.5&quot; fill=&quot;var(--accent, #059669)&quot;/&gt;
+  &lt;text x=&quot;480.2&quot; y=&quot;104&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;12&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;0.44&lt;/text&gt;
+  &lt;text x=&quot;246&quot; y=&quot;139&quot; text-anchor=&quot;end&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;top-5 precision, canonical&lt;/text&gt;
+  &lt;line x1=&quot;513.2&quot; y1=&quot;134&quot; x2=&quot;530.8&quot; y2=&quot;134&quot; stroke=&quot;var(--accent, #059669)&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;circle cx=&quot;513.2&quot; cy=&quot;134&quot; r=&quot;4.5&quot; fill=&quot;none&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;circle cx=&quot;530.8&quot; cy=&quot;134&quot; r=&quot;4.5&quot; fill=&quot;var(--accent, #059669)&quot;/&gt;
+  &lt;text x=&quot;541.8&quot; y=&quot;138&quot; text-anchor=&quot;start&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;12&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;0.51&lt;/text&gt;
+  &lt;text x=&quot;246&quot; y=&quot;173&quot; text-anchor=&quot;end&quot; font-family=&quot;var(--serif, serif)&quot; font-size=&quot;14&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;mean reciprocal rank&lt;/text&gt;
+  &lt;line x1=&quot;390&quot; y1=&quot;168&quot; x2=&quot;372.4&quot; y2=&quot;168&quot; stroke=&quot;#e05252&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;circle cx=&quot;390&quot; cy=&quot;168&quot; r=&quot;4.5&quot; fill=&quot;none&quot; stroke=&quot;var(--fg-soft, #a3a19b)&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;circle cx=&quot;372.4&quot; cy=&quot;168&quot; r=&quot;4.5&quot; fill=&quot;#e05252&quot;/&gt;
+  &lt;text x=&quot;361.4&quot; y=&quot;172&quot; text-anchor=&quot;end&quot; font-family=&quot;var(--sans, sans-serif)&quot; font-size=&quot;12&quot; fill=&quot;var(--fg, #e6e4df)&quot;&gt;0.33&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption style=&quot;font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;&quot;&gt;Same frozen index, same 159 answerable questions, before and after the alias lane. The category it targets gains 13 points. The mean rank pays 2 for it.&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;None of that was new knowledge. The graph had been sitting in the same repository as the search, 94 rows deep, for months. All I did was connect two things I already owned.&lt;/p&gt;
+&lt;h2&gt;The two that died&lt;/h2&gt;
+&lt;p&gt;Chunk context was the fix I felt most confident about. Anthropic&amp;rsquo;s recipe puts a short model-written description in front of every chunk before embedding it, and they measured 49 percent fewer retrieval failures with it [2]. I built it on a copy of the index, re-embedded everything, and ran the test set against it.&lt;/p&gt;
+&lt;p&gt;Exactly zero change. Not small, not within noise. All six metrics identical, all 178 top scores identical, and I verified byte for byte that the run really had used the enriched copy, because a null result that clean is usually a plumbing bug. An independent replication explains the conditions: the effect concentrates at low k and depends on chunk size [3]. My chunks are large and my cross-encoder decides the ranking, so the embedding vector barely gets a vote. The recipe is real. It has nothing to grip in my setup.&lt;/p&gt;
+&lt;p&gt;The threshold died differently. The idea was a score below which the system says &amp;ldquo;no confident answer&amp;rdquo; instead of handing over its best five guesses. I measured the separation between answerable and unanswerable questions and got an area under the curve of 0.74, which sounds respectable and is useless in practice. There is no cutoff. At every setting, each hallucination I catch costs three real answers. Meanwhile the models handle this fine without a threshold: even the failed fine-tune declined 10 of its 19 unanswerable questions correctly. The practitioner literature calls global score thresholds folk defaults and points at a reranker with an explicit null class instead [1].&lt;/p&gt;
+&lt;h2&gt;The rule I could not measure my way around&lt;/h2&gt;
+&lt;p&gt;One more thing I tested, out of curiosity rather than off the list: the rule of thumb that says if your knowledge fits in 200k tokens, skip the retrieval infrastructure and put everything in the prompt [6]. The source files behind my test set need 418k. Given a 117k snapshot of them, the model answered 4 of 5 questions whose sources made the cut, correctly declined the ones it could not see, and hallucinated once with the answer sitting right there in context.&lt;/p&gt;
+&lt;p&gt;The rule holds. My corpus is above the line. Retrieval stays.&lt;/p&gt;
+&lt;h2&gt;What was not on the list&lt;/h2&gt;
+&lt;p&gt;The thing worth more than any of the three fixes is the loop itself, and what became possible once measuring was routine.&lt;/p&gt;
+&lt;p&gt;Every night an agent now reads what changed in my knowledge base since its last run, the actual git diff, and distills it into curated insight files, clearly marked as unreviewed. The labs call this sleep-time compute [4] or dreaming [5]: the system thinks during downtime and turns raw episodes into something durable. I would not have trusted myself to build that in March. I trust it now, because if it quietly makes the search worse, a row in a history file will tell me by morning.&lt;/p&gt;
+&lt;h2&gt;Negative results are infrastructure&lt;/h2&gt;
+&lt;p&gt;In a system you measure nightly, a negative result is not a dead end, it is calibration. I know what training cannot do here, what a score threshold cannot do, what chunk context cannot do in this setup, and where the 200k rule stops applying. The list of things that do not work is the map of the terrain. Without it I would still be shipping changes because they felt right.&lt;/p&gt;
+&lt;p&gt;The weights kept nothing. The measuring machine keeps everything.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Sources:&lt;/em&gt;&lt;br&gt;
+[1] &lt;em&gt;The retrieval emptiness problem&lt;/em&gt;, T. Pan (2026). &lt;a href=&quot;https://tianpan.co/blog/2026-04-16-rag-retrieval-abstention-empty-corpus&quot;&gt;tianpan.co&lt;/a&gt;&lt;br&gt;
+[2] &lt;em&gt;Introducing contextual retrieval&lt;/em&gt;, Anthropic (2024). &lt;a href=&quot;https://www.anthropic.com/engineering/contextual-retrieval&quot;&gt;anthropic.com/engineering&lt;/a&gt;&lt;br&gt;
+[3] &lt;em&gt;Lessons from testing contextual retrieval on multiple datasets&lt;/em&gt;, Datapizza (2026). &lt;a href=&quot;https://datapizza.tech/en/blog/lessons-from-testing-contextual-retrieval-on-multiple-datasets&quot;&gt;datapizza.tech&lt;/a&gt;&lt;br&gt;
+[4] &lt;em&gt;Sleep-time compute: beyond inference scaling at test-time&lt;/em&gt;, Letta and UC Berkeley (2025). &lt;a href=&quot;https://arxiv.org/abs/2504.13171&quot;&gt;arxiv.org&lt;/a&gt;&lt;br&gt;
+[5] &lt;em&gt;Dreaming: better memory for ChatGPT&lt;/em&gt;, OpenAI (2026). &lt;a href=&quot;https://openai.com/index/chatgpt-memory-dreaming/&quot;&gt;openai.com&lt;/a&gt;&lt;br&gt;
+[6] &lt;em&gt;RAG vs fine-tuning in 2026&lt;/em&gt;, U. Malik (2026). &lt;a href=&quot;https://umesh-malik.com/blog/rag-vs-fine-tuning-llms-2026&quot;&gt;umesh-malik.com&lt;/a&gt;&lt;/p&gt;</description>
+  </item>
+  <item>
     <title>The Weights Kept Nothing</title>
     <link>https://consciousagency.io/posts/the-weights-kept-nothing/</link>
     <guid>https://consciousagency.io/posts/the-weights-kept-nothing/</guid>
