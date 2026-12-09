@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Contents · {{ site.title }}{% endblock %}
+{% block content %}
+<article class="essay">
+<h1>Contents</h1>
+<p class="subtitle">{{ posts|length }} pieces, {{ "{:,}".format(total_words) }} words.</p>
+{% for name, parts in series.items() %}
+<h2>{{ name }}</h2>
+<ol class="toc numbered">{% for p in parts %}<li><a href="/posts/{{ p.slug }}/"><span class="title">{{ p.title }}</span><span class="leader" aria-hidden="true"></span><span>{{ p.minutes }} min</span></a></li>{% endfor %}</ol>
+{% endfor %}
+{% for year, items in years.items() %}
+<h2>{{ year }}</h2>
+<ol class="toc">{% for p in items %}<li><a href="/posts/{{ p.slug }}/"><span class="title">{{ p.title }}</span><span class="leader" aria-hidden="true"></span><time datetime="{{ p.date.isoformat() }}">{{ p.date.strftime("%-d %b") }}</time></a></li>{% endfor %}</ol>
+{% endfor %}
+</article>
+{% endblock %}

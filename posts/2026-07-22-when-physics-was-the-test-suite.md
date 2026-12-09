@@ -1,6 +1,7 @@
 ---
 title: When Physics Was the Test Suite
 date: 2026-07-22
+series: The Verification Changelog
 order: 3
 slug: when-physics-was-the-test-suite
 description: Calculus ran 150 years on undefined foundations and nothing collapsed. The reason is the oldest test-coverage story in engineering.

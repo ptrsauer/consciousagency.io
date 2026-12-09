@@ -14,14 +14,14 @@
 </script>
 {% endblock %}
 {% block content %}
-<article>
-  <header>
-    <h1>{{ post.title }}</h1>
-    <p class="post-meta">
-      <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%B %d, %Y") }}</time>
-      · <a href="/posts/{{ post.slug }}.md">markdown version</a>
-    </p>
-  </header>
+<article class="essay">
+  <h1>{{ post.title }}</h1>
+  <p class="margin meta"><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%-d %B %Y") }}</time><br>{{ post.minutes }} minutes<br>{% if post.series %}{{ post.series }}, part {{ post.part }} of {{ post.parts }}<br>{% endif %}<a href="/posts/{{ post.slug }}.md">as markdown</a></p>
+  {% if post.description %}<p class="subtitle">{{ post.description }}</p>{% endif %}
   {{ post.html | safe }}
 </article>
+<nav class="pager" aria-label="More">
+  {% if post.older %}<p>Before: <a href="/posts/{{ post.older.slug }}/">{{ post.older.title }}</a></p>{% endif %}
+  {% if post.newer %}<p>After: <a href="/posts/{{ post.newer.slug }}/">{{ post.newer.title }}</a></p>{% endif %}
+</nav>
 {% endblock %}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>The Weights Kept Nothing. So I Built a Measuring Machine · Conscious Agency</title>
 <meta name="description" content="I closed the last post with three fixes that would help more than any training run. One shipped, two died, and the week produced something better than all three.">
 <link rel="stylesheet" href="/static/style.css">
@@ -22,20 +23,16 @@
 
 </head>
 <body>
-<header class="site-header">
-  <a class="site-name" href="/">Conscious Agency</a>
-  <nav><a href="/about/">About</a> <a href="/feed.xml">RSS</a></nav>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
 </header>
 <main>
 
-<article>
-  <header>
-    <h1>The Weights Kept Nothing. So I Built a Measuring Machine</h1>
-    <p class="post-meta">
-      <time datetime="2026-08-05">August 05, 2026</time>
-      · <a href="/posts/so-i-built-a-measuring-machine.md">markdown version</a>
-    </p>
-  </header>
+<article class="essay">
+  <h1>The Weights Kept Nothing. So I Built a Measuring Machine</h1>
+  <p class="margin meta"><time datetime="2026-08-05">5 August 2026</time><br>6 minutes<br><a href="/posts/so-i-built-a-measuring-machine.md">as markdown</a></p>
+  <p class="subtitle">I closed the last post with three fixes that would help more than any training run. One shipped, two died, and the week produced something better than all three.</p>
   <p>The <a href="/posts/the-weights-kept-nothing/">last post</a> ended with a list. I had trained a small language model on my entire knowledge base, watched it answer 0 of 131 questions correctly, and closed with three fixes that I claimed would help my setup more than any training run: an alias layer, chunk context, and a threshold that admits when the notes hold no answer. Three search problems. Not one of them a training problem.</p>
 <p>Then I spent a week measuring all three. One shipped. Two died. And the week produced something that was not on the list at all, which turned out to be worth more than anything that was.</p>
 <figure style="margin: 2.5rem auto; text-align: center;">
@@ -153,10 +150,14 @@
 [5] <em>Dreaming: better memory for ChatGPT</em>, OpenAI (2026). <a href="https://openai.com/index/chatgpt-memory-dreaming/">openai.com</a><br>
 [6] <em>RAG vs fine-tuning in 2026</em>, U. Malik (2026). <a href="https://umesh-malik.com/blog/rag-vs-fine-tuning-llms-2026">umesh-malik.com</a></p>
 </article>
+<nav class="pager" aria-label="More">
+  <p>Before: <a href="/posts/the-weights-kept-nothing/">The Weights Kept Nothing</a></p>
+  
+</nav>
 
 </main>
-<footer class="site-footer">
-  <p>Peter Sauer · <a href="/llms.txt">llms.txt</a> · every post also available as plain <a href="/llms-full.txt">markdown</a> · <a href="/imprint/">Legal Notice (Impressum)</a> · <a href="/privacy/">Privacy Policy</a></p>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
 </footer>
 </body>
 </html>

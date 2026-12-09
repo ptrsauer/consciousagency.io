@@ -12,6 +12,7 @@ full-text RSS) is a first-class output of this script, not a plugin.
 Usage:
     ./build.py          # build posts/ + pages/ into docs/
     ./build.py --serve  # build, then serve docs/ on localhost:8000
+    ./build.py --serve --port 8101  # other port (design previews side by side)
 """
 
 import re
@@ -64,6 +65,9 @@ def load_post(path: Path) -> dict:
         # Tiebreak for posts sharing a date (e.g. a series dropped in one day):
         # lower `order` reads first. Absent -> 0, so standalone posts are unaffected.
         "order": int(meta.get("order", 0) or 0),
+        # Optional series name (front matter `series:`); `order` is the part number.
+        "series": meta.get("series", ""),
+        "words": len(re.findall(r"[A-Za-z0-9\u00C0-\u024F']+", re.sub(r"<[^>]+>", " ", body))),
         "markdown": body,
         "html": markdown.markdown(body, extensions=MD_EXTENSIONS),
         "url": f"{SITE['url']}/posts/{slug}/",
@@ -94,12 +98,29 @@ def build() -> Path:
         reverse=True,
     )
 
+    # Reading time (~230 wpm) and series grouping for index + archive.
+    for i, post in enumerate(posts):
+        post["minutes"] = max(1, round(post["words"] / 230))
+        post["no"] = len(posts) - i  # running entry number, oldest = 1
+        post["newer"] = posts[i - 1] if i > 0 else None
+        post["older"] = posts[i + 1] if i + 1 < len(posts) else None
+    series: dict[str, list[dict]] = {}
+    for post in sorted(posts, key=lambda p: (p["date"], p["order"])):
+        if post["series"]:
+            series.setdefault(post["series"], []).append(post)
+    for name, parts in series.items():
+        for i, post in enumerate(parts, 1):
+            post["part"], post["parts"] = i, len(parts)
+    years: dict[int, list[dict]] = {}
+    for post in posts:
+        years.setdefault(post["date"].year, []).append(post)
+
     # Posts: HTML page + verbatim markdown copy (AI consumability).
     for post in posts:
         page_dir = out / "posts" / post["slug"]
         page_dir.mkdir(parents=True)
         (page_dir / "index.html").write_text(
-            env.get_template("post.html").render(post=post), encoding="utf-8"
+            env.get_template("post.html").render(post=post, series=series), encoding="utf-8"
         )
         (out / "posts" / f"{post['slug']}.md").write_text(
             post["markdown"], encoding="utf-8"
@@ -120,7 +141,18 @@ def build() -> Path:
 
     # Index.
     (out / "index.html").write_text(
-        env.get_template("index.html").render(posts=posts), encoding="utf-8"
+        env.get_template("index.html").render(posts=posts, series=series),
+        encoding="utf-8",
+    )
+
+    # Archive: every post, by series and by year.
+    (out / "archive").mkdir()
+    (out / "archive" / "index.html").write_text(
+        env.get_template("archive.html").render(
+            posts=posts, series=series, years=years,
+            total_words=sum(p["words"] for p in posts),
+        ),
+        encoding="utf-8",
     )
 
     # Static assets.
@@ -152,7 +184,7 @@ def build() -> Path:
     )
 
     # Sitemap.
-    urls = [SITE["url"] + "/"] + [p["url"] for p in posts]
+    urls = [SITE["url"] + "/", SITE["url"] + "/archive/"] + [p["url"] for p in posts]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -199,10 +231,11 @@ if __name__ == "__main__":
         import http.server
         from functools import partial
 
-        print("serving on http://localhost:8000 (ctrl-c to stop)")
+        port = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8000
+        print(f"serving on http://localhost:{port} (ctrl-c to stop)")
         http.server.test(
             HandlerClass=partial(
                 http.server.SimpleHTTPRequestHandler, directory=str(out)
             ),
-            port=8000,
+            port=port,
         )

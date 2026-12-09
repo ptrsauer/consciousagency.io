@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Conscious Agency</title>
 <meta name="description" content="Research, experiments, and reflections by Peter Sauer.">
 <link rel="stylesheet" href="/static/style.css">
@@ -11,80 +12,72 @@
 
 </head>
 <body>
-<header class="site-header">
-  <a class="site-name" href="/">Conscious Agency</a>
-  <nav><a href="/about/">About</a> <a href="/feed.xml">RSS</a></nav>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
 </header>
 <main>
 
-<p class="tagline">Research, experiments, and reflections by Peter Sauer.</p>
-<ul class="post-list">
+<section class="opening">
+  <p>Research, experiments and reflections by Peter Sauer: on running AI agents, on what verification buys, and on what is left after measuring.</p>
+</section>
+<ol class="toc" reversed>
 
   <li>
-    <time datetime="2026-08-05">Aug 05, 2026 · <a class="md-link" href="/posts/so-i-built-a-measuring-machine.md" title="raw markdown">.md</a></time>
-    <a href="/posts/so-i-built-a-measuring-machine/">The Weights Kept Nothing. So I Built a Measuring Machine</a>
+    <a href="/posts/so-i-built-a-measuring-machine/"><span class="title">The Weights Kept Nothing. So I Built a Measuring Machine</span><span class="leader" aria-hidden="true"></span><time datetime="2026-08-05">5 Aug</time></a>
     <p>I closed the last post with three fixes that would help more than any training run. One shipped, two died, and the week produced something better than all three.</p>
   </li>
 
   <li>
-    <time datetime="2026-08-03">Aug 03, 2026 · <a class="md-link" href="/posts/the-weights-kept-nothing.md" title="raw markdown">.md</a></time>
-    <a href="/posts/the-weights-kept-nothing/">The Weights Kept Nothing</a>
+    <a href="/posts/the-weights-kept-nothing/"><span class="title">The Weights Kept Nothing</span><span class="leader" aria-hidden="true"></span><time datetime="2026-08-03">3 Aug</time></a>
     <p>I trained a small language model on 97,437 chunks of my own notes. It answered zero of 131 questions correctly. The real fix turned out to be a search index bug.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-25">Jul 25, 2026 · <a class="md-link" href="/posts/the-half-life-of-a-loop.md" title="raw markdown">.md</a></time>
-    <a href="/posts/the-half-life-of-a-loop/">The Half-Life of a Loop</a>
+    <a href="/posts/the-half-life-of-a-loop/"><span class="title">The Half-Life of a Loop</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-25">25 Jul</time></a>
     <p>An unsupervised loop does not fail at some length. It decays on a fixed schedule, and the schedule has a name.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-24">Jul 24, 2026 · <a class="md-link" href="/posts/the-generator-was-the-wrong-instinct.md" title="raw markdown">.md</a></time>
-    <a href="/posts/the-generator-was-the-wrong-instinct/">The Generator Was the Wrong Instinct</a>
+    <a href="/posts/the-generator-was-the-wrong-instinct/"><span class="title">The Generator Was the Wrong Instinct</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-24">24 Jul</time></a>
     <p>A slide generator that had worked for a year broke the moment I pointed it at an editable file, and why editability quietly turns a quality problem into a verification problem.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-22">Jul 22, 2026 · <a class="md-link" href="/posts/proof-is-a-technology.md" title="raw markdown">.md</a></time>
-    <a href="/posts/proof-is-a-technology/">Proof Is a Technology</a>
+    <a href="/posts/proof-is-a-technology/"><span class="title">Proof Is a Technology</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-22">22 Jul</time></a>
     <p>Babylon verified by application, the Greeks verified the inference. 2,500 years later, that fork decides how much you can trust an unsupervised AI agent.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-22">Jul 22, 2026 · <a class="md-link" href="/posts/notation-is-compute.md" title="raw markdown">.md</a></time>
-    <a href="/posts/notation-is-compute/">Notation Is Compute</a>
+    <a href="/posts/notation-is-compute/"><span class="title">Notation Is Compute</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-22">22 Jul</time></a>
     <p>Multiplication in Roman numerals was expert work; in place-value it&#39;s a child&#39;s procedure. What Brahmagupta and al-Khwarizmi knew about spec design.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-22">Jul 22, 2026 · <a class="md-link" href="/posts/when-physics-was-the-test-suite.md" title="raw markdown">.md</a></time>
-    <a href="/posts/when-physics-was-the-test-suite/">When Physics Was the Test Suite</a>
+    <a href="/posts/when-physics-was-the-test-suite/"><span class="title">When Physics Was the Test Suite</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-22">22 Jul</time></a>
     <p>Calculus ran 150 years on undefined foundations and nothing collapsed. The reason is the oldest test-coverage story in engineering.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-22">Jul 22, 2026 · <a class="md-link" href="/posts/the-most-productive-failure.md" title="raw markdown">.md</a></time>
-    <a href="/posts/the-most-productive-failure/">The Most Productive Failure</a>
+    <a href="/posts/the-most-productive-failure/"><span class="title">The Most Productive Failure</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-22">22 Jul</time></a>
     <p>Incompleteness killed Hilbert&#39;s program and somehow got blamed for far more. The limits fall on finding proofs, never on checking them, and that asymmetry is what carries Lean and Coq today.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-22">Jul 22, 2026 · <a class="md-link" href="/posts/the-untrusted-searcher.md" title="raw markdown">.md</a></time>
-    <a href="/posts/the-untrusted-searcher/">The Untrusted Searcher</a>
+    <a href="/posts/the-untrusted-searcher/"><span class="title">The Untrusted Searcher</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-22">22 Jul</time></a>
     <p>Twelve exhausted referees, a Lean kernel, and why an agent&#39;s autonomy budget scales with the hardness of its verifier.</p>
   </li>
 
   <li>
-    <time datetime="2026-07-04">Jul 04, 2026 · <a class="md-link" href="/posts/three-ledgers.md" title="raw markdown">.md</a></time>
-    <a href="/posts/three-ledgers/">Three Ledgers: How to Value AI Coding When the Metrics Disappoint</a>
+    <a href="/posts/three-ledgers/"><span class="title">Three Ledgers: How to Value AI Coding When the Metrics Disappoint</span><span class="leader" aria-hidden="true"></span><time datetime="2026-07-04">4 Jul</time></a>
     <p>Uber capped its AI budget, METR lost its control group. Both stories say less about AI productivity than about how we account for value.</p>
   </li>
 
-</ul>
+</ol>
 
 </main>
-<footer class="site-footer">
-  <p>Peter Sauer · <a href="/llms.txt">llms.txt</a> · every post also available as plain <a href="/llms-full.txt">markdown</a> · <a href="/imprint/">Legal Notice (Impressum)</a> · <a href="/privacy/">Privacy Policy</a></p>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
 </footer>
 </body>
 </html>

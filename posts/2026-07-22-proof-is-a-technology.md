@@ -1,6 +1,7 @@
 ---
 title: Proof Is a Technology
 date: 2026-07-22
+series: The Verification Changelog
 order: 1
 slug: proof-is-a-technology
 description: Babylon verified by application, the Greeks verified the inference. 2,500 years later, that fork decides how much you can trust an unsupervised AI agent.

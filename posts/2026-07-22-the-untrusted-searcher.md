@@ -1,6 +1,7 @@
 ---
 title: The Untrusted Searcher
 date: 2026-07-22
+series: The Verification Changelog
 order: 5
 slug: the-untrusted-searcher
 description: Twelve exhausted referees, a Lean kernel, and why an agent's autonomy budget scales with the hardness of its verifier.

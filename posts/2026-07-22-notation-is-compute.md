@@ -1,6 +1,7 @@
 ---
 title: Notation Is Compute
 date: 2026-07-22
+series: The Verification Changelog
 order: 2
 slug: notation-is-compute
 description: Multiplication in Roman numerals was expert work; in place-value it's a child's procedure. What Brahmagupta and al-Khwarizmi knew about spec design.

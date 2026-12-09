@@ -23,6 +23,7 @@ checks = {
     ".nojekyll present": (out / ".nojekyll").exists(),
     "css copied": (out / "static" / "style.css").exists(),
     "about page built": (out / "about" / "index.html").exists(),
+    "archive page built": (out / "archive" / "index.html").exists(),
 }
 
 # One HTML page + one markdown copy per post.
@@ -40,6 +41,7 @@ for p in posts:
     checks[f"{slug} in index"] = slug in index_html
     checks[f"{slug} in feed"] = slug in feed
     checks[f"{slug} in llms.txt"] = f"{slug}.md" in llms
+    checks[f"{slug} in archive"] = slug in (out / "archive" / "index.html").read_text()
 
 # efficient-web budget: no page heavier than 50 KB, zero <script src=...>.
 for html in out.rglob("*.html"):

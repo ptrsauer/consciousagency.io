@@ -1,6 +1,7 @@
 ---
 title: The Most Productive Failure
 date: 2026-07-22
+series: The Verification Changelog
 order: 4
 slug: the-most-productive-failure
 description: Incompleteness killed Hilbert's program and somehow got blamed for far more. The limits fall on finding proofs, never on checking them, and that asymmetry is what carries Lean and Coq today.

@@ -384,7 +384,7 @@
 &lt;p&gt;Mathematics needed 2,300 years to stop trusting the searcher. It never had to think hard about whether its checking improves the next attempt, because there it always did: a rejected proof comes back with a reason attached, and the next version answers that reason. The feedback is so natural nobody bothered to name it.&lt;/p&gt;
 &lt;p&gt;We have to name it. The last post asked what would catch your agent being wrong. One more question, in the same breath: when it catches something, does the next round know?&lt;/p&gt;
 &lt;hr /&gt;
-&lt;p&gt;&lt;em&gt;A follow-up to &lt;/em&gt;&lt;em&gt;The Verification Changelog&lt;/em&gt;&lt;em&gt;, five posts on 2,500 years of verification history.&lt;/em&gt;&lt;br /&gt;
+&lt;p&gt;&lt;em&gt;A follow-up to &lt;strong&gt;The Verification Changelog&lt;/strong&gt;, five posts on 2,500 years of verification history.&lt;/em&gt;&lt;br /&gt;
 &lt;a href=&quot;/posts/the-untrusted-searcher/&quot;&gt;← The Untrusted Searcher&lt;/a&gt;&lt;/p&gt;</description>
   </item>
   <item>
@@ -493,7 +493,7 @@
     <link>https://consciousagency.io/posts/proof-is-a-technology/</link>
     <guid>https://consciousagency.io/posts/proof-is-a-technology/</guid>
     <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-    <description>&lt;p&gt;&lt;em&gt;Part 1 of five in &lt;/em&gt;&lt;em&gt;The Verification Changelog&lt;/em&gt;&lt;em&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
+    <description>&lt;p&gt;&lt;em&gt;Part 1 of five in &lt;strong&gt;The Verification Changelog&lt;/strong&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Somewhere around 1800 BC, a Babylonian scribe pressed a list of Pythagorean triples into wet clay. We call that tablet Plimpton 322, and it predates Pythagoras by roughly a thousand years. The same scribal culture solved quadratic equations and did its arithmetic in base 60, which is why your clock still slices hours into 60 minutes. Egyptian surveyors re-measured the fields after every Nile flood; geometry means land-measurement, literally. These were serious computational cultures, and they were good.&lt;/p&gt;
 &lt;p&gt;What they did not have was proof. And here is the uncomfortable part: they did not miss it. Their verification standard was application. The grain got distributed correctly, or it didn&amp;rsquo;t. The pyramid stood, or it didn&amp;rsquo;t. Knowledge came as recipes (&amp;ldquo;do this, then that, it works&amp;rdquo;), and every successful use was one more confirming instance. That standard is not primitive. Most of software engineering runs on it today; we just call the confirming instances &amp;ldquo;passing tests&amp;rdquo; and &amp;ldquo;works in production.&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;But it checks instances. And instances are all it checks.&lt;/p&gt;
@@ -537,7 +537,7 @@
     <link>https://consciousagency.io/posts/notation-is-compute/</link>
     <guid>https://consciousagency.io/posts/notation-is-compute/</guid>
     <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-    <description>&lt;p&gt;&lt;em&gt;Part 2 of five in &lt;/em&gt;&lt;em&gt;The Verification Changelog&lt;/em&gt;&lt;em&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
+    <description>&lt;p&gt;&lt;em&gt;Part 2 of five in &lt;strong&gt;The Verification Changelog&lt;/strong&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;Try multiplying CXLVII by XXXIX. In the Roman system, that is a job for a trained specialist with a counting board. Written as 147 × 39, it is homework for a ten-year-old. Same numbers, same result, wildly different cost. The whole difference sits in the data structure.&lt;/p&gt;
 &lt;figure style=&quot;margin: 2rem auto; text-align: center;&quot;&gt;
 &lt;svg viewBox=&quot;0 0 560 250&quot; role=&quot;img&quot; aria-label=&quot;The same multiplication in Roman numerals, with no written procedure, and in place-value notation as a columnar calculation&quot; style=&quot;max-width: 460px; width: 100%; height: auto;&quot;&gt;
@@ -582,7 +582,7 @@
     <link>https://consciousagency.io/posts/when-physics-was-the-test-suite/</link>
     <guid>https://consciousagency.io/posts/when-physics-was-the-test-suite/</guid>
     <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-    <description>&lt;p&gt;&lt;em&gt;Part 3 of five in &lt;/em&gt;&lt;em&gt;The Verification Changelog&lt;/em&gt;&lt;em&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
+    <description>&lt;p&gt;&lt;em&gt;Part 3 of five in &lt;strong&gt;The Verification Changelog&lt;/strong&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;In 1734, the philosopher George Berkeley published a pamphlet called &lt;em&gt;The Analyst&lt;/em&gt;, aimed squarely at the mathematics of Newton and Leibniz. His target was the infinitesimal, the vanishing increment &lt;em&gt;dx&lt;/em&gt; that calculus happily divided by and then discarded as if it had never existed. Berkeley called these quantities &amp;ldquo;the ghosts of departed quantities,&amp;rdquo; and the jab landed because it was accurate. Nobody could define an infinitesimal. It was nonzero when you needed to divide by it and zero when you needed it gone, sometimes within the same derivation.&lt;/p&gt;
 &lt;p&gt;It didn&amp;rsquo;t matter. Calculus ran for roughly 150 years on undefined foundations and produced the most successful mathematics anyone had ever seen. Euler alone filled the 18th century with results we still teach, manipulating infinite sums in ways that would fail any modern referee. No collapse. No slow accumulation of nonsense, which is what our intuition about untested systems predicts. The interesting question is why not.&lt;/p&gt;
 &lt;h2&gt;Physics was the test suite&lt;/h2&gt;
@@ -625,7 +625,7 @@
     <link>https://consciousagency.io/posts/the-most-productive-failure/</link>
     <guid>https://consciousagency.io/posts/the-most-productive-failure/</guid>
     <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-    <description>&lt;p&gt;&lt;em&gt;Part 4 of five in &lt;/em&gt;&lt;em&gt;The Verification Changelog&lt;/em&gt;&lt;em&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
+    <description>&lt;p&gt;&lt;em&gt;Part 4 of five in &lt;strong&gt;The Verification Changelog&lt;/strong&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;In September 1930, Königsberg hosted two events that should have been scheduled further apart. On September 7, at a small conference on the epistemology of the exact sciences, a 24-year-old logician named Kurt Gödel mentioned, almost in passing, that no formal system for arithmetic can prove all its true statements. Hardly anyone reacted; John von Neumann pulled him aside afterward, and he was about the only one. The next day, in the same city, David Hilbert gave an address whose closing words went out over the radio and now stand on his gravestone: &amp;ldquo;Wir müssen wissen. Wir werden wissen.&amp;rdquo; We must know. We will know.&lt;/p&gt;
 &lt;p&gt;One day. The most confident sentence in the history of mathematics was broadcast one day after the result that would kill its program had been announced, in the same city.&lt;/p&gt;
 &lt;p&gt;1930 is the year the technology got pointed at itself. It&amp;rsquo;s worth getting the outcome right, because the popular version of what happened next is wrong in a way that still costs real engineering decisions.&lt;/p&gt;
@@ -693,7 +693,7 @@
     <link>https://consciousagency.io/posts/the-untrusted-searcher/</link>
     <guid>https://consciousagency.io/posts/the-untrusted-searcher/</guid>
     <pubDate>Wed, 22 Jul 2026 00:00:00 +0000</pubDate>
-    <description>&lt;p&gt;&lt;em&gt;Part 5 of five in &lt;/em&gt;&lt;em&gt;The Verification Changelog&lt;/em&gt;&lt;em&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
+    <description>&lt;p&gt;&lt;em&gt;Part 5 of five in &lt;strong&gt;The Verification Changelog&lt;/strong&gt;: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;In 1976, Kenneth Appel and Wolfgang Haken proved the four color theorem, and mathematics crossed a line it has never stepped back over. Their proof reduced the problem to 1,936 configurations and checked them in about 1,200 hours of machine time on an IBM 370. No human has read that case analysis. No human ever will. The objection at the time was serious, not reactionary: a proof you cannot read is a proof you must take on trust, and trust in a mainframe was not what Euclid had in mind.&lt;/p&gt;
 &lt;p&gt;What the discipline did over the following fifty years is the best trust story I know, because of its ending. Trust did not migrate to the machines. It became unnecessary.&lt;/p&gt;
 &lt;h2&gt;Ninety-nine percent certain&lt;/h2&gt;

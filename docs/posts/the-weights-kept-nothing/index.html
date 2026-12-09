@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>The Weights Kept Nothing · Conscious Agency</title>
 <meta name="description" content="I trained a small language model on 97,437 chunks of my own notes. It answered zero of 131 questions correctly. The real fix turned out to be a search index bug.">
 <link rel="stylesheet" href="/static/style.css">
@@ -22,20 +23,16 @@
 
 </head>
 <body>
-<header class="site-header">
-  <a class="site-name" href="/">Conscious Agency</a>
-  <nav><a href="/about/">About</a> <a href="/feed.xml">RSS</a></nav>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
 </header>
 <main>
 
-<article>
-  <header>
-    <h1>The Weights Kept Nothing</h1>
-    <p class="post-meta">
-      <time datetime="2026-08-03">August 03, 2026</time>
-      · <a href="/posts/the-weights-kept-nothing.md">markdown version</a>
-    </p>
-  </header>
+<article class="essay">
+  <h1>The Weights Kept Nothing</h1>
+  <p class="margin meta"><time datetime="2026-08-03">3 August 2026</time><br>5 minutes<br><a href="/posts/the-weights-kept-nothing.md">as markdown</a></p>
+  <p class="subtitle">I trained a small language model on 97,437 chunks of my own notes. It answered zero of 131 questions correctly. The real fix turned out to be a search index bug.</p>
   <p>I trained a small language model on my entire personal knowledge base. 8,281 files, 97,437 chunks, a night of pipeline work. Then I asked it 131 questions whose answers were certainly in my notes, and it answered exactly zero of them correctly. Not one. Even a second model judging semantic equivalence agreed: zero.</p>
 <p>I count this as the cleanest result I have gotten from an experiment in a long time, and the reason is the surprise that came after it.</p>
 <h2>Why I built an oracle</h2>
@@ -80,10 +77,14 @@
 [5] <em>Continual learning via sparse memory finetuning</em>, J. Lin et al., Meta (2025). <a href="https://arxiv.org/abs/2510.15103">arxiv.org</a><br>
 [6] <em>Research notes: filesystem memory scores 74 percent on LoCoMo</em>, Letta (2025). <a href="https://www.letta.com/research/">letta.com</a></p>
 </article>
+<nav class="pager" aria-label="More">
+  <p>Before: <a href="/posts/the-half-life-of-a-loop/">The Half-Life of a Loop</a></p>
+  <p>After: <a href="/posts/so-i-built-a-measuring-machine/">The Weights Kept Nothing. So I Built a Measuring Machine</a></p>
+</nav>
 
 </main>
-<footer class="site-footer">
-  <p>Peter Sauer · <a href="/llms.txt">llms.txt</a> · every post also available as plain <a href="/llms-full.txt">markdown</a> · <a href="/imprint/">Legal Notice (Impressum)</a> · <a href="/privacy/">Privacy Policy</a></p>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
 </footer>
 </body>
 </html>
