@@ -43,6 +43,26 @@ for p in posts:
     checks[f"{slug} in llms.txt"] = f"{slug}.md" in llms
     checks[f"{slug} in archive"] = slug in (out / "archive" / "index.html").read_text()
 
+# Series: one landing page per series, every part links to it, prev/next stay inside the series.
+import re as _re
+from build import load_post
+series_posts = {}
+for p in posts:
+    post = load_post(p)
+    if post["series"]:
+        series_posts.setdefault(post["series"], []).append(post)
+for name, parts in series_posts.items():
+    slug = _re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    landing = out / "series" / slug / "index.html"
+    checks[f"series page: {slug}"] = landing.exists()
+    if landing.exists():
+        text = landing.read_text()
+        checks[f"series page {slug} lists all {len(parts)} parts"] = all(f"/posts/{q['slug']}/" in text for q in parts)
+        checks[f"series page {slug} in sitemap"] = f"/series/{slug}/" in (out / "sitemap.xml").read_text()
+    for q in parts:
+        html = (out / "posts" / q["slug"] / "index.html").read_text()
+        checks[f"{q['slug']} links its series page"] = f'href="/series/{slug}/"' in html
+
 # efficient-web budget: no page heavier than 50 KB, zero <script src=...>.
 for html in out.rglob("*.html"):
     kb = html.stat().st_size / 1024

@@ -16,12 +16,18 @@
 {% block content %}
 <article class="essay">
   <h1>{{ post.title }}</h1>
-  <p class="margin meta"><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%-d %B %Y") }}</time><br>{{ post.minutes }} minutes<br>{% if post.series %}{{ post.series }}, part {{ post.part }} of {{ post.parts }}<br>{% endif %}<a href="/posts/{{ post.slug }}.md">as markdown</a></p>
+  <p class="margin meta"><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%-d %B %Y") }}</time><br>{{ post.minutes }} minutes<br>{% if post.series %}<a href="{{ post.s.path }}">{{ post.series }}</a>, part {{ post.part }} of {{ post.parts }}<br>{% endif %}<a href="/posts/{{ post.slug }}.md">as markdown</a></p>
   {% if post.description %}<p class="subtitle">{{ post.description }}</p>{% endif %}
   {{ post.html | safe }}
 </article>
 <nav class="pager" aria-label="More">
+  {% if post.series %}
+  {% if post.series_prev %}<p>Previous part: <a href="/posts/{{ post.series_prev.slug }}/">{{ post.series_prev.title }}</a></p>{% endif %}
+  {% if post.series_next %}<p>Next part: <a href="/posts/{{ post.series_next.slug }}/">{{ post.series_next.title }}</a></p>{% endif %}
+  <p><a href="{{ post.s.path }}">All {{ post.parts }} parts of {{ post.series }}</a></p>
+  {% else %}
   {% if post.older %}<p>Before: <a href="/posts/{{ post.older.slug }}/">{{ post.older.title }}</a></p>{% endif %}
   {% if post.newer %}<p>After: <a href="/posts/{{ post.newer.slug }}/">{{ post.newer.title }}</a></p>{% endif %}
+  {% endif %}
 </nav>
 {% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ s.name }} · {{ site.title }}{% endblock %}
+{% block description %}{{ s.description or site.description }}{% endblock %}
+{% block content %}
+<article class="essay">
+<h1>{{ s.name }}</h1>
+<p class="margin meta">A series<br>{{ s.parts|length }} parts<br>{{ s.minutes }} minutes in all</p>
+{% if s.description %}<p class="subtitle">{{ s.description }}</p>{% endif %}
+{{ s.intro_html | safe }}
+<p><a href="/posts/{{ s.start.slug }}/">Start with part {{ s.start.part }}: {{ s.start.title }}</a></p>
+<h2>All parts</h2>
+<ol class="toc numbered">{% for p in s.parts %}<li><a href="/posts/{{ p.slug }}/"><span class="title">{{ p.title }}</span><span class="leader" aria-hidden="true"></span><span>{{ p.minutes }} min</span></a></li>{% endfor %}</ol>
+</article>
+{% endblock %}

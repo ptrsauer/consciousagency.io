@@ -67,11 +67,71 @@ def load_post(path: Path) -> dict:
         "order": int(meta.get("order", 0) or 0),
         # Optional series name (front matter `series:`); `order` is the part number.
         "series": meta.get("series", ""),
+        # Optional `builds_on: 3, 6` (part numbers of the same series this part gains from).
+        "builds_on_nos": [int(n) for n in re.findall(r"\d+", meta.get("builds_on", ""))],
         "words": len(re.findall(r"[A-Za-z0-9\u00C0-\u024F']+", re.sub(r"<[^>]+>", " ", body))),
         "markdown": body,
         "html": markdown.markdown(body, extensions=MD_EXTENSIONS),
         "url": f"{SITE['url']}/posts/{slug}/",
     }
+
+
+def nums(text: str) -> list[int]:
+    return [int(n) for n in re.findall(r"\d+", text or "")]
+
+
+def load_series(parts_by_name: dict[str, list[dict]]) -> dict[str, dict]:
+    """Series landing data: `series/<slug>.md` front matter + intro, joined with the parts.
+
+    Front matter keys: title (= the `series:` value of the posts), slug, description,
+    start (part number), entries (part numbers readable without any other part),
+    strands ("Label = 1 2 9; Other label = 3 4"). Series without a file still get a
+    landing page with defaults (start at part 1, the parts without `builds_on` as entries).
+    """
+    meta_by_name = {}
+    for path in sorted((ROOT / "series").glob("*.md")) if (ROOT / "series").exists() else []:
+        meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+        meta["intro_html"] = markdown.markdown(body, extensions=MD_EXTENSIONS) if body.strip() else ""
+        meta.setdefault("slug", path.stem)
+        meta_by_name[meta.get("title", path.stem)] = meta
+    shelf = {}
+    for name, parts in parts_by_name.items():
+        meta = meta_by_name.get(name, {})
+        slug = meta.get("slug") or re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        by_no = {p["part"]: p for p in parts}
+        entries = [by_no[n] for n in nums(meta.get("entries", "")) if n in by_no] or [
+            p for p in parts if not p["builds_on_nos"]
+        ]
+        strands = []
+        for chunk in (meta.get("strands", "") or "").split(";"):
+            label, _, ns = chunk.partition("=")
+            if label.strip() and ns.strip():
+                strands.append({"label": label.strip(), "parts": [by_no[n] for n in nums(ns) if n in by_no]})
+        info = {
+            "name": name,
+            "slug": slug,
+            "path": f"/series/{slug}/",
+            "url": f"{SITE['url']}/series/{slug}/",
+            "description": meta.get("description", ""),
+            "intro_html": meta.get("intro_html", ""),
+            "parts": parts,
+            "start": by_no.get((nums(meta.get("start", "")) or [1])[0], parts[0]),
+            "entries": entries,
+            "strands": strands,
+            "minutes": sum(p["minutes"] for p in parts),
+            "first_date": parts[0]["date"],
+            "last_date": max(p["date"] for p in parts),
+        }
+        for i, post in enumerate(parts):
+            post["s"] = info
+            post["series_prev"] = parts[i - 1] if i > 0 else None
+            post["series_next"] = parts[i + 1] if i + 1 < len(parts) else None
+            post["builds_on"] = [by_no[n] for n in post["builds_on_nos"] if n in by_no]
+            post["leads_to"] = [q for q in parts if post["part"] in q["builds_on_nos"]]
+            post["is_entry"] = post in entries
+            post["strand"] = next((st["label"] for st in strands if post in st["parts"]), "")
+        shelf[name] = info
+    return shelf
 
 
 def rfc822(d: date) -> str:
@@ -111,6 +171,8 @@ def build() -> Path:
     for name, parts in series.items():
         for i, post in enumerate(parts, 1):
             post["part"], post["parts"] = i, len(parts)
+    shelf = load_series(series)
+    env.globals["shelf"] = shelf
     years: dict[int, list[dict]] = {}
     for post in posts:
         years.setdefault(post["date"].year, []).append(post)
@@ -124,6 +186,21 @@ def build() -> Path:
         )
         (out / "posts" / f"{post['slug']}.md").write_text(
             post["markdown"], encoding="utf-8"
+        )
+
+    # Series landing pages ("start here" for each series).
+    for info in shelf.values():
+        page_dir = out / "series" / info["slug"]
+        page_dir.mkdir(parents=True)
+        (page_dir / "index.html").write_text(
+            env.get_template("series.html").render(s=info, posts=posts), encoding="utf-8"
+        )
+
+    # Optional site-wide entry page, if the design ships one.
+    if (ROOT / "templates" / "start.html").exists():
+        (out / "start").mkdir()
+        (out / "start" / "index.html").write_text(
+            env.get_template("start.html").render(posts=posts, series=series), encoding="utf-8"
         )
 
     # Standalone pages (about, ...).
@@ -184,7 +261,11 @@ def build() -> Path:
     )
 
     # Sitemap.
-    urls = [SITE["url"] + "/", SITE["url"] + "/archive/"] + [p["url"] for p in posts]
+    urls = (
+        [SITE["url"] + "/", SITE["url"] + "/archive/"]
+        + [info["url"] for info in shelf.values()]
+        + [p["url"] for p in posts]
+    )
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
