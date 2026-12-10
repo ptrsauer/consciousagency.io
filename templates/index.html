@@ -2,13 +2,24 @@
 {% block content %}
 <section class="opening">
   <p>Research, experiments and reflections by {{ site.author }}: on running AI agents, on what verification buys, and on what is left after measuring.</p>
+  <p class="newhere">New to this site? <a href="/start/">Three ways in</a>: one essay, a series, or everything.</p>
 </section>
-<ol class="toc" reversed>
+{% set ns = namespace(seen=[]) %}
+<ol class="toc book">
 {% for post in posts %}
+{% if post.series %}{% if post.series not in ns.seen %}{% set ns.seen = ns.seen + [post.series] %}{% set s = post.s %}
+  <li class="chapter">
+    <a href="{{ s.path }}"><span class="title">{{ s.name }}</span><span class="leader" aria-hidden="true"></span><span>{{ s.parts|length }} parts · {{ s.minutes|duration }} · <time datetime="{{ s.last_date.isoformat() }}">{{ s.last_date.strftime("%-d %b") }}</time></span></a>
+    {% if s.description %}<p>{{ s.description }}</p>{% endif %}
+    <ol class="parts">{% for p in s.parts[:3] %}<li><a href="/posts/{{ p.slug }}/">{{ p.title }}{% if p is sameas s.start %} <span class="begin">begin here →</span>{% endif %}</a></li>{% endfor %}</ol>
+    {% if s.parts|length > 3 %}<details class="more"><summary>{{ s.parts|length - 3 }} more parts</summary><ol class="parts" start="4">{% for p in s.parts[3:] %}<li><a href="/posts/{{ p.slug }}/">{{ p.title }}</a></li>{% endfor %}</ol></details>{% endif %}
+  </li>
+{% endif %}{% else %}
   <li>
     <a href="/posts/{{ post.slug }}/"><span class="title">{{ post.title }}</span><span class="leader" aria-hidden="true"></span><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%-d %b") }}</time></a>
     {% if post.description %}<p>{{ post.description }}</p>{% endif %}
   </li>
+{% endif %}
 {% endfor %}
 </ol>
 {% endblock %}

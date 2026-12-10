@@ -117,3 +117,30 @@ pre code { background: none; padding: 0; }
   .top nav { white-space: nowrap; }
   .top nav a:first-child { margin-left: 0; }
 }
+
+/* Variant C "Book": a start page, series as chapters in the contents, a reading track on each part */
+.opening .newhere { font-style: normal; font-size: 1.05rem; color: var(--fg-soft); margin-top: 1.25rem; }
+.toc.book > li.chapter { margin-bottom: 2rem; }
+.toc .parts { margin: 0.6rem 0 0; padding-left: 2rem; font-size: 0.98rem; color: var(--muted); }
+.toc .parts li { margin: 0 0 0.2rem; }
+.toc .parts a { display: inline; color: var(--fg-soft); text-decoration: none; }
+.toc .parts a:hover { color: var(--link); text-decoration: underline; }
+.begin { font: 400 0.75rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--link); margin-left: 0.3rem; }
+.begin-box a { display: inline-block; border: 1px solid var(--link); padding: 0.55rem 0.9rem; text-decoration: none; margin: 0.5rem 0; }
+.begin-box a:hover { background: var(--code-bg); }
+.aside { font-size: 1rem; color: var(--fg-soft); }
+.roman { color: var(--muted); }
+.toc .no { color: var(--muted); }
+.essay .toc li { margin-bottom: 0.5rem; }
+.track { display: flex; flex-wrap: wrap; gap: 2px; margin: 0.35rem 0 0.25rem; max-width: 12rem; }
+.track i { width: 6px; height: 10px; border: 1px solid var(--muted); }
+.track i.done { background: var(--muted); }
+.track i.now { background: var(--accent); border-color: var(--accent); }
+.series-box { max-width: var(--text); margin: 3rem 0 0; padding: 1.1rem 1.25rem; background: var(--code-bg); }
+.series-box p { margin: 0.25rem 0; font-size: 1rem; color: var(--fg-soft); }
+.series-box .kicker { font: 400 0.8rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.series-box .next { font-size: 1.35rem; line-height: 1.25; }
+.series-box + .pager { border-top: 0; }
+.toc .more { margin: 0.2rem 0 0 2rem; font-size: 0.95rem; }
+.toc .more summary { cursor: pointer; color: var(--link); padding-block: 0.3rem; }
+.toc .more .parts { padding-left: 2rem; margin-left: -2rem; }

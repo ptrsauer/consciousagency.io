@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Start here · {{ site.title }}{% endblock %}
+{% block content %}
+{% set standalone = posts|rejectattr("series")|list %}
+<article class="essay">
+<h1>Start here</h1>
+<p class="subtitle">Research, experiments and reflections by {{ site.author }}: on running AI agents, on what verification buys, and on what is left after measuring. Three ways in.</p>
+<h2>Read one essay</h2>
+<p>The newest piece that stands alone: <a href="/posts/{{ standalone[0].slug }}/">{{ standalone[0].title }}</a> ({{ standalone[0].minutes }} min). {{ standalone[0].description }}</p>
+<h2>Follow a series</h2>
+{% for s in shelf.values()|sort(attribute="last_date", reverse=True) %}
+<p><a href="{{ s.path }}">{{ s.name }}</a>, {{ s.parts|length }} parts, {{ s.minutes|duration }}. {{ s.description }} <a href="/posts/{{ s.start.slug }}/">Begin with part {{ s.start.part }}</a>.</p>
+{% endfor %}
+<h2>Browse everything</h2>
+<p>All {{ posts|length }} pieces by series and by year are on the <a href="/archive/">contents</a> page.</p>
+</article>
+{% endblock %}

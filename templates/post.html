@@ -16,15 +16,21 @@
 {% block content %}
 <article class="essay">
   <h1>{{ post.title }}</h1>
-  <p class="margin meta"><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%-d %B %Y") }}</time><br>{{ post.minutes }} minutes<br>{% if post.series %}<a href="{{ post.s.path }}">{{ post.series }}</a>, part {{ post.part }} of {{ post.parts }}<br>{% endif %}<a href="/posts/{{ post.slug }}.md">as markdown</a></p>
+  <p class="margin meta"><time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime("%-d %B %Y") }}</time><br>{{ post.minutes }} minutes<br>{% if post.series %}{% set before = post.s.parts[:post.part - 1]|sum(attribute="minutes") %}<a href="{{ post.s.path }}">{{ post.series }}</a><br>part {{ post.part }} of {{ post.parts }}<br><span class="track" aria-hidden="true">{% for p in post.s.parts %}<i class="{{ 'done' if p.part < post.part else ('now' if p.part == post.part else '') }}"></i>{% endfor %}</span>{{ before }} min before this part, {{ post.s.minutes - before - post.minutes }} min after<br>{% endif %}<a href="/posts/{{ post.slug }}.md">as markdown</a></p>
   {% if post.description %}<p class="subtitle">{{ post.description }}</p>{% endif %}
   {{ post.html | safe }}
 </article>
+{% if post.series and post.series_next %}
+<nav class="series-box" aria-label="Continue {{ post.series }}">
+  <p class="kicker">Continue · part {{ post.series_next.part }} of {{ post.parts }}</p>
+  <p class="next"><a href="/posts/{{ post.series_next.slug }}/">{{ post.series_next.title }}</a></p>
+  {% if post.series_next.description %}<p>{{ post.series_next.description }}</p>{% endif %}
+</nav>
+{% endif %}
 <nav class="pager" aria-label="More">
   {% if post.series %}
   {% if post.series_prev %}<p>Previous part: <a href="/posts/{{ post.series_prev.slug }}/">{{ post.series_prev.title }}</a></p>{% endif %}
-  {% if post.series_next %}<p>Next part: <a href="/posts/{{ post.series_next.slug }}/">{{ post.series_next.title }}</a></p>{% endif %}
-  <p><a href="{{ post.s.path }}">All {{ post.parts }} parts of {{ post.series }}</a></p>
+  <p><a href="{{ post.s.path }}">Contents of {{ post.series }}</a></p>
   {% else %}
   {% if post.older %}<p>Before: <a href="/posts/{{ post.older.slug }}/">{{ post.older.title }}</a></p>{% endif %}
   {% if post.newer %}<p>After: <a href="/posts/{{ post.newer.slug }}/">{{ post.newer.title }}</a></p>{% endif %}

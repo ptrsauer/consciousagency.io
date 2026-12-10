@@ -4,11 +4,17 @@
 {% block content %}
 <article class="essay">
 <h1>{{ s.name }}</h1>
-<p class="margin meta">A series<br>{{ s.parts|length }} parts<br>{{ s.minutes|duration }} in all</p>
+<p class="margin meta">{{ s.parts|length }} parts<br>{{ s.minutes|duration }} in all<br>about {{ (s.minutes / s.parts|length)|round|int }} minutes each</p>
 {% if s.description %}<p class="subtitle">{{ s.description }}</p>{% endif %}
 {{ s.intro_html | safe }}
-<p><a href="/posts/{{ s.start.slug }}/">Start with part {{ s.start.part }}: {{ s.start.title }}</a></p>
-<h2>All parts</h2>
-<ol class="toc numbered">{% for p in s.parts %}<li><a href="/posts/{{ p.slug }}/"><span class="title">{{ p.title }}</span><span class="leader" aria-hidden="true"></span><span>{{ p.minutes }} min</span></a></li>{% endfor %}</ol>
+<p class="begin-box"><a href="/posts/{{ s.start.slug }}/">Begin with part {{ s.start.part }}: {{ s.start.title }} →</a></p>
+{% if s.entries|length > 1 %}<p class="aside">Short on time? These also read on their own: {% for e in s.entries if e is not sameas s.start %}<a href="/posts/{{ e.slug }}/">{{ e.part }}. {{ e.title }}</a>{{ " · " if not loop.last }}{% endfor %}.</p>{% endif %}
+<h2>Contents</h2>
+{% if s.strands %}{% for st in s.strands %}
+<h3><span class="roman">{{ ["I","II","III","IV","V","VI","VII","VIII"][loop.index0] }}.</span> {{ st.label }}</h3>
+<ol class="toc numbered-by-part">{% for p in st.parts %}<li><a href="/posts/{{ p.slug }}/"><span class="title"><span class="no">{{ p.part }}.</span> {{ p.title }}</span><span class="leader" aria-hidden="true"></span><span>{{ p.minutes }} min</span></a></li>{% endfor %}</ol>
+{% endfor %}{% else %}
+<ol class="toc numbered-by-part">{% for p in s.parts %}<li><a href="/posts/{{ p.slug }}/"><span class="title"><span class="no">{{ p.part }}.</span> {{ p.title }}</span><span class="leader" aria-hidden="true"></span><span>{{ p.minutes }} min</span></a></li>{% endfor %}</ol>
+{% endif %}
 </article>
 {% endblock %}
