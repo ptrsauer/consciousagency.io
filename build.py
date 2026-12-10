@@ -150,6 +150,8 @@ def build() -> Path:
         autoescape=select_autoescape(["html"]),
     )
     env.globals["site"] = SITE
+    # Reading time of a whole series: minutes below 90, then hours to the half hour.
+    env.filters["duration"] = lambda m: f"{m} minutes" if m < 90 else f"about {round(m / 30) / 2:g} hours"
 
     # Newest date first; within one date, lower `order` (earlier series part) first.
     posts = sorted(

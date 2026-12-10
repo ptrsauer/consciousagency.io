@@ -4,7 +4,7 @@
 {% block content %}
 <article class="essay">
 <h1>{{ s.name }}</h1>
-<p class="margin meta">A series<br>{{ s.parts|length }} parts<br>{{ s.minutes }} minutes in all</p>
+<p class="margin meta">A series<br>{{ s.parts|length }} parts<br>{{ s.minutes|duration }} in all</p>
 {% if s.description %}<p class="subtitle">{{ s.description }}</p>{% endif %}
 {{ s.intro_html | safe }}
 <p><a href="/posts/{{ s.start.slug }}/">Start with part {{ s.start.part }}: {{ s.start.title }}</a></p>
