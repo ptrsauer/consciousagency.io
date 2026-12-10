@@ -7,7 +7,8 @@
 
 from pathlib import Path
 
-from build import build
+from build import build, load_post
+import re as _re
 
 out = build()
 posts = sorted((Path(__file__).parent / "posts").glob("*.md"))
@@ -38,14 +39,16 @@ feed = (out / "feed.xml").read_text()
 llms = (out / "llms.txt").read_text()
 for p in posts:
     slug = p.stem[11:]
-    checks[f"{slug} in index"] = slug in index_html
+    # Reachable from the home page: listed directly, or through its series page.
+    series_name = load_post(p)["series"]
+    series_slug = _re.sub(r"[^a-z0-9]+", "-", series_name.lower()).strip("-")
+    checks[f"{slug} reachable from index"] = slug in index_html or (
+        bool(series_name) and f"/series/{series_slug}/" in index_html)
     checks[f"{slug} in feed"] = slug in feed
     checks[f"{slug} in llms.txt"] = f"{slug}.md" in llms
     checks[f"{slug} in archive"] = slug in (out / "archive" / "index.html").read_text()
 
 # Series: one landing page per series, every part links to it, prev/next stay inside the series.
-import re as _re
-from build import load_post
 series_posts = {}
 for p in posts:
     post = load_post(p)
