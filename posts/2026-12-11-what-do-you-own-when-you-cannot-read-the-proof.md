@@ -8,7 +8,7 @@ order: 1
 builds_on: 
 ---
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 On 20 November 2026 Levent Alpöge published a note of 4 pages. Its claim: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." [1] The note does not contain the proof. The proof is a Lean export of 175,187 files and 17,374,215 lines [2]. A day later the Lean FRO and the Mathlib Initiative confirmed that the statement being proved is the one Mathlib itself calls the Riemann Hypothesis, and wrote: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." [3] By 27 November Andrew Sutherland at MIT had pushed the whole export through two independently written kernels. Both accepted it [2].
 

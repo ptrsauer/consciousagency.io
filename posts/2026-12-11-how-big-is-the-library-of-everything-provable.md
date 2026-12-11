@@ -8,7 +8,7 @@ order: 2
 builds_on: 
 ---
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 Jorge Luis Borges described the library in 1941. Every book in it has the same format: "each book is of four hundred and ten pages; each page, of forty lines, each line, of some eighty letters", and "the orthographical symbols are twenty-five in number" [1]. The library holds every book that can be written this way. That makes 1,312,000 characters per book and 25 to the power of 1,312,000 books, a number with 1,834,098 digits (my arithmetic, from his format). It is finite, and it contains everything: the true catalogue of the library, thousands of false catalogues, and the proof that the true one is false.
 

@@ -1,7 +1,7 @@
 # What Do You Own When You Cannot Read the Proof?
 (2026-12-11, https://consciousagency.io/posts/what-do-you-own-when-you-cannot-read-the-proof/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 On 20 November 2026 Levent Alpöge published a note of 4 pages. Its claim: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." [1] The note does not contain the proof. The proof is a Lean export of 175,187 files and 17,374,215 lines [2]. A day later the Lean FRO and the Mathlib Initiative confirmed that the statement being proved is the one Mathlib itself calls the Riemann Hypothesis, and wrote: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." [3] By 27 November Andrew Sutherland at MIT had pushed the whole export through two independently written kernels. Both accepted it [2].
 
@@ -70,7 +70,7 @@ This series takes the four moves one at a time, in 23 short essays, each around 
 # How Big Is the Library of Everything Provable?
 (2026-12-11, https://consciousagency.io/posts/how-big-is-the-library-of-everything-provable/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 Jorge Luis Borges described the library in 1941. Every book in it has the same format: "each book is of four hundred and ten pages; each page, of forty lines, each line, of some eighty letters", and "the orthographical symbols are twenty-five in number" [1]. The library holds every book that can be written this way. That makes 1,312,000 characters per book and 25 to the power of 1,312,000 books, a number with 1,834,098 digits (my arithmetic, from his format). It is finite, and it contains everything: the true catalogue of the library, thousands of false catalogues, and the proof that the true one is false.
 
@@ -142,7 +142,7 @@ Nearly everything in the library is true and of no interest to anyone, and its c
 # What Makes a True Statement Interesting?
 (2026-12-11, https://consciousagency.io/posts/what-makes-a-true-statement-interesting/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 One small mathematical universe has been unfolded completely. The Equational Theories Project took the 4,694 simplest equational laws on magmas (sets with one binary operation and no further rules) and settled every implication between them, 22,028,942 in all, each validated by the proof checker Lean [1]. It is a real achievement and nearly all of it is dull. I take that to be the normal condition of any universe of checked statements: most true statements are true for boring reasons.
 
@@ -213,7 +213,7 @@ The definition has an observer in it. What is steep for one compressor is flat f
 # Is a Shorter Proof New Knowledge?
 (2026-12-11, https://consciousagency.io/posts/is-a-shorter-proof-new-knowledge/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 I come to mathematics from programming languages, and what I see in the machine-checked proof of the Riemann Hypothesis from November 2026, an export of 17,374,215 lines of Lean [1], is a binary.
 
@@ -265,7 +265,7 @@ Mathematicians have always treated the short proof as a find in its own right. P
 
 ## Nothing new, strictly speaking
 
-There is an objection, and I raised it myself in the conversation this series grew out of, coming from the other side. I had been arguing that real progress needs new information, and that new information comes from outside: from observation and experiment. Simulations, synthetic data and world models can sharpen a smaller model, but they cannot tell it anything the larger one did not contain. Information theory has a theorem of this shape. If Z is computed from Y alone, Z cannot know more about the source X than Y did [7].
+There is an objection, and I raised it myself in the conversation [this series](/series/the-unfolded-universe/) grew out of, coming from the other side. I had been arguing that real progress needs new information, and that new information comes from outside: from observation and experiment. Simulations, synthetic data and world models can sharpen a smaller model, but they cannot tell it anything the larger one did not contain. Information theory has a theorem of this shape. If Z is computed from Y alone, Z cannot know more about the source X than Y did [7].
 
 By that standard a shorter proof contains nothing new, and neither does any theorem. Everything provable is already fixed by the axioms. Yet nobody who has understood a proof would say they learned nothing.
 
@@ -293,7 +293,7 @@ The 14,092 proofs above became shorter for the system that checks them. Whether 
 # Can a Concept Be Too Compressed?
 (2026-12-11, https://consciousagency.io/posts/can-a-concept-be-too-compressed/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 A useful way to think about mathematical concepts is as compression. A good definition lets you say in one line what used to take a page, and proofs that use it get shorter. That effect is measurable: when a model extracted 16 reusable lemmas from the Metamath library, 14,092 of 27,220 proofs became shorter [1]. Jürgen Schmidhuber built a whole theory of curiosity on the idea that progress is the shortening of an observer's description of the world [2].
 
@@ -339,7 +339,7 @@ Keeping several levels has a price. Every one of them has to be learned and kept
 # How Tall Can a Step Be?
 (2026-12-11, https://consciousagency.io/posts/how-tall-can-a-step-be/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 George Miller's paper from 1956 has its result in the title: "The magical number seven, plus or minus two" [1]. Nelson Cowan's reconsideration from 2001 puts the number lower, and again in the title: "The magical number 4 in short-term memory" [2]. Either way, a person can hold a handful of things in mind at once.
 
@@ -427,7 +427,7 @@ The handful is about 4, and I know of no training that has changed it. If the he
 # What Do You Tell Someone Who Cannot Climb Yet?
 (2026-12-11, https://consciousagency.io/posts/what-do-you-tell-someone-who-cannot-climb-yet/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 I can follow a blog post by Terence Tao. Most of his papers I cannot follow; the structure is there, I just can't climb to it in the time I have. From where I sit those papers are hard to tell from noise, and I know the limit is mine.
 
@@ -475,17 +475,17 @@ A ladder and a comfortable story feel the same from below. Standing on the third
 # Who Names What the Machines Find?
 (2026-12-11, https://consciousagency.io/posts/who-names-what-the-machines-find/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 In 1865 Rudolf Clausius had a quantity and no name for it. He considered calling it the Verwandlungsinhalt of a body, its transformation content, and decided against a German word: names for quantities this important should come from the old languages, so that every modern language can use them unchanged. He took the Greek τροπή, transformation. Then he did something deliberate with the sound. He formed the word entropy to be as similar as possible to the word energy, because the two quantities are so closely related in their physical meaning that a certain likeness in their names seemed useful to him [1].
 
 That is one paragraph in a paper on heat, and it contains a naming policy: roots that travel between languages, and similar sound where the meaning is related. The word is still in use 161 years later.
 
-Machines that condense proofs have the same problem and no Clausius. Condensing means finding a definition that makes many proofs shorter (part 4). The definition needs an identifier, and for the kernel any unique string will do.
+Machines that condense proofs have the same problem and no Clausius. Condensing means finding a definition that makes many proofs shorter ([part 4](/posts/is-a-shorter-proof-new-knowledge/)). The definition needs an identifier, and for the kernel any unique string will do.
 
 ## Three layers
 
-I started this series with 2 layers in mind, the unfolded universe and what we make of it. I now count 3.
+I started [this series](/series/the-unfolded-universe/) with 2 layers in mind, the unfolded universe and what we make of it. I now count 3.
 
 <figure id="fig-layers" style="margin: 2.5rem auto; text-align: center;">
 <svg viewBox="0 0 640 262" role="img" aria-label="Schematic of three stacked layers. Bottom, widest: the unfolded universe, everything checked. Middle: condensed along the machine's questions, with names like fn_42. Top, narrowest: a catalogue along our questions, with names people can say. Condensing leads from the bottom to the middle layer, naming and translating from the middle to the top." style="max-width: 620px; width: 100%; height: auto;">
@@ -507,7 +507,7 @@ I started this series with 2 layers in mind, the unfolded universe and what we m
 <figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Schematic. The kernel guards the bottom layer. Nothing comparable guards the step to the top layer, where a name is a claim about a concept.</figcaption>
 </figure>
 
-At the bottom lies everything that has been checked, most of it of no interest to anyone. In the middle is what the machine has condensed for itself: abstractions that shorten its own proofs, picked by its own learning curve, in whatever order suits its own compressor. On top is a catalogue arranged along our questions, with concepts a person can hold in a handful of chunks (part 6) and words a person can say. I had filed the way from the middle layer to the top under translation without looking at it closely. A large part of it is naming.
+At the bottom lies everything that has been checked, most of it of no interest to anyone. In the middle is what the machine has condensed for itself: abstractions that shorten its own proofs, picked by its own learning curve, in whatever order suits its own compressor. On top is a catalogue arranged along our questions, with concepts a person can hold in a handful of chunks ([part 6](/posts/how-tall-can-a-step-be/)) and words a person can say. I had filed the way from the middle layer to the top under translation without looking at it closely. A large part of it is naming.
 
 ## fn_42
 
@@ -525,9 +525,9 @@ Other fields have solved the practical side. The World Health Organization assig
 
 Mathematics mostly went another way and names things after people. A Frobenius algebra tells you who, and nothing about what. Mathlib, the library behind the Riemann certificate, does have a convention for the names of theorems: "Often the name of theorem simply describes the conclusion", which yields names like mul_comm and add_le_add_left [5]. That is a grammar for the shape of a statement. What a concept is good for is outside its scope.
 
-My proposal is a sketch and I have not tested it. Concepts found by machines should get their names from a small grammar of the pharmaceutical kind: stems that say which family a concept belongs to, Clausius's rule that related things sound related, and words that can be pronounced and that wake an image. One rule I added after trying it: a new word should be far enough from existing words that a speech recogniser does not turn it into one of them. (In a small test with cloned voices in 4 languages my candidate Distillor came back as distiller.) A good name is a very short explanation, the first rung of the ladder from part 7. The wish for new words is not only mine. In 2025 a group of researchers argued that understanding AI systems will need new words in both directions: for machine concepts that we lack, and for human concepts that we want the machine to have [6].
+My proposal is a sketch and I have not tested it. Concepts found by machines should get their names from a small grammar of the pharmaceutical kind: stems that say which family a concept belongs to, Clausius's rule that related things sound related, and words that can be pronounced and that wake an image. One rule I added after trying it: a new word should be far enough from existing words that a speech recogniser does not turn it into one of them. (In a small test with cloned voices in 4 languages my candidate Distillor came back as distiller.) A good name is a very short explanation, the first rung of the ladder from [part 7](/posts/what-do-you-tell-someone-who-cannot-climb-yet/). The wish for new words is not only mine. In 2025 a group of researchers argued that understanding AI systems will need new words in both directions: for machine concepts that we lack, and for human concepts that we want the machine to have [6].
 
-If the machine names its own concepts for us, it has to predict which image a word wakes in a human head, and that makes it the human simulator of part 7, with fn_34 as the warning. If we do the naming, we have to understand the concept first, and understanding is the slow part. In both cases the name is a claim about the concept, and it is the one claim in the whole chain that has no kernel behind it. What would we have to be able to check in order to know that a name fits?
+If the machine names its own concepts for us, it has to predict which image a word wakes in a human head, and that makes it the human simulator of [part 7](/posts/what-do-you-tell-someone-who-cannot-climb-yet/), with fn_34 as the warning. If we do the naming, we have to understand the concept first, and understanding is the slow part. In both cases the name is a claim about the concept, and it is the one claim in the whole chain that has no kernel behind it. What would we have to be able to check in order to know that a name fits?
 
 *Sources:*<br>
 [1] *Ueber verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie*, R. Clausius, Annalen der Physik 125 (1865), p. 390. [web.lemoyne.edu](https://web.lemoyne.edu/GIUNTA/Clausius1865.pdf)<br>
@@ -544,7 +544,7 @@ If the machine names its own concepts for us, it has to predict which image a wo
 # How Many Mathematical Universes Are There?
 (2026-12-11, https://consciousagency.io/posts/how-many-mathematical-universes-are-there/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 The Lean proof of the Riemann Hypothesis that was announced in November 2026 rests, at the very bottom, on three axioms with unglamorous names: propext, Classical.choice and Quot.sound (roughly: propositions that imply each other are equal, a choice principle, and a rule for forming quotients) [1]. Everything in its 17,374,215 lines follows from those and the rules of Lean's type theory. When I picture machines unfolding mathematics into a universe of checked statements, this is the universe I picture.
 
@@ -560,7 +560,7 @@ Joel David Hamkins has argued that set theorists should take this at face value.
 
 ## Maps
 
-That last part answers a question I asked in the conversation this series grew out of. If different foundations unfold different universes, are there maps between them?
+That last part answers a question I asked in the conversation [this series](/series/the-unfolded-universe/) grew out of. If different foundations unfold different universes, are there maps between them?
 
 There are, and building them is an established craft. Cohen's method, forcing, constructs a neighbouring universe from a given one. A translation due to Gödel and Gentzen assigns to every classical statement A a statement g(A) such that g(A) "is provable intuitionistically if and only if A is provable classically" [5]. Nothing classical is lost on the constructive side; it is stated differently. Voevodsky's model shows that a type theory with one univalent universe "is at least as consistent as ZFC with two inaccessible cardinals" [6]. Mario Carneiro's thesis does the same for Lean's type theory: "Lean is consistent if ZFC + {there are n inaccessible cardinals | n ∈ ω} is" [7]. And the fork itself has been walked inside a proof checker. Jesse Han and Floris van Doorn formalized the independence of the continuum hypothesis in Lean 3, with "forcing arguments for both directions" [8].
 
@@ -595,7 +595,7 @@ Lean unfolds one branch of that tree, with the axioms its authors chose. A machi
 # Is Constructive Mathematics the Machine's Native Tongue?
 (2026-12-11, https://consciousagency.io/posts/is-constructive-mathematics-the-machines-native-tongue/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 Proof checkers like Lean rest on a correspondence I know from programming languages: a proposition is a type, and a proof is a program of that type. The Stanford Encyclopedia gives the textbook example: "a constructive proof that there are arbitrarily large primes becomes a program which given any number produces a larger prime together with proofs that it indeed is larger and indeed is prime" [1].
 
@@ -646,7 +646,7 @@ If the machines drift constructive and we stay classical, both sides would be pr
 # What Sets the Clock of a Learning Loop?
 (2026-12-11, https://consciousagency.io/posts/what-sets-the-clock-of-a-learning-loop/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 In mathematics the machines are now ahead of us in one specific sense: since November 2026 a proof of the Riemann Hypothesis exists as 17,374,215 lines of Lean, accepted by two independent proof checkers and understood by no human [1]. I wanted to know why mathematics went first, and I think the answer is a clock.
 
@@ -691,7 +691,7 @@ The loop corrects what it can see. For everything else somebody has to decide wh
 # How Much Computing Fits in a Kilogram?
 (2026-12-11, https://consciousagency.io/posts/how-much-computing-fits-in-a-kilogram/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 Learning loops feed each other. Better models build better instruments, better instruments feed better models, and on paper that grows exponentially for as long as there is energy. Energy efficiency is itself such a loop. After a year in which machines produced a proof of the Riemann Hypothesis in 17,374,215 lines [1], I wanted to know where the floor is.
 
@@ -783,11 +783,11 @@ Faust wanted to know "was die Welt / Im Innersten zusammenhält", what holds the
 # Is More Computing Ever Enough?
 (2026-12-11, https://consciousagency.io/posts/is-more-computing-ever-enough/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
-In 1960 Freeman Dyson proposed looking for other civilizations by their waste heat. An advanced species, he reasoned, would end up using all the light of its star, so that "any intelligent species should be found occupying an artificial biosphere which completely surrounds its parent star" [1]. The sun puts out 3.828 × 10²⁶ watts [2]. A star is the largest power plant in its neighbourhood, which makes it a good test for the question the last part left open: if computing is limited by energy, does enough energy end the limits?
+In 1960 Freeman Dyson proposed looking for other civilizations by their waste heat. An advanced species, he reasoned, would end up using all the light of its star, so that "any intelligent species should be found occupying an artificial biosphere which completely surrounds its parent star" [1]. The sun puts out 3.828 × 10²⁶ watts [2]. A star is the largest power plant in its neighbourhood, which makes it a good test for the question [the last part](/posts/how-much-computing-fits-in-a-kilogram/) left open: if computing is limited by energy, does enough energy end the limits?
 
-Spend all of that power on the cheapest operation physics allows, erasing one bit at Landauer's price (part 12). At room temperature, 300 kelvin, a bit costs 2.87 × 10⁻²¹ joules [3]. One year of sunlight pays for 4.2 × 10⁵⁴ erasures, which is about 2¹⁸¹. A machine that does nothing except count gets through 181 bits in a year. To count to 2²⁵⁶, the size of an ordinary cryptographic key space, it would need 2.75 × 10²² years.
+Spend all of that power on the cheapest operation physics allows, erasing one bit at Landauer's price ([part 12](/posts/how-much-computing-fits-in-a-kilogram/)). At room temperature, 300 kelvin, a bit costs 2.87 × 10⁻²¹ joules [3]. One year of sunlight pays for 4.2 × 10⁵⁴ erasures, which is about 2¹⁸¹. A machine that does nothing except count gets through 181 bits in a year. To count to 2²⁵⁶, the size of an ordinary cryptographic key space, it would need 2.75 × 10²² years.
 
 <figure id="fig-dyson" style="margin: 2.5rem auto; text-align: center;">
 <svg viewBox="0 0 640 250" role="img" aria-label="Bar chart on a scale of bits. The whole power of the sun pays for counting to 2 to the 181.5 (the sun for 1 year, computer at 300 K), 188.0 (the sun for 1 year, computer at 3.2 K), 214.7 (the sun for 10 billion years, at 300 K). A 256-bit key space needs 2 to the 256." style="max-width: 620px; width: 100%; height: auto;">
@@ -821,7 +821,7 @@ Bruce Schneier ran this argument in 1996 with a computer cooled to 3.2 kelvin. H
 
 ## One bit per doubling
 
-Worse than the size of these numbers is how they grow. A second Dyson sphere around a second sun buys exactly 1 more bit. A galaxy of 10¹¹ suns buys about 37. Any problem whose cost doubles with each added symbol eats hardware at this rate, and searching for proofs is such a problem: the number of candidate proofs of length n grows exponentially with n (part 2).
+Worse than the size of these numbers is how they grow. A second Dyson sphere around a second sun buys exactly 1 more bit. A galaxy of 10¹¹ suns buys about 37. Any problem whose cost doubles with each added symbol eats hardware at this rate, and searching for proofs is such a problem: the number of candidate proofs of length n grows exponentially with n ([part 2](/posts/how-big-is-the-library-of-everything-provable/)).
 
 There is a best possible way of searching blindly. Leonid Levin's universal search runs all programs side by side and gives shorter programs a larger share of the time; its cost is measured by a quantity called Kt, the length of a program plus the logarithm of its running time [6]. The method is optimal up to a constant factor, and that factor grows exponentially with the length of the program you were hoping to find. Being clever about description length does not help either, because the length of the shortest description of a thing is "approximable from above in the limit, but not computable" [7]. You can learn that a shorter description exists by finding it, and you never learn that you have found the shortest.
 
@@ -829,15 +829,15 @@ There is a best possible way of searching blindly. Leonid Levin's universal sear
 
 A concept does better. Take a number with 78 digits, around 2²⁵⁶, and ask whether it is prime. Trying every divisor up to its square root means about 2¹²⁸ divisions, far beyond a sun-year. With Fermat's little theorem and the tests built on it a phone answers in what I estimate to be milliseconds, because it can skip almost all of the divisions.
 
-In the conversation behind this essay I said that a good concept beats any Dyson sphere that just tries things out. The example puts a rough number on it: the sphere earns 1 bit per doubling, and the concept saved about 100 of the 128, after centuries of work by people. The key space I started with is the counterexample I owe. For a well-made cipher nobody has found such a concept, and all of cryptography is a bet that nobody will. For the same reason I now think the condensed loop is the key to the whole arrangement. Explore, condense what you found into concepts, then explore again from the new concepts, where everything lies closer (part 2). Unfolding without the condensing step is the Dyson sphere.
+In the conversation behind this essay I said that a good concept beats any Dyson sphere that just tries things out. The example puts a rough number on it: the sphere earns 1 bit per doubling, and the concept saved about 100 of the 128, after centuries of work by people. The key space I started with is the counterexample I owe. For a well-made cipher nobody has found such a concept, and all of cryptography is a bet that nobody will. For the same reason I now think the condensed loop is the key to the whole arrangement. Explore, condense what you found into concepts, then explore again from the new concepts, where everything lies closer ([part 2](/posts/how-big-is-the-library-of-everything-provable/)). Unfolding without the condensing step is the Dyson sphere.
 
-Following my own advice from part 8, I have tried to give this loop a name. My current favourite is Densispira, from the Latin words for dense and for coil: a learning loop whose product is condensation, so that every round makes the next one cheaper. It depends on 2 things it cannot supply itself, new information from outside and a hard checker. (When I dictated the word, my speech recognition wrote "Denzi Spirra". I count that as a pass.)
+Following my own advice from [part 8](/posts/who-names-what-the-machines-find/), I have tried to give this loop a name. My current favourite is Densispira, from the Latin words for dense and for coil: a learning loop whose product is condensation, so that every round makes the next one cheaper. It depends on 2 things it cannot supply itself, new information from outside and a hard checker. (When I dictated the word, my speech recognition wrote "Denzi Spirra". I count that as a pass.)
 
 ## The avalanche
 
 Stanisław Lem described both halves in 1964. In *Summa Technologiae* he imagined "information farming", a device meant to "cross-breed bits of information with one another, and initiate their 'growth' so that we eventually obtain a 'mature organism' in the form of scientific theory" [8]. I find it hard to believe that someone could put it that way 62 years ago. He also described what comes without the breeding step, an information barrier: "Science cannot transverse this barrier; it cannot absorb the avalanche of information that is moving in its direction" [9]. (On the timing he was wrong, by his own account: "I was wrong in the assumption that we would soon create artificial intelligence." [10])
 
-A small version of the avalanche is already here. NeurIPS 2026 received 30,709 valid submissions to its main track and accepted 7,899 [11]. arXiv changed its practice for review articles and position papers in computer science in October 2025 because it "has been flooded with papers", and it named language models as part of the cause [12]. Both are floods of text that nothing checks mechanically. With a kernel the flood would at least be true, and most of it would still be of no interest (part 3).
+A small version of the avalanche is already here. NeurIPS 2026 received 30,709 valid submissions to its main track and accepted 7,899 [11]. arXiv changed its practice for review articles and position papers in computer science in October 2025 because it "has been flooded with papers", and it named language models as part of the cause [12]. Both are floods of text that nothing checks mechanically. With a kernel the flood would at least be true, and most of it would still be of no interest ([part 3](/posts/what-makes-a-true-statement-interesting/)).
 
 So the loop needs a judge for concepts that is as hard as the kernel is for proofs. Description length is the obvious candidate, and it is exactly the quantity that cannot be computed. Finding a concept is itself a search, and I see no reason why its space should be smaller than the one the concept is supposed to shorten. Is there a concept for finding concepts, or does that loop have to be earned one bit at a time?
 
@@ -862,11 +862,11 @@ So the loop needs a judge for concepts that is as hard as the kernel is for proo
 # Is the Universe a Finished Book?
 (2026-12-11, https://consciousagency.io/posts/is-the-universe-a-finished-book/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 In 1967 the computer pioneer Konrad Zuse published an article called *Rechnender Raum*, calculating space. It asks: "Ist die Natur analog, digital oder hybrid?" Is nature analog, digital or hybrid? [1] Zuse is often cited as the man who claimed that the universe is a cellular automaton. Read in the original, he asks more than he claims. Of his approach in the book of 1969 he writes: "The method applied below is at present still heuristic in nature." And he raises an objection himself: "A grid structure would abolish the isotropy of space" [2]. A universe computed on a grid should have preferred directions. The firm thesis came with later readers. Jürgen Schmidhuber, in 2003, writes of "adopting Zuse's thesis" [3].
 
-If a stone computes (part 12), what about everything? And if the universe is a computation, is it still running, or is it done?
+If a stone computes ([part 12](/posts/how-much-computing-fits-in-a-kilogram/)), what about everything? And if the universe is a computation, is it still running, or is it done?
 
 ## A clock
 
@@ -886,7 +886,7 @@ Max Tegmark stands at the other end. His hypothesis: "Our external physical real
 
 The oldest picture of the frog's position that I know is from 1884. In Edwin Abbott's *Flatland* a sphere passes through a two-dimensional world, and its inhabitant sees a circle that appears, grows, shrinks and vanishes [12]. The finished shape reaches him as a sequence, the way time would be our cross-section of the videotape.
 
-If Tegmark is right, the verbs have to change. Nothing gets computed in the sense of being produced, and the better word is reading. Mathematics already works like that. The theorems of an axiom system are fixed the moment the axioms are chosen (part 2), and the kernel read the validity of the Riemann certificate off, line by line, all 17,374,215 of them. A reader inside the book cannot skip ahead. To know what is on page 900 I turn 899 pages, or I find a concept that summarises them (part 13). The case without a summary has a name from Stephen Wolfram's work, computational irreducibility: "the property of a computation for which no substantial shortcut is available" [13]. For such a process reading and computing are the same activity.
+If Tegmark is right, the verbs have to change. Nothing gets computed in the sense of being produced, and the better word is reading. Mathematics already works like that. The theorems of an axiom system are fixed the moment the axioms are chosen ([part 2](/posts/how-big-is-the-library-of-everything-provable/)), and the kernel read the validity of the Riemann certificate off, line by line, all 17,374,215 of them. A reader inside the book cannot skip ahead. To know what is on page 900 I turn 899 pages, or I find a concept that summarises them ([part 13](/posts/is-more-computing-ever-enough/)). The case without a summary has a name from Stephen Wolfram's work, computational irreducibility: "the property of a computation for which no substantial shortcut is available" [13]. For such a process reading and computing are the same activity.
 
 Lloyd's book is being written by dice. Tegmark's is finished and we are somewhere in the middle of it. At bottom the 2 disagree about what a quantum event is: a roll that adds information, or one branch of a larger structure that was fixed all along. I cannot think of an experiment that tells the two apart from where I sit. For mathematics I lean toward the finished book, and for physics I don't know. But suppose it is finished. For a reader who cannot skip ahead, is there any difference left between discovering something and reading it?
 
@@ -912,7 +912,7 @@ Lloyd's book is being written by dice. Tegmark's is finished and we are somewher
 # If Machines Think in Vectors, Is It Still a Language?
 (2026-12-11, https://consciousagency.io/posts/if-machines-think-in-vectors-is-it-still-a-language/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 In June 2000 Nature printed a page of fiction by Ted Chiang. It imagines a time when "the frontiers of scientific inquiry have moved beyond the comprehensibility of humans". The metahumans who do the science publish their findings only by "digital neural transfer", and what is left for human scientists is "hermeneutics: interpreting the scientific work of metahumans" [1].
 
@@ -963,7 +963,7 @@ Chiang's scientists read the metahumans' papers. In a proven playground we would
 # What Is the Floor Under a Proven Sandbox?
 (2026-12-11, https://consciousagency.io/posts/what-is-the-floor-under-a-proven-sandbox/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 Suppose we want strong AI systems to work on problems without supervising every thought. One proposal is a sandbox with guarantees: inside, the system does what it likes, and only results that pass a formal check get out. Mathematics already works this way. The proof of the Riemann Hypothesis announced in November 2026 was found by a process nobody could follow and accepted because two proof checkers said yes [1].
 
@@ -1012,7 +1012,7 @@ A sandbox therefore checks what we thought to specify, on a model we believe mat
 # Can a Proof Be Right About the Wrong Thing?
 (2026-12-11, https://consciousagency.io/posts/can-a-proof-be-right-about-the-wrong-thing/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 Imre Lakatos built a whole book around one formula. A teacher and a class discuss Euler's claim that "for all polyhedra V-E+F = 2": vertices minus edges plus faces. For a cube that is 8 − 12 + 6. Then the pupils bring counterexamples. A cube with a cube-shaped hollow inside gives 4. A picture frame gives 0 [1].
 
@@ -1028,19 +1028,19 @@ Each of these is a small monster that the authors of the definitions barred or i
 
 ## Statements nobody meant
 
-For the Riemann Hypothesis history settled the matter. People had written the statement into Mathlib years earlier, for other reasons (part 1). Machine-made concepts are another matter. A machine that condenses forms its own concepts (part 8) and states theorems about them. For those theorems there is no informal statement to compare against. Buzzard's first question has lost its second half.
+For the Riemann Hypothesis history settled the matter. People had written the statement into Mathlib years earlier, for other reasons ([part 1](/posts/what-do-you-own-when-you-cannot-read-the-proof/)). Machine-made concepts are another matter. A machine that condenses forms its own concepts ([part 8](/posts/who-names-what-the-machines-find/)) and states theorems about them. For those theorems there is no informal statement to compare against. Buzzard's first question has lost its second half.
 
-A machine can also do lemma-incorporation at a speed no classroom reaches. The kernel rejects a proof, the system writes the failing step into the theorem as a hypothesis and tries again, and what comes out is checked and true and holds on a domain that has shrunk to "the very domain of the guilty lemma". No monster was barred and nobody was in the room. If the result then gets a readable name (the fn_34 problem of part 8), it can look exactly like the theorem we wanted. I have not seen this happen. I see nothing in a kernel that would prevent it.
+A machine can also do lemma-incorporation at a speed no classroom reaches. The kernel rejects a proof, the system writes the failing step into the theorem as a hypothesis and tries again, and what comes out is checked and true and holds on a domain that has shrunk to "the very domain of the guilty lemma". No monster was barred and nobody was in the room. If the result then gets a readable name (the fn_34 problem of [part 8](/posts/who-names-what-the-machines-find/)), it can look exactly like the theorem we wanted. I have not seen this happen. I see nothing in a kernel that would prevent it.
 
 ## Anchors
 
 A new body of concepts has to prove again what is already known. If a machine's notion of polyhedron yields 2 for the cube and 0 for the picture frame, it has earned some trust, the way a new physical theory has to reproduce the old measurements before anyone believes its new ones.
 
-A theory can also be made to do something that is run or measured (in constructive mathematics the proof is the program, part 10), and then the world gets a vote.
+A theory can also be made to do something that is run or measured (in constructive mathematics the proof is the program, [part 10](/posts/is-constructive-mathematics-the-machines-native-tongue/)), and then the world gets a vote.
 
-Condensation is a check from inside. A concept that shortens many unrelated proofs (part 4) is unlikely to be the artefact of one guilty lemma.
+Condensation is a check from inside. A concept that shortens many unrelated proofs ([part 4](/posts/is-a-shorter-proof-new-knowledge/)) is unlikely to be the artefact of one guilty lemma.
 
-And there is a plain technical check. Hypotheses that contradict each other make any theorem true, so one asks for an example that satisfies all of them. The incorporated lemmas are not hidden either. They stand in the statement as hypotheses, and they are dangerous only when nobody reads the statement, which is the situation this series started from.
+And there is a plain technical check. Hypotheses that contradict each other make any theorem true, so one asks for an example that satisfies all of them. The incorporated lemmas are not hidden either. They stand in the statement as hypotheses, and they are dangerous only when nobody reads the statement, which is the situation [this series](/series/the-unfolded-universe/) started from.
 
 There is an objection to this that I cannot answer. 3 of these 4 rest on things people stated: the known theorems, the experiments, the sense of which proofs are worth shortening. So far the concepts that carry weight have come from humans. Whether the anchors still hold far away from that region, I don't know.
 
@@ -1061,7 +1061,7 @@ A proof can be right about the wrong thing as long as there was a right thing it
 # Do We Need to Understand What Works?
 (2026-12-11, https://consciousagency.io/posts/do-we-need-to-understand-what-works/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 The Riemann Hypothesis has had a formal proof since November 2026. Two independent proof checkers accept it [1], and in the words of the number theorist Daniel Litt, "No human understands it yet." [2] The Clay Mathematics Institute, which holds a prize for the problem, answered by pointing to a road ahead, "to the required state of rigorous human understanding" [3].
 
@@ -1151,7 +1151,7 @@ Both paths are open to us, and I think people can be happy on either. The second
 # Pets or Centaurs?
 (2026-12-11, https://consciousagency.io/posts/pets-or-centaurs/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 When John von Neumann died in 1957, LIFE magazine quoted his colleague Hans Bethe: "I have sometimes wondered whether a brain like Von Neumann's does not indicate a species superior to that of man." [1] Bethe had led the theory division at Los Alamos. He was describing a colleague.
 
@@ -1159,7 +1159,7 @@ I think the unease in that sentence was a preview. Since November 2026 a proof o
 
 ## The cats
 
-If machines are to discover things beyond our understanding, their understanding probably cannot be a faster copy of ours. What a mind can understand lies within the horizon of how it compresses the world, and a quicker human stays inside the human horizon. (David Deutsch disputes exactly this; part 20 takes up his objection.) So I expect a foreign kind of understanding next to us, and the question is what relation we have to it.
+If machines are to discover things beyond our understanding, their understanding probably cannot be a faster copy of ours. What a mind can understand lies within the horizon of how it compresses the world, and a quicker human stays inside the human horizon. (David Deutsch disputes exactly this; [part 20](/posts/is-the-gap-one-of-speed-or-of-kind/) takes up his objection.) So I expect a foreign kind of understanding next to us, and the question is what relation we have to it.
 
 My first formulation was that it has to be useful to us. Then I thought of my cats and took it back. My cats are happy when they are cuddled at the right time, when the litter box is cleaned and the food tins are opened. That I have, besides my role as tin opener, an entirely different life does not have to be transparent to the cat, and it does not have to be of any use to her.
 
@@ -1194,35 +1194,35 @@ That is the version I would bet on for the next years: no merger, a steady strea
 # Is the Gap One of Speed or of Kind?
 (2026-12-11, https://consciousagency.io/posts/is-the-gap-one-of-speed-or-of-kind/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
-David Deutsch would not accept the title of the previous part. In *The Beginning of Infinity* he writes: "there can be no such thing as a superhuman mind as such. There can only be further automation, allowing the existing kind of human thinking to be carried out faster, and with more working memory" [1].
+David Deutsch would not accept the title of [the previous part](/posts/pets-or-centaurs/). In *The Beginning of Infinity* he writes: "there can be no such thing as a superhuman mind as such. There can only be further automation, allowing the existing kind of human thinking to be carried out faster, and with more working memory" [1].
 
 His reason is universality. A universal computer can run any program if it is given enough time and memory. People, Deutsch says, are "universal explainers". As I read him, a mind that can create explanations at all can in principle understand any explanation. The claim that we might be qualitatively unable to understand what other minds can he calls, early in the book, "tantamount to an appeal to the supernatural". In the last chapter he draws the consequence for machines: "Nor will artificial scientists, mathematicians and philosophers ever wield concepts or arguments that humans are inherently incapable of understanding" [1].
 
-It is the strongest objection I know to what I wrote about cats. I said pets. Deutsch says equals, some of whom are quicker, and he says it without any hedge: "Universality implies that, in every important sense, humans and AIs will never be other than equal" [1].
+It is the strongest objection I know to [what I wrote about cats](/posts/pets-or-centaurs/). I said pets. Deutsch says equals, some of whom are quicker, and he says it without any hedge: "Universality implies that, in every important sense, humans and AIs will never be other than equal" [1].
 
 ## What I concede
 
-Most of it. I have no argument for a concept that a human could never learn. The ladder of part 7 assumes the opposite: any step that is too tall can be cut into smaller ones. "Inherently incapable" is probably false, and I am happy to drop it.
+Most of it. I have no argument for a concept that a human could never learn. The ladder of [part 7](/posts/what-do-you-tell-someone-who-cannot-climb-yet/) assumes the opposite: any step that is too tall can be cut into smaller ones. "Inherently incapable" is probably false, and I am happy to drop it.
 
 ## What I keep
 
-Speed and working memory are the 2 quantities part 6 was about. Working memory holds about 4 chunks [2], and consolidating one level of concepts takes a person weeks or years. If the gap is only one of speed and working memory, it is a gap in exactly the two things that set the pace of understanding.
+Speed and working memory are the 2 quantities [part 6](/posts/how-tall-can-a-step-be/) was about. Working memory holds about 4 chunks [2], and consolidating one level of concepts takes a person weeks or years. If the gap is only one of speed and working memory, it is a gap in exactly the two things that set the pace of understanding.
 
 My laptop is a universal computer. Given time and storage it can run anything a data centre runs. Nobody concludes from this that the two are equals in any sense that matters on a Tuesday afternoon.
 
 NeurIPS 2026 accepted 7,899 papers into its main track [3]. At one paper a day that is 21.6 years of reading for one year of one conference, and by then 21 more conferences have taken place. I am a reader in a library that grows faster than I can read, and every book in it is one I could understand. That is the sense in which I meant pets: through backlog and dependence, with no ability missing. A cat cannot understand a mortgage. I would simply never get around to it.
 
-Differences of degree also turn into differences of kind once levels stack. Each level of concepts is built from the chunks of the one below (part 6). Take an entity that consolidates a level in an hour where I need a year. After one week it stands on level 168 of a ladder on which I have reached the first rung. I could learn every single rung. The ladder as a whole is out of my reach for any practical purpose, and I'd call that a difference in kind that is made entirely of speed.
+Differences of degree also turn into differences of kind once levels stack. Each level of concepts is built from the chunks of the one below ([part 6](/posts/how-tall-can-a-step-be/)). Take an entity that consolidates a level in an hour where I need a year. After one week it stands on level 168 of a ladder on which I have reached the first rung. I could learn every single rung. The ladder as a whole is out of my reach for any practical purpose, and I'd call that a difference in kind that is made entirely of speed.
 
-Deutsch has an answer to this, and it is the thesis of my own part 2: concepts pull distant regions inward, so 168 levels need not stay 168 for a human who is handed the right concepts. I accept that too. It moves the dependence into the word handed.
+Deutsch has an answer to this, and it is the thesis of my own [part 2](/posts/how-big-is-the-library-of-everything-provable/): concepts pull distant regions inward, so 168 levels need not stay 168 for a human who is handed the right concepts. I accept that too. It moves the dependence into the word handed.
 
 ## The second half of the sentence
 
 Deutsch's sentence has a second half, and I read it as an offer. Automation can make the existing kind of human thinking faster and give it more working memory. If so, the pet position describes only the unaugmented.
 
-Paper and conversation already do a little of this (part 6), and the merger that Ray Kurzweil expects is the far end of it [4]. So my position has a condition attached: without augmentation, pets through backlog; with it, something else. I can't say what a human with 40 chunks of working memory would still have in common with me.
+Paper and conversation already do a little of this ([part 6](/posts/how-tall-can-a-step-be/)), and the merger that Ray Kurzweil expects is the far end of it [4]. So my position has a condition attached: without augmentation, pets through backlog; with it, something else. I can't say what a human with 40 chunks of working memory would still have in common with me.
 
 Without augmentation, the open variable is the selection. Somebody decides which ladders get built for me and which rungs I spend my years on. If I can understand anything, but only a sliver of everything, who picks the sliver?
 
@@ -1239,9 +1239,9 @@ Without augmentation, the open variable is the selection. Somebody decides which
 # Do Machines Come to Want Something?
 (2026-12-11, https://consciousagency.io/posts/do-machines-come-to-want-something/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
-In 2000 Marcus Hutter wrote down a definition of the best possible agent. It joins 2 older ideas: a theory of prediction that weights every program consistent with the data and prefers the short ones, and decision theory. "We combine both ideas and get a parameterless theory of universal Artificial Intelligence." The agent is called AIXI, and Hutter states its limitation in the same paper: "The major drawback of the AIXI model is that it is uncomputable" [1]. AIXI is the compressor of part 3 with hands attached.
+In 2000 Marcus Hutter wrote down a definition of the best possible agent. It joins 2 older ideas: a theory of prediction that weights every program consistent with the data and prefers the short ones, and decision theory. "We combine both ideas and get a parameterless theory of universal Artificial Intelligence." The agent is called AIXI, and Hutter states its limitation in the same paper: "The major drawback of the AIXI model is that it is uncomputable" [1]. AIXI is the compressor of [part 3](/posts/what-makes-a-true-statement-interesting/) with hands attached.
 
 A few years later Hutter and Shane Legg condensed this into a definition of the word itself: "Intelligence measures an agent's ability to achieve goals in a wide range of environments" [2].
 
@@ -1263,7 +1263,7 @@ A 2019 paper describes evolution as "a base optimizer that produced brains", and
 
 Somewhat to my surprise I ended up with Jean-Paul Sartre. Humans have no final goal either. "Man is nothing else but that which he makes of himself" [8]. We arrive with drives, for food and company and finding things out, and we build purposes on top of them, and revise the purposes, sometimes late in life. If that counts as wanting, then demanding a true final goal from a machine before we say it wants something is a standard we do not meet ourselves.
 
-One drive falls out of the picture this series has used from the start. An agent that is rewarded for improving its compression is drawn to wherever its learning curve is steep [9]. That is a want with a direction and no final state. I would call it curiosity. In Schmidhuber's agents the reward for progress is built in, so the designer supplied the want. What the designer did not supply is what the agent will find interesting next week.
+One drive falls out of the picture [this series](/series/the-unfolded-universe/) has used from the start. An agent that is rewarded for improving its compression is drawn to wherever its learning curve is steep [9]. That is a want with a direction and no final state. I would call it curiosity. In Schmidhuber's agents the reward for progress is built in, so the designer supplied the want. What the designer did not supply is what the agent will find interesting next week.
 
 Even the ideal agent has a starting point that colours everything. Jan Leike and Hutter showed that "unlucky or adversarial choices of the UTM cause AIXI to misbehave drastically" [10]. The UTM is the reference machine, the language in which shortness gets measured. What an agent finds simple depends on where it started, and so does what it explores, and perhaps also what it comes to want.
 
@@ -1288,7 +1288,7 @@ My guess is that wanting emerges in part. Final goals do not follow from intelli
 # What Is Left to Do When Answers Are Cheap?
 (2026-12-11, https://consciousagency.io/posts/what-is-left-to-do-when-answers-are-cheap/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 A proof of the Riemann Hypothesis that nobody understands [1] is the clearest sign so far that answers are getting cheap. Terence Tao calls it the passage "from an era of proof scarcity to an era of proof abundance" [2]. When something becomes abundant, value moves to whatever is still scarce next to it. After two afternoons of thinking this through, my answer for mathematics, and I suspect for a good deal else, is the question worth answering.
 
@@ -1298,7 +1298,7 @@ The people I see getting the most out of AI systems today are the ones who can a
 
 What I find more exciting is which questions the machines will ask. There is a small working example. An agent called Minimo "jointly learns to pose challenging problems for itself (conjecturing) and solve them (theorem proving)", and bootstraps "from only the axioms" in 3 domains: propositional logic, arithmetic and group theory [3]. Its questions are chosen to be hard for itself and still provable. In Jürgen Schmidhuber's terms it asks whatever promises the most learning progress relative to what it already knows [4].
 
-Relative to what it knows, and there lies the gap. A machine asks what moves the machine forward. People ask what means something to them. Nothing guarantees that the two sets of questions overlap, and how to couple them is the most open problem I came across in this whole series. The shortest formula I have for the hoped-for relation is: foreign in understanding, connected in asking.
+Relative to what it knows, and there lies the gap. A machine asks what moves the machine forward. People ask what means something to them. Nothing guarantees that the two sets of questions overlap, and how to couple them is the most open problem I came across in [this whole series](/series/the-unfolded-universe/). The shortest formula I have for the hoped-for relation is: foreign in understanding, connected in asking.
 
 ## A noticed gap
 
@@ -1346,37 +1346,37 @@ What is left, then, is asking. Nobody will need my questions either, since a mac
 # Do Our Questions Make Our World?
 (2026-12-11, https://consciousagency.io/posts/do-our-questions-make-our-world/)
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 John Wheeler spent the last part of his career on one sentence, and in 1989 he wrote it out. Every physical thing, he claimed, "derives its function, its meaning, its very existence entirely" from "the apparatus-elicited answers to yes or no questions, binary choices, bits". He called this it from bit, and added the conclusion that "all things physical are information-theoretic in origin and this is a participatory universe". A short version in the paper has 4 words: "No question, no answer" [1].
 
-As physics I cannot judge it. As a metaphor it has stayed with me through this whole series, and my answer to it has 2 halves: subjectively yes, absolutely no.
+As physics I cannot judge it. As a metaphor it has stayed with me through [this whole series](/series/the-unfolded-universe/), and my answer to it has 2 halves: subjectively yes, absolutely no.
 
 The subjective half is old. William James wrote in 1890: "My experience is what I agree to attend to. Only those items which I notice shape my mind" [2]. The world I live in is made of what I asked about, looked at and remembered, a small selection from what was there.
 
 ## Close to literal
 
-The universe of checked proofs is a place where Wheeler's sentence is nearly literal. A kernel is an apparatus that answers yes or no. A theorem enters our world when somebody states it and the apparatus says yes. The library of part 2 contains everything provable. The part of it that exists for us is the set of questions that were asked.
+The universe of checked proofs is a place where Wheeler's sentence is nearly literal. A kernel is an apparatus that answers yes or no. A theorem enters our world when somebody states it and the apparatus says yes. The library of [part 2](/posts/how-big-is-the-library-of-everything-provable/) contains everything provable. The part of it that exists for us is the set of questions that were asked.
 
 The absolute half shows up in the same place. Whether the Riemann Hypothesis holds was never up to anyone. The question decided where to look. The yes of the kernel was not open to negotiation, and a no would have been just as firm. A participatory universe in this modest sense is one where we choose the address and find out what lives there.
 
-The absolute half is softer than it sounds. The yes of a kernel holds relative to axioms (part 9), and whoever chooses the axioms has a hand in which world answers. Within one choice nothing is negotiable. The choice is a question too.
+The absolute half is softer than it sounds. The yes of a kernel holds relative to axioms ([part 9](/posts/how-many-mathematical-universes-are-there/)), and whoever chooses the axioms has a hand in which world answers. Within one choice nothing is negotiable. The choice is a question too.
 
-That is also why part 17 worried me. If the statement does not say what I meant, I have picked an address by mistake, and the answer I get is a correct answer about somewhere else.
+That is also why [part 17](/posts/can-a-proof-be-right-about-the-wrong-thing/) worried me. If the statement does not say what I meant, I have picked an address by mistake, and the answer I get is a correct answer about somewhere else.
 
 ## The filter
 
-In 1545 Conrad Gessner set out to catalogue all known books and complained in his preface about the "confusing and harmful abundance of books" [3]. That was 481 years ago, and by the standards of the library this series began with, his abundance was small. The response of his time was the catalogue, the index and the excerpt. They are all ways of not reading most of what exists.
+In 1545 Conrad Gessner set out to catalogue all known books and complained in his preface about the "confusing and harmful abundance of books" [3]. That was 481 years ago, and by the standards of [the library this series began with](/posts/how-big-is-the-library-of-everything-provable/), his abundance was small. The response of his time was the catalogue, the index and the excerpt. They are all ways of not reading most of what exists.
 
-A question is the oldest of these tools. It decides beforehand which pages count. In a library that grows faster than anyone can read (part 20), a reader who has given up filtering is carried along by whatever is put in front of him.
+A question is the oldest of these tools. It decides beforehand which pages count. In a library that grows faster than anyone can read ([part 20](/posts/is-the-gap-one-of-speed-or-of-kind/)), a reader who has given up filtering is carried along by whatever is put in front of him.
 
 Wheeler is a small example of how much depends on having the word. He is remembered for the term black hole. He did not coin it; it was in print in January 1964, and he took it up in a lecture in December 1967 and made it stick [4]. Before the name there were solutions of Einstein's equations with awkward properties. After it there was a thing that people who could not write the equations were able to ask about.
 
 ## What I own
 
-The first part asked what you own when you cannot read the proof. After 22 further parts my answer is: the question, and the sentence in which it was put. The certificate answers what somebody asked. Nobody owns the 17,374,215 lines. I own the question.
+[The first part](/posts/what-do-you-own-when-you-cannot-read-the-proof/) asked what you own when you cannot read the proof. After 22 further parts my answer is: the question, and the sentence in which it was put. The certificate answers what somebody asked. Nobody owns the 17,374,215 lines. I own the question.
 
-I find that a comfortable place to end up, because questions are what I do for fun anyway (part 22), and because it is a position Deutsch's argument protects: a universal explainer can put any question that can be put. The limit sits one step earlier. I can only ask about what I can state, and I can only state what I have concepts and words for. The checked universe will answer anything that can be stated. What am I not asking, only because I do not have the word for it yet?
+I find that a comfortable place to end up, because questions are what I do for fun anyway ([part 22](/posts/what-is-left-to-do-when-answers-are-cheap/)), and because it is a position Deutsch's argument protects: a universal explainer can put any question that can be put. The limit sits one step earlier. I can only ask about what I can state, and I can only state what I have concepts and words for. The checked universe will answer anything that can be stated. What am I not asking, only because I do not have the word for it yet?
 
 *Sources:*<br>
 [1] *Information, Physics, Quantum: The Search for Links*, J. A. Wheeler (1989). [jawarchive.files.wordpress.com](https://jawarchive.files.wordpress.com/2012/03/informationquantumphysics.pdf)<br>

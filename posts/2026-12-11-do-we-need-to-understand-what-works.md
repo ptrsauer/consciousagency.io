@@ -8,7 +8,7 @@ order: 18
 builds_on: 1, 7
 ---
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 The Riemann Hypothesis has had a formal proof since November 2026. Two independent proof checkers accept it [1], and in the words of the number theorist Daniel Litt, "No human understands it yet." [2] The Clay Mathematics Institute, which holds a prize for the problem, answered by pointing to a road ahead, "to the required state of rigorous human understanding" [3].
 

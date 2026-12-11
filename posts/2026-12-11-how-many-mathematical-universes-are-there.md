@@ -8,7 +8,7 @@ order: 9
 builds_on: 2
 ---
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 The Lean proof of the Riemann Hypothesis that was announced in November 2026 rests, at the very bottom, on three axioms with unglamorous names: propext, Classical.choice and Quot.sound (roughly: propositions that imply each other are equal, a choice principle, and a rule for forming quotients) [1]. Everything in its 17,374,215 lines follows from those and the rules of Lean's type theory. When I picture machines unfolding mathematics into a universe of checked statements, this is the universe I picture.
 
@@ -24,7 +24,7 @@ Joel David Hamkins has argued that set theorists should take this at face value.
 
 ## Maps
 
-That last part answers a question I asked in the conversation this series grew out of. If different foundations unfold different universes, are there maps between them?
+That last part answers a question I asked in the conversation [this series](/series/the-unfolded-universe/) grew out of. If different foundations unfold different universes, are there maps between them?
 
 There are, and building them is an established craft. Cohen's method, forcing, constructs a neighbouring universe from a given one. A translation due to Gödel and Gentzen assigns to every classical statement A a statement g(A) such that g(A) "is provable intuitionistically if and only if A is provable classically" [5]. Nothing classical is lost on the constructive side; it is stated differently. Voevodsky's model shows that a type theory with one univalent universe "is at least as consistent as ZFC with two inaccessible cardinals" [6]. Mario Carneiro's thesis does the same for Lean's type theory: "Lean is consistent if ZFC + {there are n inaccessible cardinals | n ∈ ω} is" [7]. And the fork itself has been walked inside a proof checker. Jesse Han and Floris van Doorn formalized the independence of the continuum hypothesis in Lean 3, with "forcing arguments for both directions" [8].
 

@@ -8,7 +8,7 @@ order: 3
 builds_on: 
 ---
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 One small mathematical universe has been unfolded completely. The Equational Theories Project took the 4,694 simplest equational laws on magmas (sets with one binary operation and no further rules) and settled every implication between them, 22,028,942 in all, each validated by the proof checker Lean [1]. It is a real achievement and nearly all of it is dull. I take that to be the normal condition of any universe of checked statements: most true statements are true for boring reasons.
 

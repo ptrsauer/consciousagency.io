@@ -1,4 +1,4 @@
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 I come to mathematics from programming languages, and what I see in the machine-checked proof of the Riemann Hypothesis from November 2026, an export of 17,374,215 lines of Lean [1], is a binary.
 
@@ -50,7 +50,7 @@ Mathematicians have always treated the short proof as a find in its own right. P
 
 ## Nothing new, strictly speaking
 
-There is an objection, and I raised it myself in the conversation this series grew out of, coming from the other side. I had been arguing that real progress needs new information, and that new information comes from outside: from observation and experiment. Simulations, synthetic data and world models can sharpen a smaller model, but they cannot tell it anything the larger one did not contain. Information theory has a theorem of this shape. If Z is computed from Y alone, Z cannot know more about the source X than Y did [7].
+There is an objection, and I raised it myself in the conversation [this series](/series/the-unfolded-universe/) grew out of, coming from the other side. I had been arguing that real progress needs new information, and that new information comes from outside: from observation and experiment. Simulations, synthetic data and world models can sharpen a smaller model, but they cannot tell it anything the larger one did not contain. Information theory has a theorem of this shape. If Z is computed from Y alone, Z cannot know more about the source X than Y did [7].
 
 By that standard a shorter proof contains nothing new, and neither does any theorem. Everything provable is already fixed by the axioms. Yet nobody who has understood a proof would say they learned nothing.
 

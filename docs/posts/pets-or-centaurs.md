@@ -1,4 +1,4 @@
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 When John von Neumann died in 1957, LIFE magazine quoted his colleague Hans Bethe: "I have sometimes wondered whether a brain like Von Neumann's does not indicate a species superior to that of man." [1] Bethe had led the theory division at Los Alamos. He was describing a colleague.
 
@@ -6,7 +6,7 @@ I think the unease in that sentence was a preview. Since November 2026 a proof o
 
 ## The cats
 
-If machines are to discover things beyond our understanding, their understanding probably cannot be a faster copy of ours. What a mind can understand lies within the horizon of how it compresses the world, and a quicker human stays inside the human horizon. (David Deutsch disputes exactly this; part 20 takes up his objection.) So I expect a foreign kind of understanding next to us, and the question is what relation we have to it.
+If machines are to discover things beyond our understanding, their understanding probably cannot be a faster copy of ours. What a mind can understand lies within the horizon of how it compresses the world, and a quicker human stays inside the human horizon. (David Deutsch disputes exactly this; [part 20](/posts/is-the-gap-one-of-speed-or-of-kind/) takes up his objection.) So I expect a foreign kind of understanding next to us, and the question is what relation we have to it.
 
 My first formulation was that it has to be useful to us. Then I thought of my cats and took it back. My cats are happy when they are cuddled at the right time, when the litter box is cleaned and the food tins are opened. That I have, besides my role as tin opener, an entirely different life does not have to be transparent to the cat, and it does not have to be of any use to her.
 

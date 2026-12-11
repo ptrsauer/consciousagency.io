@@ -1,4 +1,4 @@
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 Imre Lakatos built a whole book around one formula. A teacher and a class discuss Euler's claim that "for all polyhedra V-E+F = 2": vertices minus edges plus faces. For a cube that is 8 − 12 + 6. Then the pupils bring counterexamples. A cube with a cube-shaped hollow inside gives 4. A picture frame gives 0 [1].
 
@@ -14,19 +14,19 @@ Each of these is a small monster that the authors of the definitions barred or i
 
 ## Statements nobody meant
 
-For the Riemann Hypothesis history settled the matter. People had written the statement into Mathlib years earlier, for other reasons (part 1). Machine-made concepts are another matter. A machine that condenses forms its own concepts (part 8) and states theorems about them. For those theorems there is no informal statement to compare against. Buzzard's first question has lost its second half.
+For the Riemann Hypothesis history settled the matter. People had written the statement into Mathlib years earlier, for other reasons ([part 1](/posts/what-do-you-own-when-you-cannot-read-the-proof/)). Machine-made concepts are another matter. A machine that condenses forms its own concepts ([part 8](/posts/who-names-what-the-machines-find/)) and states theorems about them. For those theorems there is no informal statement to compare against. Buzzard's first question has lost its second half.
 
-A machine can also do lemma-incorporation at a speed no classroom reaches. The kernel rejects a proof, the system writes the failing step into the theorem as a hypothesis and tries again, and what comes out is checked and true and holds on a domain that has shrunk to "the very domain of the guilty lemma". No monster was barred and nobody was in the room. If the result then gets a readable name (the fn_34 problem of part 8), it can look exactly like the theorem we wanted. I have not seen this happen. I see nothing in a kernel that would prevent it.
+A machine can also do lemma-incorporation at a speed no classroom reaches. The kernel rejects a proof, the system writes the failing step into the theorem as a hypothesis and tries again, and what comes out is checked and true and holds on a domain that has shrunk to "the very domain of the guilty lemma". No monster was barred and nobody was in the room. If the result then gets a readable name (the fn_34 problem of [part 8](/posts/who-names-what-the-machines-find/)), it can look exactly like the theorem we wanted. I have not seen this happen. I see nothing in a kernel that would prevent it.
 
 ## Anchors
 
 A new body of concepts has to prove again what is already known. If a machine's notion of polyhedron yields 2 for the cube and 0 for the picture frame, it has earned some trust, the way a new physical theory has to reproduce the old measurements before anyone believes its new ones.
 
-A theory can also be made to do something that is run or measured (in constructive mathematics the proof is the program, part 10), and then the world gets a vote.
+A theory can also be made to do something that is run or measured (in constructive mathematics the proof is the program, [part 10](/posts/is-constructive-mathematics-the-machines-native-tongue/)), and then the world gets a vote.
 
-Condensation is a check from inside. A concept that shortens many unrelated proofs (part 4) is unlikely to be the artefact of one guilty lemma.
+Condensation is a check from inside. A concept that shortens many unrelated proofs ([part 4](/posts/is-a-shorter-proof-new-knowledge/)) is unlikely to be the artefact of one guilty lemma.
 
-And there is a plain technical check. Hypotheses that contradict each other make any theorem true, so one asks for an example that satisfies all of them. The incorporated lemmas are not hidden either. They stand in the statement as hypotheses, and they are dangerous only when nobody reads the statement, which is the situation this series started from.
+And there is a plain technical check. Hypotheses that contradict each other make any theorem true, so one asks for an example that satisfies all of them. The incorporated lemmas are not hidden either. They stand in the statement as hypotheses, and they are dangerous only when nobody reads the statement, which is the situation [this series](/series/the-unfolded-universe/) started from.
 
 There is an objection to this that I cannot answer. 3 of these 4 rest on things people stated: the known theorems, the experiments, the sense of which proofs are worth shortening. So far the concepts that carry weight have come from humans. Whether the anchors still hold far away from that region, I don't know.
 

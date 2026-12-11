@@ -69,11 +69,27 @@ def load_post(path: Path) -> dict:
         "series": meta.get("series", ""),
         # Optional `builds_on: 3, 6` (part numbers of the same series this part gains from).
         "builds_on_nos": [int(n) for n in re.findall(r"\d+", meta.get("builds_on", ""))],
-        "words": len(re.findall(r"[A-Za-z0-9\u00C0-\u024F']+", re.sub(r"<[^>]+>", " ", body))),
+        # Link targets are not prose: `[part 6](/posts/how-tall-can-a-step-be/)` counts 2 words.
+        "words": len(re.findall(r"[A-Za-z0-9\u00C0-\u024F']+",
+                                re.sub(r"<[^>]+>", " ", re.sub(r"\]\([^)]*\)", "]", body)))),
         "markdown": body,
         "html": markdown.markdown(body, extensions=MD_EXTENSIONS),
         "url": f"{SITE['url']}/posts/{slug}/",
     }
+
+
+# Cross-references inside a series: a part that mentions another part ("part 6",
+# "parts 2", "part six") must link it. "part 20 of 23" / "Part 4 of five" is a position, not a mention.
+NUMBER_WORDS = ("one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|"
+                "fifteen|sixteen|seventeen|eighteen|nineteen|twenty(?:-[a-z]+)?")
+PART_MENTION = re.compile(rf"\b[Pp]arts? (?:\d+|{NUMBER_WORDS})\b(?! of (?:\d|{NUMBER_WORDS}))")
+
+
+def unlinked_part_mentions(markdown_text: str) -> list[str]:
+    """Part mentions outside any markdown link or inline SVG, e.g. ['part 6']."""
+    text = re.sub(r"<svg.*?</svg>", " ", markdown_text, flags=re.S)
+    text = re.sub(r"\[[^\]]*\]\([^)]*\)", " ", text)
+    return [m.group(0) for m in PART_MENTION.finditer(text)]
 
 
 def nums(text: str) -> list[int]:
@@ -173,6 +189,8 @@ def build() -> Path:
     for name, parts in series.items():
         for i, post in enumerate(parts, 1):
             post["part"], post["parts"] = i, len(parts)
+            for mention in unlinked_part_mentions(post["markdown"]):
+                print(f"WARNING {post['slug']}: '{mention}' is not linked to that part")
     shelf = load_series(series)
     env.globals["shelf"] = shelf
     years: dict[int, list[dict]] = {}

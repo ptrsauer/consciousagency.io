@@ -7,7 +7,7 @@
 
 from pathlib import Path
 
-from build import build, load_post
+from build import build, load_post, unlinked_part_mentions
 import re as _re
 
 out = build()
@@ -66,6 +66,30 @@ for name, parts in series_posts.items():
     for q in parts:
         html = (out / "posts" / q["slug"] / "index.html").read_text()
         checks[f"{q['slug']} links its series page"] = f'href="/series/{slug}/"' in html
+
+# Every mention of another part ("part 6") inside a series part is a link.
+for name, parts in series_posts.items():
+    for q in parts:
+        missing = unlinked_part_mentions(q["markdown"])
+        checks[f"{q['slug']} links every part it mentions{(' (unlinked: ' + ', '.join(missing) + ')') if missing else ''}"] = not missing
+
+# The mention detector itself: positions and links pass, bare mentions are caught.
+for sample, expected in {
+    "as in part 6.": ["part 6"], "see [part 6](/posts/x/)": [], "part 20 of 23": [],
+    "Part 4 of five": [], "in part six we": ["part six"], "<svg>part 3</svg>": [], "a part of it": [],
+}.items():
+    checks[f"part-mention detector: {sample!r}"] = unlinked_part_mentions(sample) == expected
+
+# Link checker: every internal href in the built site resolves to a file in docs/.
+broken = []
+for html in out.rglob("*.html"):
+    for href in _re.findall(r'href="(/[^"#?]*)', html.read_text()):
+        if href.startswith("//"):
+            continue
+        target = out / href.lstrip("/")
+        if not (target.is_file() or (target / "index.html").is_file()):
+            broken.append(f"{html.relative_to(out)} -> {href}")
+checks[f"no broken internal links ({len(broken)} broken{': ' + ', '.join(broken[:5]) if broken else ''})"] = not broken
 
 # efficient-web budget: no page heavier than 50 KB, zero <script src=...>.
 for html in out.rglob("*.html"):

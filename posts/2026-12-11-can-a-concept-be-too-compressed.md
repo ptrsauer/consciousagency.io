@@ -8,7 +8,7 @@ order: 5
 builds_on: 3, 4
 ---
 
-*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+*[The Unfolded Universe](/series/the-unfolded-universe/) is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
 
 A useful way to think about mathematical concepts is as compression. A good definition lets you say in one line what used to take a page, and proofs that use it get shorter. That effect is measurable: when a model extracted 16 reusable lemmas from the Metamath library, 14,092 of 27,220 proofs became shorter [1]. Jürgen Schmidhuber built a whole theory of curiosity on the idea that progress is the shortening of an observer's description of the world [2].
 
