@@ -57,8 +57,3 @@ That is the pattern I keep coming back to, verification standards escalating ste
 The escalation has not stopped. This month a machine-found proof of a problem open since 1996 was accepted for exactly one reason: it checks in Lean. Berkeley would have appreciated that arrangement.
 
 A test suite can be green for years before production asks its question. Calculus was green for 150. In both cases the checks did exactly what checks do. What differed was how long the world took to ask something from outside their jurisdiction. So: which of your green suites is renting its rigor right now?
-
----
-
-*The Verification Changelog, part 3 of 5.*  
-[← Notation Is Compute](/posts/notation-is-compute/) · [The Most Productive Failure →](/posts/the-most-productive-failure/)

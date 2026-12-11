@@ -58,8 +58,3 @@ Programming-language people recognize all of this on sight, because our field is
 Which brings me to the working question. We currently spend our days writing instructions for a new class of executor: models and agents. The dominant failure mode I see is prompting harder, stacking paragraphs of exhortation onto a representation that fights the task. The ninth-century answer is to change the notation. Give the executor a schema instead of prose wherever structure matters, and make acceptance criteria machine-checkable instead of adjectival. Design the spec so that following it is a mechanical procedure with a verifier at the end; the executor should never have to interpret. I keep one heuristic from this history: if a task needs your most experienced person every single time, the notation is wrong.
 
 The Roman Empire administered the Mediterranean for centuries with numerals that made multiplication expert work, and nobody inside the system found that strange. How much of your backlog is hard only because of the notation it's written in?
-
----
-
-*The Verification Changelog, part 2 of 5.*  
-[← Proof Is a Technology](/posts/proof-is-a-technology/) · [When Physics Was the Test Suite →](/posts/when-physics-was-the-test-suite/)
