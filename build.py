@@ -265,6 +265,7 @@ def build() -> Path:
     # Sitemap.
     urls = (
         [SITE["url"] + "/", SITE["url"] + "/archive/"]
+        + ([SITE["url"] + "/start/"] if (out / "start").exists() else [])
         + [info["url"] for info in shelf.values()]
         + [p["url"] for p in posts]
     )

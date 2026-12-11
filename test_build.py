@@ -17,6 +17,7 @@ checks = {
     "index exists": (out / "index.html").exists(),
     "feed exists and is rss": (out / "feed.xml").read_text().startswith('<?xml'),
     "sitemap exists": (out / "sitemap.xml").exists(),
+    "start page in sitemap": not (out / "start").exists() or "/start/" in (out / "sitemap.xml").read_text(),
     "llms.txt exists": (out / "llms.txt").exists(),
     "llms-full.txt exists": (out / "llms-full.txt").exists(),
     "robots.txt exists": (out / "robots.txt").exists(),
