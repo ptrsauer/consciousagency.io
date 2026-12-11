@@ -73,8 +73,3 @@ And the rubble of Hilbert's program organized itself into my industry. Turing's 
 Hilbert never conceded, by the way. He was reportedly furious about Gödel's result, then backed consistency proofs with slightly stronger means (Gentzen delivered one in 1936, at the price of assumptions beyond the finitary). The gravestone sentence stayed. On the checking side of the boundary it even turned out to be plainly true: for any proof actually put in front of us, we can know.
 
 Which is why citing Gödel as the reason a system can't be verified is a quiet swap: an impossibility about finding, presented as an impossibility about checking. Finding is hard, always was, for humans and machines alike. Checking has been mechanical since before the radio address. Gödel is not an excuse. He is the reason we know exactly where the excuse stops.
-
----
-
-*The Verification Changelog, part 4 of 5.*  
-[← When Physics Was the Test Suite](/posts/when-physics-was-the-test-suite/) · [The Untrusted Searcher →](/posts/the-untrusted-searcher/)

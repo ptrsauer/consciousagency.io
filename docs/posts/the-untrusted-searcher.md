@@ -45,8 +45,3 @@ The gradient runs from formal artifacts at the top (proof kernels, type checkers
 The trap sits in the middle of the gradient. A weak verifier is worse than no verifier, because no verifier at least keeps you honest: you know you are trusting the searcher, and you review like it. A weak verifier launders that trust into something that looks like evidence. I have watched a green test suite wave a change into production that took the service down within the hour; the tests verified precisely the cases the tests could see. Mathematics ran that experiment at scale once. Calculus operated for 150 years on foundations Bishop Berkeley rightly mocked in 1734 as "ghosts of departed quantities", verified only by physics, and the cracks stayed invisible exactly until questions arrived that physics could not referee.
 
 So before raising any agent's autonomy, one concrete question: what, precisely, would catch it being wrong? If the honest answer is "me, skimming", the budget is zero and the model's brilliance changes nothing. Mathematics needed 2,300 years to stop trusting the searcher. Your agents arrive untrusted on day one. All that's left to build is the thing they answer to.
-
----
-
-*The Verification Changelog, part 5 of 5.*  
-[← The Most Productive Failure](/posts/the-most-productive-failure/)

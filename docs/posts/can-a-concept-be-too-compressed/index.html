@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Can a Concept Be Too Compressed? · Conscious Agency</title>
+<meta name="description" content="If shorter is always better, mathematics ends in one concept that covers everything. Linear algebra is my reason not to believe in that endpoint.">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="Conscious Agency" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Can a Concept Be Too Compressed?",
+  "datePublished": "2026-12-11",
+  "author": {"@type": "Person", "name": "Peter Sauer"},
+  "url": "https://consciousagency.io/posts/can-a-concept-be-too-compressed/"
+}
+</script>
+
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/start/">start here</a> <a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
+</header>
+<main>
+
+<article class="essay">
+  <h1>Can a Concept Be Too Compressed?</h1>
+  <p class="margin meta"><time datetime="2026-12-11">11 December 2026</time><br>5 minutes<br><a href="/series/the-unfolded-universe/">The Unfolded Universe</a><br>part 5 of 23<br><span class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>20 min before this part, 94 min after<br><a href="/posts/can-a-concept-be-too-compressed.md">as markdown</a></p>
+  <p class="subtitle">If shorter is always better, mathematics ends in one concept that covers everything. Linear algebra is my reason not to believe in that endpoint.</p>
+  <p><em>The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.</em></p>
+<p>A useful way to think about mathematical concepts is as compression. A good definition lets you say in one line what used to take a page, and proofs that use it get shorter. That effect is measurable: when a model extracted 16 reusable lemmas from the Metamath library, 14,092 of 27,220 proofs became shorter [1]. Jürgen Schmidhuber built a whole theory of curiosity on the idea that progress is the shortening of an observer&rsquo;s description of the world [2].</p>
+<p>Follow that to the end and you get a single concept that covers everything. I don&rsquo;t believe in that endpoint, and linear algebra is my reason.</p>
+<h2>The matrix and the system</h2>
+<p>A large part of mathematics can be written as matrix multiplication. &ldquo;System of equations&rdquo; is the less general notion, one reading of the same object, and by a pure compression count it is redundant. But it makes me ask different things. With a system of equations in front of me I ask whether it has a solution and how many. With a matrix I ask about rank and eigenvalues.</p>
+<p>So a good concept shortens two things, the description and the path to the next question, and description length, the measure Schmidhuber&rsquo;s theory runs on [2], only sees the first. (Minimum description length comes closest, since it counts the model plus the data given the model. The questions a model suggests appear in neither term.) David Deutsch attacks the measure from another side. There is no scale of simplicity prior to physics, he said in an interview: &ldquo;Simplicity is not prior to science; it&rsquo;s posterior&rdquo; [3]. What counts as short depends on the concepts you already hold. A concept can be so general that it no longer suggests anything. Then it is too compressed for the person holding it, even if nothing about it is wrong.</p>
+<h2>Where the machines are weak</h2>
+<p>This is where I had to revise my own thesis, and it is also where the machines are weakest so far. Tom Zahavy of Google DeepMind argued at ICML this year that &ldquo;creativity as data compression&rdquo; fails to account for discoveries made when observations were scarce, and that &ldquo;logical simplicity is often a retrospective property&rdquo; [4]: you see that the theory is short after someone has jumped to it.</p>
+<p>The engineering record points the same way. Systems built to learn reusable abstractions for mathematical reasoning mostly do not reuse them. An audit of two such systems found that &ldquo;function reuse is extremely infrequent&rdquo;: the theorem prover reused a learned lemma verbatim once, the other system reused a function 3 times across 3,201 test questions. A follow-up found that the accuracy gains &ldquo;vanish once computational cost is accounted for&rdquo; [5,6]. Bruce Schneier and Kasra Rafi summed up the public record as it stood in late August 2026: &ldquo;What we have not yet seen is an AI developing a substantial new conceptual framework&rdquo; [7].</p>
+<p>That was before November, when Levent Alpöge announced a Lean proof of the Riemann Hypothesis that two independent proof checkers accept and no human has understood [8]. A proof of that size without readable concepts fits Schneier&rsquo;s sentence rather well. There is one signal in the other direction, and it is too fresh to bear much weight. On 7 December Alpöge announced a further batch of results, so far as Lean statements with the proofs left out, which makes them claims. Describing how they came about he wrote that &ldquo;the key thing searched for and eventually found was the right definition, at which point everything was ready&rdquo; [9]. If that holds up, the decisive step in a machine-driven result was a definition.</p>
+<h2>Several levels at once</h2>
+<p>Zahavy restricts his argument to the natural sciences and allows that mathematics may have &ldquo;other goals such as generality or minimality&rdquo; [4]. I think that is right, and it is the part of the compression story I would keep. Number theory, as far as I can see into it, is hard partly because it has several views of what ought to be one thing: the integers, polynomials over finite fields, geometry. The hope that something general and minimal sits behind all three, and that finding it yields the right definitions, is the bet behind the Langlands program, one of the large research efforts in number theory.</p>
+<p>My revised version of condensing is therefore less tidy than the one I started with. Condensing should keep several levels side by side, the matrix next to the system of equations, with the most general level as one of them. Programmers know the arrangement. Nobody deletes the high-level language because the machine code underneath can express everything, and nobody deletes the machine code either. Each level has its own learning curve and its own typical questions, and a working mathematician moves between them many times an hour.</p>
+<p>Keeping several levels has a price. Every one of them has to be learned and kept in repair, and people forget. For a machine that forgets nothing, is there any reason to keep the levels that only we need?</p>
+<p><em>Sources:</em><br>
+[1] <em>REFACTOR: Learning to Extract Theorems from Proofs</em>, J. P. Zhou, Y. Wu, Q. Li, R. Grosse (2024). <a href="https://arxiv.org/abs/2402.17032">arxiv.org</a><br>
+[2] <em>Driven by Compression Progress</em>, J. Schmidhuber (2009). <a href="https://arxiv.org/abs/0812.4360">arxiv.org</a><br>
+[3] <em>David Deutsch: Knowledge Creation and the Human Race</em>, interview with N. Ravikant (2023). <a href="https://nav.al/david-deutsch-2">nav.al</a><br>
+[4] <em>Position: LLMs can&rsquo;t jump</em>, T. Zahavy (2026). <a href="https://proceedings.mlr.press/v306/zahavy26a.html">proceedings.mlr.press</a><br>
+[5] <em>Library Learning Doesn&rsquo;t: The Curious Case of the Single-Use &ldquo;Library&rdquo;</em>, I. Berlot-Attwell, F. Rudzicz, X. Si (2024). <a href="https://arxiv.org/abs/2410.20274">arxiv.org</a><br>
+[6] <em>LLM Library Learning Fails: A LEGO-Prover Case Study</em>, I. Berlot-Attwell, F. Rudzicz, X. Si (2025). <a href="https://arxiv.org/abs/2504.03048">arxiv.org</a><br>
+[7] <em>No, AI Doesn&rsquo;t Mean the End of Mathematics, at Least Not Yet</em>, B. Schneier, K. Rafi (2026). <a href="https://www.schneier.com/essays/archives/2026/08/no-ai-doesnt-mean-the-end-of-mathematics-at-least-not-yet.html">schneier.com</a><br>
+[8] <em>Verification files for the Lean proof of the Riemann Hypothesis</em>, A. Sutherland (2026). <a href="https://math.mit.edu/~drew/grh/">math.mit.edu</a><br>
+[9] Post of 7 December, L. Alpöge (2026). <a href="https://x.com/__alpoge__/status/2130080183470411888">x.com</a></p>
+</article>
+
+<nav class="series-box" aria-label="Continue The Unfolded Universe">
+  <p class="kicker">Continue · part 6 of 23</p>
+  <p class="next"><a href="/posts/how-tall-can-a-step-be/">How Tall Can a Step Be?</a></p>
+  <p>Working memory holds a handful of chunks. If every new concept has to be built from that handful, the handful sets the pace of understanding, for us and maybe for machines.</p>
+</nav>
+
+<nav class="pager" aria-label="More">
+  
+  <p>Previous part: <a href="/posts/is-a-shorter-proof-new-knowledge/">Is a Shorter Proof New Knowledge?</a></p>
+  <p><a href="/series/the-unfolded-universe/">Contents of The Unfolded Universe</a></p>
+  
+</nav>
+
+</main>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
+</footer>
+</body>
+</html>

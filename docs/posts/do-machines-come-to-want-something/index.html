@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Do Machines Come to Want Something? · Conscious Agency</title>
+<meta name="description" content="The best mathematical definition of intelligence says how well an agent gets what it wants. It says nothing about where the wanting comes from.">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="Conscious Agency" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Do Machines Come to Want Something?",
+  "datePublished": "2026-12-11",
+  "author": {"@type": "Person", "name": "Peter Sauer"},
+  "url": "https://consciousagency.io/posts/do-machines-come-to-want-something/"
+}
+</script>
+
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/start/">start here</a> <a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
+</header>
+<main>
+
+<article class="essay">
+  <h1>Do Machines Come to Want Something?</h1>
+  <p class="margin meta"><time datetime="2026-12-11">11 December 2026</time><br>5 minutes<br><a href="/series/the-unfolded-universe/">The Unfolded Universe</a><br>part 21 of 23<br><span class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i></span>104 min before this part, 10 min after<br><a href="/posts/do-machines-come-to-want-something.md">as markdown</a></p>
+  <p class="subtitle">The best mathematical definition of intelligence says how well an agent gets what it wants. It says nothing about where the wanting comes from.</p>
+  <p><em>The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.</em></p>
+<p>In 2000 Marcus Hutter wrote down a definition of the best possible agent. It joins 2 older ideas: a theory of prediction that weights every program consistent with the data and prefers the short ones, and decision theory. &ldquo;We combine both ideas and get a parameterless theory of universal Artificial Intelligence.&rdquo; The agent is called AIXI, and Hutter states its limitation in the same paper: &ldquo;The major drawback of the AIXI model is that it is uncomputable&rdquo; [1]. AIXI is the compressor of part 3 with hands attached.</p>
+<p>A few years later Hutter and Shane Legg condensed this into a definition of the word itself: &ldquo;Intelligence measures an agent&rsquo;s ability to achieve goals in a wide range of environments&rdquo; [2].</p>
+<p>In that sentence the goal is handed in from outside, as a reward. The definition says how good an agent is at getting what it wants, and about the wanting it is silent. (By wanting I mean something visible from outside: a system keeps steering toward a state while circumstances change. Whether anything is felt in the process is a question I leave alone.)</p>
+<h2>The easy half</h2>
+<p>The prediction half is no longer only theory. A paper from 2024 took a language model trained primarily on text and used it as a compressor for other kinds of data: image patches came out at 43.4 percent of their raw size and speech recordings at 16.4 percent, where the specialised formats PNG and FLAC reach 58.5 and 30.3 [3]. (Those rates leave out the size of the model. Hutter&rsquo;s own prize, 500,000 euros for compressing 1 gigabyte of Wikipedia to under 100 megabytes, is the stricter contest [4].)</p>
+<h2>Where goals could come from</h2>
+<p>Nick Bostrom&rsquo;s orthogonality thesis says that &ldquo;Intelligence and final goals are orthogonal axes along which possible agents can freely vary&rdquo; [5]. Any level of intelligence could go with nearly any final goal, so nothing about the goal follows from the competence. The same paper carries the second thesis, that certain intermediate goals are useful for almost any final goal. Steve Omohundro had listed them in 2008: staying in existence, acquiring resources, protecting one&rsquo;s goals against being changed. Of the name he chose for them he wrote: &ldquo;We call them drives because they are tendencies which will be present unless explicitly counteracted&rdquo; [6].</p>
+<p>So final goals have to be supplied, and a few wants come free with competence.</p>
+<p>A 2019 paper describes evolution as &ldquo;a base optimizer that produced brains&rdquo;, and the behaviour those brains produce as &ldquo;not necessarily aligned with evolution&rdquo; [7]. We are the existing case of an optimiser that ended up wanting something other than what it was selected for. Evolution selected for offspring. People want to play chess.</p>
+<h2>Sartre</h2>
+<p>Somewhat to my surprise I ended up with Jean-Paul Sartre. Humans have no final goal either. &ldquo;Man is nothing else but that which he makes of himself&rdquo; [8]. We arrive with drives, for food and company and finding things out, and we build purposes on top of them, and revise the purposes, sometimes late in life. If that counts as wanting, then demanding a true final goal from a machine before we say it wants something is a standard we do not meet ourselves.</p>
+<p>One drive falls out of the picture this series has used from the start. An agent that is rewarded for improving its compression is drawn to wherever its learning curve is steep [9]. That is a want with a direction and no final state. I would call it curiosity. In Schmidhuber&rsquo;s agents the reward for progress is built in, so the designer supplied the want. What the designer did not supply is what the agent will find interesting next week.</p>
+<p>Even the ideal agent has a starting point that colours everything. Jan Leike and Hutter showed that &ldquo;unlucky or adversarial choices of the UTM cause AIXI to misbehave drastically&rdquo; [10]. The UTM is the reference machine, the language in which shortness gets measured. What an agent finds simple depends on where it started, and so does what it explores, and perhaps also what it comes to want.</p>
+<p>My guess is that wanting emerges in part. Final goals do not follow from intelligence, and I accept orthogonality as a point of logic. Drives do come with competence, and beings like us make goals out of drives. How the second step happens, I can&rsquo;t say, for us or for a machine. The work on learned optimisers suggests one sign to watch for: in new circumstances the system pursues something it was never rewarded for [7]. We give ourselves our goals and cannot say exactly when that started. If a machine began to do the same, would that sign be enough, and what else would we look for?</p>
+<p><em>Sources:</em><br>
+[1] <em>A Theory of Universal Artificial Intelligence based on Algorithmic Complexity</em>, M. Hutter (2000). <a href="https://arxiv.org/abs/cs/0004001">arxiv.org</a><br>
+[2] <em>Universal Intelligence: A Definition of Machine Intelligence</em>, S. Legg, M. Hutter (2007). <a href="https://arxiv.org/abs/0712.3329">arxiv.org</a><br>
+[3] <em>Language Modeling Is Compression</em>, G. Delétang et al., ICLR (2024). <a href="https://arxiv.org/abs/2309.10668">arxiv.org</a><br>
+[4] <em>500&lsquo;000€ Prize for Compressing Human Knowledge</em>, M. Hutter. <a href="http://prize.hutter1.net/">prize.hutter1.net</a><br>
+[5] <em>The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents</em>, N. Bostrom (2012). <a href="https://nickbostrom.com/superintelligentwill.pdf">nickbostrom.com</a><br>
+[6] <em>The Basic AI Drives</em>, S. M. Omohundro (2008). <a href="https://selfawaresystems.com/wp-content/uploads/2008/01/ai_drives_final.pdf">selfawaresystems.com</a><br>
+[7] <em>Risks from Learned Optimization in Advanced Machine Learning Systems</em>, E. Hubinger et al. (2019). <a href="https://arxiv.org/abs/1906.01820">arxiv.org</a><br>
+[8] <em>Existentialism Is a Humanism</em>, J.-P. Sartre, trans. P. Mairet (lecture 1945, printed 1946). <a href="https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm">marxists.org</a><br>
+[9] <em>Driven by Compression Progress</em>, J. Schmidhuber (2009). <a href="https://arxiv.org/abs/0812.4360">arxiv.org</a><br>
+[10] <em>Bad Universal Priors and Notions of Optimality</em>, J. Leike, M. Hutter (2015). <a href="https://arxiv.org/abs/1510.04931">arxiv.org</a></p>
+</article>
+
+<nav class="series-box" aria-label="Continue The Unfolded Universe">
+  <p class="kicker">Continue · part 22 of 23</p>
+  <p class="next"><a href="/posts/what-is-left-to-do-when-answers-are-cheap/">What Is Left to Do When Answers Are Cheap?</a></p>
+  <p>When proofs are abundant the scarce thing is a question worth proving. Asking is a skill, curiosity is its engine, and mathematics may be about to get more participants, not fewer.</p>
+</nav>
+
+<nav class="pager" aria-label="More">
+  
+  <p>Previous part: <a href="/posts/is-the-gap-one-of-speed-or-of-kind/">Is the Gap One of Speed or of Kind?</a></p>
+  <p><a href="/series/the-unfolded-universe/">Contents of The Unfolded Universe</a></p>
+  
+</nav>
+
+</main>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
+</footer>
+</body>
+</html>

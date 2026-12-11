@@ -25,13 +25,13 @@
 <body>
 <header class="top">
   <a class="name" href="/">Conscious Agency</a>
-  <nav aria-label="Site"><a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
+  <nav aria-label="Site"><a href="/start/">start here</a> <a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
 </header>
 <main>
 
 <article class="essay">
   <h1>When Physics Was the Test Suite</h1>
-  <p class="margin meta"><time datetime="2026-07-22">22 July 2026</time><br>5 minutes<br>The Verification Changelog, part 3 of 5<br><a href="/posts/when-physics-was-the-test-suite.md">as markdown</a></p>
+  <p class="margin meta"><time datetime="2026-07-22">22 July 2026</time><br>4 minutes<br><a href="/series/the-verification-changelog/">The Verification Changelog</a><br>part 3 of 5<br><span class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i></span>8 min before this part, 8 min after<br><a href="/posts/when-physics-was-the-test-suite.md">as markdown</a></p>
   <p class="subtitle">Calculus ran 150 years on undefined foundations and nothing collapsed. The reason is the oldest test-coverage story in engineering.</p>
   <p><em>Part 3 of five in <strong>The Verification Changelog</strong>: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.</em></p>
 <p>In 1734, the philosopher George Berkeley published a pamphlet called <em>The Analyst</em>, aimed squarely at the mathematics of Newton and Leibniz. His target was the infinitesimal, the vanishing increment <em>dx</em> that calculus happily divided by and then discarded as if it had never existed. Berkeley called these quantities &ldquo;the ghosts of departed quantities,&rdquo; and the jab landed because it was accurate. Nobody could define an infinitesimal. It was nonzero when you needed to divide by it and zero when you needed it gone, sometimes within the same derivation.</p>
@@ -67,13 +67,19 @@
 <p>That is the pattern I keep coming back to, verification standards escalating step by step over 2,500 years, and this is its sharpest single episode: an external verifier can cover for missing internal strictness for a very long time, but only inside its own domain. The moment the questions leave that domain, you pay for every definition you skipped, with interest.</p>
 <p>The escalation has not stopped. This month a machine-found proof of a problem open since 1996 was accepted for exactly one reason: it checks in Lean. Berkeley would have appreciated that arrangement.</p>
 <p>A test suite can be green for years before production asks its question. Calculus was green for 150. In both cases the checks did exactly what checks do. What differed was how long the world took to ask something from outside their jurisdiction. So: which of your green suites is renting its rigor right now?</p>
-<hr />
-<p><em>The Verification Changelog, part 3 of 5.</em><br />
-<a href="/posts/notation-is-compute/">← Notation Is Compute</a> · <a href="/posts/the-most-productive-failure/">The Most Productive Failure →</a></p>
 </article>
+
+<nav class="series-box" aria-label="Continue The Verification Changelog">
+  <p class="kicker">Continue · part 4 of 5</p>
+  <p class="next"><a href="/posts/the-most-productive-failure/">The Most Productive Failure</a></p>
+  <p>Incompleteness killed Hilbert&#39;s program and somehow got blamed for far more. The limits fall on finding proofs, never on checking them, and that asymmetry is what carries Lean and Coq today.</p>
+</nav>
+
 <nav class="pager" aria-label="More">
-  <p>Before: <a href="/posts/the-most-productive-failure/">The Most Productive Failure</a></p>
-  <p>After: <a href="/posts/notation-is-compute/">Notation Is Compute</a></p>
+  
+  <p>Previous part: <a href="/posts/notation-is-compute/">Notation Is Compute</a></p>
+  <p><a href="/series/the-verification-changelog/">Contents of The Verification Changelog</a></p>
+  
 </nav>
 
 </main>

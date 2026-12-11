@@ -49,8 +49,3 @@ That sentence is the reason this history stopped being a hobby topic in 2026. An
 Babylon got well over a thousand years out of verification by application, and the pyramids its neighbors built still stand. The Greeks upgraded anyway, because a single diagonal broke their trust in the old standard. What's our diagonal?
 
 *Sources on the July 2026 result: [Hacker News discussion](https://news.ycombinator.com/item?id=48957779) and the [r/math thread](https://old.reddit.com/r/math/comments/1uxj3cy/after_openais_cdc_proof_announcement_gpt56_used_a/).*
-
----
-
-*The Verification Changelog, part 1 of 5.*  
-[Notation Is Compute →](/posts/notation-is-compute/)

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Is Constructive Mathematics the Machine&#39;s Native Tongue? · Conscious Agency</title>
+<meta name="description" content="In constructive mathematics a proof that something exists is a program that produces it. That sounds like the natural language for machines. Practice says otherwise, so far.">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="Conscious Agency" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Is Constructive Mathematics the Machine\u0027s Native Tongue?",
+  "datePublished": "2026-12-11",
+  "author": {"@type": "Person", "name": "Peter Sauer"},
+  "url": "https://consciousagency.io/posts/is-constructive-mathematics-the-machines-native-tongue/"
+}
+</script>
+
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/start/">start here</a> <a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
+</header>
+<main>
+
+<article class="essay">
+  <h1>Is Constructive Mathematics the Machine&#39;s Native Tongue?</h1>
+  <p class="margin meta"><time datetime="2026-12-11">11 December 2026</time><br>5 minutes<br><a href="/series/the-unfolded-universe/">The Unfolded Universe</a><br>part 10 of 23<br><span class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>47 min before this part, 67 min after<br><a href="/posts/is-constructive-mathematics-the-machines-native-tongue.md">as markdown</a></p>
+  <p class="subtitle">In constructive mathematics a proof that something exists is a program that produces it. That sounds like the natural language for machines. Practice says otherwise, so far.</p>
+  <p><em>The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.</em></p>
+<p>Proof checkers like Lean rest on a correspondence I know from programming languages: a proposition is a type, and a proof is a program of that type. The Stanford Encyclopedia gives the textbook example: &ldquo;a constructive proof that there are arbitrarily large primes becomes a program which given any number produces a larger prime together with proofs that it indeed is larger and indeed is prime&rdquo; [1].</p>
+<p>The word that does the work in that sentence is constructive. Since November 2026 there is a machine-checked proof of the Riemann Hypothesis that no human has read [2], and thinking about what such proofs are good for led me to a question I put to my conversation partner rather hopefully. Constructive mathematics gives us a one-to-one map between proofs and everything computable. Correct?</p>
+<h2>Half correct</h2>
+<p>One direction holds. In constructive mathematics, &ldquo;to prove ∃xP(x) we must construct an object x and prove that P(x) holds&rdquo; [3]. Stephen Kleene made this precise in 1945 by attaching to sentences of constructive arithmetic the numerical codes of algorithms that could establish their truth [4]. A constructive proof always contains a program.</p>
+<p>The other direction fails. Goodstein sequences are defined by a simple rule (write a number in base 2, exponents included, replace every 2 by 3, subtract 1, and go on with the next base), and every one of them eventually reaches 0. A program that follows the rule and counts the steps therefore always halts. But the statement that every sequence reaches 0 &ldquo;is not provable&rdquo; in Peano arithmetic, as Laurie Kirby and Jeff Paris showed in 1982 [5]. Here is a computable function that the system cannot certify. A stronger system can, and has blind spots of its own. What you get is a staircase: each formal system captures the functions it can prove total, the next one captures more, and by Gödel&rsquo;s theorem none captures all of them.</p>
+<h2>Smaller?</h2>
+<p>My next question was whether the constructive part of mathematics is simply a smaller room inside the classical one.</p>
+<p>Count theorems in a shared language and yes, constructive logic proves fewer, because it does without the law of the excluded middle (the rule that every statement is either true or false). But a translation due to Gödel and Gentzen maps every classical statement A to a statement g(A) that &ldquo;is provable intuitionistically if and only if A is provable classically&rdquo;. Gödel read this as showing that the intuitionistic theory is the richer one, since it &ldquo;distinguishes formulas which are classically equivalent&rdquo; [4]. Constructive mathematics has two kinds of &ldquo;there exists&rdquo;: one where you can show the object, one where you can only show that its absence is contradictory. Classical mathematics merges them.</p>
+<p>And some constructive schools are neighbours of classical mathematics, with theorems that are classically false. In Brouwer&rsquo;s intuitionism &ldquo;every total function on the continuum is continuous&rdquo; [6]. So constructive mathematics is better pictured as a neighbouring branch in a tree of mathematical universes than as a smaller room.</p>
+<h2>What practice does</h2>
+<p>If machines work in Lean, I reasoned, then the constructive way should be the natural one for them, and the classical way would survive as a habit of ours.</p>
+<p>Practice is the reverse, at least today. The paper that introduced Mathlib, written in 2019 for the previous version of Lean, lists a &ldquo;focus on classical mathematics&rdquo; among its distinguishing features [7], and the Riemann certificate uses the axiom Classical.choice [2]. Classical proofs are shorter, and the kernel checks both kinds with the same strictness. Lean does keep the books, though. Expressions that use choice to produce data &ldquo;do not have computational content&rdquo;, in the words of the Lean textbook, and must be marked noncomputable, while the excluded middle &ldquo;is still compatible with compilation&rdquo;, provided it is &ldquo;not used to manufacture data&rdquo; [8]. The compiler knows exactly which parts of a proof could run.</p>
+<p>Where I would still defend my intuition is application. If the goal is a statement about the world of numbers, a classical proof is enough. If the goal is a procedure, the constructive proof hands it to you. Errett Bishop showed in 1967 that this covers serious ground, with &ldquo;a constructive development of a large part of twentieth-century analysis&rdquo; [3]. Verified software is the same idea as engineering practice: the CompCert C compiler is written and proved in a proof assistant, and &ldquo;to obtain an executable compiler, we rely on Coq&rsquo;s extraction facility&rdquo; [9]. The cost used to be prohibitive. The seL4 operating system kernel has 8,700 lines of C and a proof of 200,000 lines [10], which is 23 lines of proof for each line of code. Machines that write proofs leave the ratio alone and change what a line of proof costs.</p>
+<p>So my answer is a guess with a condition. For mathematics as an end in itself, I expect people to stay classical, because that is how we were taught to think and the proofs are shorter. For mathematics that should turn into working things, I expect the machines to drift constructive, because there the proof and the product are one object. The classical statement would then be the version at our level: a summary in which two kinds of existence have been folded into one.</p>
+<p>If the machines drift constructive and we stay classical, both sides would be proving the same theorems with different meanings of &ldquo;there exists&rdquo;. How would we find out that their &ldquo;there exists&rdquo; and ours had stopped meaning the same thing?</p>
+<p><em>Sources:</em><br>
+[1] <em>Intuitionistic Type Theory</em>, Stanford Encyclopedia of Philosophy. <a href="https://plato.stanford.edu/entries/type-theory-intuitionistic/">plato.stanford.edu</a><br>
+[2] <em>Verification files for the Lean proof of the Riemann Hypothesis</em>, A. Sutherland (2026). <a href="https://math.mit.edu/~drew/grh/">math.mit.edu</a><br>
+[3] <em>Constructive Mathematics</em>, D. Bridges, E. Palmgren, H. Ishihara, Stanford Encyclopedia of Philosophy. <a href="https://plato.stanford.edu/entries/mathematics-constructive/">plato.stanford.edu</a><br>
+[4] <em>Intuitionistic Logic</em>, J. Moschovakis, Stanford Encyclopedia of Philosophy. <a href="https://plato.stanford.edu/entries/logic-intuitionistic/">plato.stanford.edu</a><br>
+[5] <em>Accessible independence results for Peano arithmetic</em>, L. Kirby, J. Paris (1982). <a href="https://www.cs.tau.ac.il/~nachumd/term/Kirbyparis.pdf">cs.tau.ac.il</a><br>
+[6] <em>Intuitionism in the Philosophy of Mathematics</em>, R. Iemhoff, Stanford Encyclopedia of Philosophy. <a href="https://plato.stanford.edu/entries/intuitionism/">plato.stanford.edu</a><br>
+[7] <em>The Lean Mathematical Library</em>, The mathlib Community (2020). <a href="https://arxiv.org/abs/1910.09336">arxiv.org</a><br>
+[8] <em>Theorem Proving in Lean 4</em>, chapter Axioms and Computation, J. Avigad, L. de Moura, S. Kong, S. Ullrich. <a href="https://lean-lang.org/theorem_proving_in_lean4/axioms_and_computation.html">lean-lang.org</a><br>
+[9] <em>Formal verification of a realistic compiler</em>, X. Leroy (2009). <a href="https://xavierleroy.org/publi/compcert-CACM.pdf">xavierleroy.org</a><br>
+[10] <em>seL4: Formal Verification of an OS Kernel</em>, G. Klein et al. (2009). <a href="https://www.sigops.org/s/conferences/sosp/2009/papers/klein-sosp09.pdf">sigops.org</a></p>
+</article>
+
+<nav class="series-box" aria-label="Continue The Unfolded Universe">
+  <p class="kicker">Continue · part 11 of 23</p>
+  <p class="next"><a href="/posts/what-sets-the-clock-of-a-learning-loop/">What Sets the Clock of a Learning Loop?</a></p>
+  <p>Machines got ahead in mathematics first because a measurement there is a run of a proof checker. Everywhere else the loop turns at the speed of the instrument.</p>
+</nav>
+
+<nav class="pager" aria-label="More">
+  
+  <p>Previous part: <a href="/posts/how-many-mathematical-universes-are-there/">How Many Mathematical Universes Are There?</a></p>
+  <p><a href="/series/the-unfolded-universe/">Contents of The Unfolded Universe</a></p>
+  
+</nav>
+
+</main>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
+</footer>
+</body>
+</html>

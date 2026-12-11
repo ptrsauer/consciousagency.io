@@ -1,3 +1,1393 @@
+# What Do You Own When You Cannot Read the Proof?
+(2026-12-11, https://consciousagency.io/posts/what-do-you-own-when-you-cannot-read-the-proof/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+On 20 November 2026 Levent Alpöge published a note of 4 pages. Its claim: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." [1] The note does not contain the proof. The proof is a Lean export of 175,187 files and 17,374,215 lines [2]. A day later the Lean FRO and the Mathlib Initiative confirmed that the statement being proved is the one Mathlib itself calls the Riemann Hypothesis, and wrote: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." [3] By 27 November Andrew Sutherland at MIT had pushed the whole export through two independently written kernels. Both accepted it [2].
+
+The other half of the status report came from Daniel Litt, who called the proof "exceedingly likely to be correct". The same press report quotes him with: "No human understands it yet." [4] There is no human-readable proof, no peer review, no journal. The Clay Mathematics Institute spoke of "a moment of enormous historic significance" and in the same update of a journey "to the required state of rigorous human understanding" that "will undoubtedly be arduous" [5].
+
+<figure id="fig-sizes" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 194" role="img" aria-label="Lines of Lean code. Mathlib, the whole community library: 2.5 million lines. The machine-written proof of Fermat's Last Theorem from September 2026: 13 million lines. The Riemann Hypothesis export from November 2026: 17.4 million lines, 6.9 times Mathlib." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">LINES OF LEAN</text>
+  <text x="250" y="62" text-anchor="end" font-family="var(--serif, serif)" font-size="13.5">Mathlib, the whole library</text>
+  <rect x="262" y="50" width="36.2" height="14" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="306" y="62" font-size="12.5">2.5 million lines</text>
+  <text x="250" y="98" text-anchor="end" font-family="var(--serif, serif)" font-size="13.5">Fermat's Last Theorem, Sept 2026</text>
+  <rect x="262" y="86" width="186.3" height="14" fill="var(--accent, #059669)"/>
+  <text x="456" y="98" font-size="12.5">13 million</text>
+  <text x="250" y="134" text-anchor="end" font-family="var(--serif, serif)" font-size="13.5">Riemann Hypothesis, Nov 2026</text>
+  <rect x="262" y="122" width="249.0" height="14" fill="var(--accent, #059669)"/>
+  <text x="519" y="134" font-size="12.5">17.4 million</text>
+  <line x1="262" y1="154" x2="520" y2="154" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <line x1="262" y1="154" x2="262" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="262" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">0</text>
+  <line x1="333.7" y1="154" x2="333.7" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="334" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">5M</text>
+  <line x1="405.3" y1="154" x2="405.3" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="405" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10M</text>
+  <line x1="477" y1="154" x2="477" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="477" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">15M</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Mathlib was written by 772 contributors. The two proofs were generated with a model, the first in 11 days according to its vendor.</figcaption>
+</figure>
+
+## A certificate
+
+What exists, then, is a certificate. A kernel is a small program that checks every step of a formal proof against the rules of the logic, and it is the only part of the system anyone has to trust. Two kernels by different authors said yes. That is strong evidence that the theorem is true, and no evidence at all about why. For scale: the export is 6.9 times the size of all of Mathlib, going by my reading of the project's statistics data [2,6], and larger than the 13 million lines that Anthropic reported for its Lean proof of Fermat's Last Theorem in September [7].
+
+In July I ended a series on this blog with the claim that a hard enough verifier makes trust in the searcher unnecessary ([The Untrusted Searcher](/posts/the-untrusted-searcher/)). I did not expect the test case to arrive this soon or at this size. Terence Tao told the International Congress the same month that "we will transition from an era of proof scarcity to an era of proof abundance" [8]. In November 2025 he had already described what abundance leaves out: machine-generated proofs "can produce proof artefacts which may indeed be completely correct and pass all verification tests, yet lack the penumbra of additional insight and understanding that the human-powered process organically generates" [9].
+
+So the inventory is short. We own a yes, and we can build on it: every later Lean proof may cite the theorem and the kernel will accept the citation. We do not own the reasons, a method we could carry to the next problem, or a sentence that a number theorist could say to a student.
+
+## Four moves
+
+I spent two afternoons in December pushing on the question of what mathematics becomes under these conditions, in a long conversation with an AI model that kept notes while we talked. My working picture has four moves. Machines unfold mathematics into a checked universe of statements, far larger than anyone can read. We explore that universe the way physicists explore the one outside, by observation. We condense what we find into a few concepts that explain a lot. And for whatever stays out of reach, someone translates: hands us models that are not wrong, but at our level.
+
+The weak point of the picture is at the entrance. To ask the checked universe a question I first have to state it formally, which is a translation from human into machine language, and the kernel cannot check that one. On 227 university-level statements the best current tool produced Lean that compiled in 87.2 percent of cases and was judged faithful to the original statement in 57.7 percent, because "Lean 4 verifies that a generated declaration is well typed in Mathlib, but cannot check whether it states what the user intended" [10]. A certificate is only as good as the sentence it certifies. Kevin Buzzard puts this first among the things to ask about any machine-checked claim: "Question 1. Does the Lean statement match the informal statement?" [11] In the Riemann case that sentence had been written by people, years earlier, in Mathlib, which is the reason the confirmation of 21 November mattered so much.
+
+This series takes the four moves one at a time, in 23 short essays, each around one question. Most of the picture held up when I pushed on it. Some of it turned around: I started out thinking of us as the adults who explain, and ended up less sure who the children are. The first question is the one in the title, and I mean it literally. Two kernels have accepted 17,374,215 lines that nobody has read. What exactly do we own now that we did not own on 19 November?
+
+*Sources:*<br>
+[1] Note of 20 November (remark.pdf), L. Alpöge (2026). [alpo.ge](https://alpo.ge/remark.pdf)<br>
+[2] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[3] *Lean verification of the Riemann Hypothesis*, Lean FRO and Mathlib Initiative (2026). [leanprover-community.github.io](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)<br>
+[4] *'The sacred object in mathematics': The Riemann hypothesis, AI and a proof no human can read*, phys.org (2026). [phys.org](https://phys.org/news/2026-11-sacred-mathematics-riemann-hypothesis-ai.html)<br>
+[5] *Millennium Prize Problems Update*, Clay Mathematics Institute (2026). [claymath.org](https://www.claymath.org/news/millennium-prize-problems-update/)<br>
+[6] *Mathlib statistics*, Mathlib community (2026). [mathlib.org](https://mathlib.org/mathlib_stats.html)<br>
+[7] *Formalizing Fermat's Last Theorem*, Anthropic (2026). [anthropic.com](https://www.anthropic.com/research/formalizing-fermats-last-theorem)<br>
+[8] *Mathematics in the age of AI*, T. Tao, ICM slides (2026). [teorth.github.io](https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf)<br>
+[9] *Discussion: AI-written mathematical proofs*, T. Tao, Lean Zulip (2025). [leanprover-community.github.io](https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Discussion.3A.20AI-written.20mathematical.20proofs.html)<br>
+[10] *Beyond Compilation: Evaluating Faithful Natural-Language-to-Lean Statement Formalization*, K. Zhang et al. (2026). [arxiv.org](https://arxiv.org/abs/2606.31002)<br>
+[11] *…and the proof is checked in Lean*, K. Buzzard, Xena Project (2026). [xenaproject.wordpress.com](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)
+
+
+
+---
+
+# How Big Is the Library of Everything Provable?
+(2026-12-11, https://consciousagency.io/posts/how-big-is-the-library-of-everything-provable/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+Jorge Luis Borges described the library in 1941. Every book in it has the same format: "each book is of four hundred and ten pages; each page, of forty lines, each line, of some eighty letters", and "the orthographical symbols are twenty-five in number" [1]. The library holds every book that can be written this way. That makes 1,312,000 characters per book and 25 to the power of 1,312,000 books, a number with 1,834,098 digits (my arithmetic, from his format). It is finite, and it contains everything: the true catalogue of the library, thousands of false catalogues, and the proof that the true one is false.
+
+I had this story in mind when I started to think about machines that unfold mathematics, meaning that they generate formal statements together with proofs that a kernel has checked. A proof of the Riemann Hypothesis in 17,374,215 lines of Lean exists since November 2026 [2], and nobody can read it. It felt like a shelf from Borges. The comparison does not hold, and I learned more from where it breaks than from where it fits.
+
+## Checked at the door
+
+The first difference is the door. In Borges's library a false proof stands next to a correct one and looks the same. In a formal library the kernel stands at the entrance, and only proofs that pass get in. The filter costs something, but it runs without judgment: checking a proof is mechanical.
+
+Finding one is another matter. For any formal system the theorems can be listed by a machine that writes down all proofs in order of length and checks each. The list never ends, and there is no general method that takes an arbitrary statement and tells you whether it will ever appear on it. Church and Turing showed that independently, "both publishing it in 1936" [3]. So the library is open, every book in it is sound, and there is no complete catalogue.
+
+## Infinite, and still small
+
+The second difference is size. Borges gets a finite library because his books have a fixed length. Proofs do not, so the provable library is infinite. It is the smallest kind of infinite, though. Statements and proofs are finite strings over a finite alphabet, and such strings can be numbered: first, second, third.
+
+Mathematics talks about much larger things than it can name. There are more real numbers than there are strings. Any fixed formal language has only countably many definitions, so in that language almost all real numbers have no name at all. (The restriction "in that language" is needed. Without it the argument runs into paradox, and logicians treat the unrestricted version with care [4].) And Gödel's incompleteness theorem adds a boundary on the inside: in any consistent system of this kind that can express arithmetic, some true arithmetical statements never show up on the list [5].
+
+The picture I ended up with is an infinite library that is still a thin slice of what it talks about, with shelves missing that no extension will ever fill completely.
+
+## A center
+
+The third difference is the one I care about most. Borges's library has no center; every room is like every other. A library that is generated in order of length has one. The short statements with short proofs come first, and that inner region is, by and large, the mathematics people understand well. Further out the statements and proofs get longer.
+
+There are two distances, and they come apart. Fermat's Last Theorem can be stated in one line. The main paper of Wiles's proof filled 109 pages of the Annals of Mathematics in 1995, 129 with the companion paper by Taylor and Wiles [6]. The statement lives next to the center and the proof far outside. Kurt Gödel saw in 1956 that everything hangs on the second distance. If the work of deciding whether a statement has a proof of length n grew only slowly with n, he wrote to John von Neumann, then "the mental work of a mathematician concerning Yes-or-No questions could be completely replaced by a machine" [7].
+
+<figure id="fig-radii" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 300" role="img" aria-label="Schematic with two axes, length of the statement and length of the proof. Near the origin a small region marked as what one person can hold. Fermat's Last Theorem and the Riemann Hypothesis sit close to the left edge and far up: short statements with very long proofs." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">TWO RADII OF THE SAME UNIVERSE</text>
+  <line x1="90" y1="250" x2="600" y2="250" stroke="var(--fg-soft, #4a4a44)"/>
+  <line x1="90" y1="250" x2="90" y2="40" stroke="var(--fg-soft, #4a4a44)"/>
+  <text x="600" y="270" text-anchor="end" font-size="11" fill="var(--fg-soft, #4a4a44)">length of the statement →</text>
+  <text x="76" y="40" font-size="11" fill="var(--fg-soft, #4a4a44)" text-anchor="end" transform="rotate(-90 76 40)">length of the proof →</text>
+  <path d="M 176 250 A 86 86 0 0 0 90 164" fill="none" stroke="var(--accent, #059669)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="102" y="216" font-size="12" fill="var(--accent, #059669)">what one person</text>
+  <text x="102" y="232" font-size="12" fill="var(--accent, #059669)">can hold</text>
+  <circle cx="116" cy="132" r="4" fill="var(--fg, #111)"/>
+  <text x="128" y="130" font-family="var(--serif, serif)" font-size="13">Fermat's Last Theorem</text>
+  <text x="128" y="146" font-size="11" fill="var(--fg-soft, #4a4a44)">one line stated in 1637, 129 journal pages in 1995</text>
+  <circle cx="128" cy="54" r="4" fill="var(--fg, #111)"/>
+  <text x="140" y="52" font-family="var(--serif, serif)" font-size="13">Riemann Hypothesis</text>
+  <text x="140" y="68" font-size="11" fill="var(--fg-soft, #4a4a44)">one line stated in 1859, 17.4 million lines of Lean in 2026</text>
+  <circle cx="390" cy="190" r="4" fill="var(--fg, #111)"/>
+  <text x="402" y="188" font-family="var(--serif, serif)" font-size="13">a long statement with a short proof</text>
+  <text x="402" y="204" font-size="11" fill="var(--fg-soft, #4a4a44)">most of an unfolded universe</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Schematic, not to scale. A statement can sit next to the origin while its shortest known proof is far out. New concepts redraw the map: they shorten proofs and pull regions toward the origin.</figcaption>
+</figure>
+
+And the distances are not fixed. Length is measured relative to the concepts you already have. With the right definitions a proof of 100 pages can shrink to a few, which means a region that was far out has moved in. Grothendieck's image for this was a rising sea: instead of cracking the nut with hammer and chisel, the theorem is "submerged and dissolved by some more or less vast theory" [8]. Concepts are how the map gets redrawn, and in a library without a complete catalogue I know of no other compass.
+
+Nearly everything in the library is true and of no interest to anyone, and its catalogue can never be completed. If concepts are the compass, and every new concept redraws the map, is there a center of the library at all, or only the place where we happen to be standing?
+
+*Sources:*<br>
+[1] *The Library of Babel*, J. L. Borges, trans. J. E. Irby (1941, trans. 1962). [web.stanford.edu](https://web.stanford.edu/class/history34q/readings/textualizingscience/library_of_babel.html)<br>
+[2] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[3] *The Church-Turing Thesis*, B. J. Copeland, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/church-turing/)<br>
+[4] *Pointwise Definable Models of Set Theory*, J. D. Hamkins, D. Linetsky, J. Reitz (2013). [arxiv.org](https://arxiv.org/abs/1105.4597)<br>
+[5] *Gödel's Incompleteness Theorems*, P. Raatikainen, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/goedel-incompleteness/)<br>
+[6] *Fermat's Last Theorem*, H. Darmon, F. Diamond, R. Taylor (1995). [math.mcgill.ca](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf)<br>
+[7] *Letter to John von Neumann*, K. Gödel (20 March 1956), English translation. [cs.cmu.edu](https://www.cs.cmu.edu/~cdm/resources/GoedelvonNeumann.pdf)<br>
+[8] *The Rising Sea: Grothendieck on simplicity and generality*, C. McLarty (2003). [landsburg.com](https://www.landsburg.com/grothendieck/mclarty1.pdf)
+
+
+
+---
+
+# What Makes a True Statement Interesting?
+(2026-12-11, https://consciousagency.io/posts/what-makes-a-true-statement-interesting/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+One small mathematical universe has been unfolded completely. The Equational Theories Project took the 4,694 simplest equational laws on magmas (sets with one binary operation and no further rules) and settled every implication between them, 22,028,942 in all, each validated by the proof checker Lean [1]. It is a real achievement and nearly all of it is dull. I take that to be the normal condition of any universe of checked statements: most true statements are true for boring reasons.
+
+Henri Poincaré said as much in 1908, long before anyone could generate theorems by the million. Combining known mathematical objects is easy, he wrote, but "the combinations so made would be infinite in number and most of them absolutely without interest. To create consists precisely in not making useless combinations" [2]. Now that machines produce checked proofs faster than people can read them, his sentence describes the main problem. Truth used to be the filter, and it no longer filters much.
+
+## The slope
+
+The old joke that there is no uninteresting number (the smallest one would be interesting for exactly that reason) already has the idea in it: boring is what can be described quickly. Jürgen Schmidhuber has been making this precise since 1990. In his account an observer is a compressor. Beauty is how few bits the observer needs to encode something, given what it already knows. Interestingness is the change in that number: "the first derivative of subjective beauty or compressibility, that is, the steepness of the learning curve" [3]. A dark room compresses perfectly, white noise not at all, and "in both cases the data is boring". Attention goes to the stretch in between, where the description gets shorter while you watch. He applies the idea to "exploring infants, pure mathematicians, composers, artists", and adds: "What's beautiful is not necessarily interesting."
+
+<figure id="fig-slope" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 318" role="img" aria-label="Schematic. Top: bits an observer needs to describe some data, over time. A known pattern stays low and flat. Noise stays high and flat, as does structure too hard for this observer. Learnable structure falls from high to low. Bottom: compression progress, the slope of the top curves, zero except for one hump where the learnable structure is being learned." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">INTERESTING IS THE SLOPE</text>
+  <line x1="70" y1="40" x2="70" y2="164" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <line x1="70" y1="164" x2="470" y2="164" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <line x1="70" y1="200" x2="70" y2="274" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <line x1="70" y1="274" x2="470" y2="274" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="62" y="50" text-anchor="end" font-size="11" fill="var(--fg-soft, #4a4a44)">bits to</text>
+  <text x="62" y="63" text-anchor="end" font-size="11" fill="var(--fg-soft, #4a4a44)">describe</text>
+  <text x="62" y="210" text-anchor="end" font-size="11" fill="var(--fg-soft, #4a4a44)">progress</text>
+  <text x="470" y="292" text-anchor="end" font-size="11" fill="var(--fg-soft, #4a4a44)">time spent with the data</text>
+  <line x1="70" y1="53.6" x2="470" y2="53.6" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="70" y1="152" x2="470" y2="152" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.5"/>
+  <path d="M70 63.4 L80 63.5 L90 63.6 L100 63.8 L110 64.0 L120 64.3 L130 64.7 L140 65.3 L150 66.1 L160 67.2 L170 68.7 L180 70.6 L190 73.2 L200 76.5 L210 80.7 L220 85.8 L230 91.7 L240 98.3 L250 105.2 L260 112.1 L270 118.7 L280 124.6 L290 129.7 L300 133.9 L310 137.2 L320 139.8 L330 141.7 L340 143.2 L350 144.3 L360 145.1 L370 145.7 L380 146.1 L390 146.4 L400 146.6 L410 146.8 L420 146.9 L430 147.0 L440 147.1 L450 147.1 L460 147.1 L470 147.1" fill="none" stroke="var(--accent, #059669)" stroke-width="2.2"/>
+  <text x="480" y="51" font-size="12">noise, or structure</text>
+  <text x="480" y="65" font-size="12">too hard for us</text>
+  <text x="480" y="145" font-size="12">learnable structure</text>
+  <text x="480" y="165" font-size="12">already known</text>
+  <path d="M70 273.4 L80 273.1 L90 272.8 L100 272.3 L110 271.6 L120 270.7 L130 269.5 L140 267.8 L150 265.5 L160 262.4 L170 258.4 L180 253.4 L190 247.1 L200 239.8 L210 231.7 L220 223.7 L230 216.6 L240 211.7 L250 210.0 L260 211.7 L270 216.6 L280 223.7 L290 231.7 L300 239.8 L310 247.1 L320 253.4 L330 258.4 L340 262.4 L350 265.5 L360 267.8 L370 269.5 L380 270.7 L390 271.6 L400 272.3 L410 272.8 L420 273.1 L430 273.4 L440 273.5 L450 273.7 L460 273.8 L470 273.8 L 470.0 274.0 L 70.0 274.0 Z" fill="var(--accent, #059669)" fill-opacity="0.22" stroke="none"/>
+  <path d="M70 273.4 L80 273.1 L90 272.8 L100 272.3 L110 271.6 L120 270.7 L130 269.5 L140 267.8 L150 265.5 L160 262.4 L170 258.4 L180 253.4 L190 247.1 L200 239.8 L210 231.7 L220 223.7 L230 216.6 L240 211.7 L250 210.0 L260 211.7 L270 216.6 L280 223.7 L290 231.7 L300 239.8 L310 247.1 L320 253.4 L330 258.4 L340 262.4 L350 265.5 L360 267.8 L370 269.5 L380 270.7 L390 271.6 L400 272.3 L410 272.8 L420 273.1 L430 273.4 L440 273.5 L450 273.7 L460 273.8 L470 273.8" fill="none" stroke="var(--accent, #059669)" stroke-width="2.2"/>
+  <text x="480" y="226" font-size="12.5">interesting</text>
+  <text x="480" y="272" font-size="12" fill="var(--fg-soft, #4a4a44)">boring at both ends</text>
+  <line x1="250" y1="105.2" x2="250" y2="206" stroke="var(--accent, #059669)" stroke-dasharray="2 3" stroke-opacity="0.8"/>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Schematic, drawn from a logistic learning curve and its derivative. From where we sit, noise and structure that is too hard for us lie on the same dashed line.</figcaption>
+</figure>
+
+The definition has consequences I had not seen before reading him. Interest belongs to a pair, a statement and an observer, so the same theorem can be dull for one reader and gripping for another. And interest moves. What was steep last year is flat now, because you learned it.
+
+## Simple and still noise
+
+Under this definition a universe of checked statements is a strange object. Taken whole it is about as simple as anything can be: a handful of axioms and a loop that enumerates their consequences, a program of a few lines. When I first heard that, I objected. If the whole thing compresses to a few lines, it should count as beautiful, and yet 22 million implications between magma laws look like noise to me.
+
+Both are right, and the difference is the observer's budget. For an observer with finite time the short program is no help in finding the one theorem that matters to them. Philip Anderson said it about physics in 1972: "The ability to reduce everything to simple fundamental laws does not imply the ability to start from those laws and reconstruct the universe." [4] What helps are the intermediate concepts, the ones that make the universe compressible for an observer of a given size. Without them, structure that is too hard for me and plain noise land on the same dashed line in the figure. I cannot tell them apart from where I sit.
+
+## Surprise as an instrument
+
+Exploration guided by surprise has already produced mathematics. In 2021 a network trained on knot invariants pointed at three geometric quantities that predicted an algebraic one. The mathematicians, "having been guided to focus on these invariants", found a new quantity, formulated a conjecture about it and proved the theorem themselves [5]. The network pointed at the invariants; everything after that was done by the mathematicians.
+
+That is exploring in the sense physicists use the word. You look at a large body of facts, notice a regularity you cannot yet explain, and turn the regularity into a question. The proof checker has made the facts cheap. The noticing still depends on someone whose description of the world gets shorter when the regularity is found, and on that someone being able to say so.
+
+Schmidhuber built agents around this in 1990 and 1991, and the design decision he reports from that time is the instructive part: "one should not focus on the errors of the predictor, but on its improvements" [3]. An agent rewarded for prediction error ends up staring at noise. An agent rewarded for improvement goes where its learning curve is steep.
+
+The definition has an observer in it. What is steep for one compressor is flat for another and noise for a third. When a machine reports that it has found something interesting, whose learning curve is it talking about?
+
+*Sources:*<br>
+[1] *The Equational Theories Project: Advancing Collaborative Mathematical Research at Scale*, ETP authors (2025). [arxiv.org](https://arxiv.org/abs/2512.07087)<br>
+[2] *Science and Method*, in *The Foundations of Science*, H. Poincaré, trans. G. B. Halsted (1913). [gutenberg.org](https://www.gutenberg.org/cache/epub/39713/pg39713.txt)<br>
+[3] *Driven by Compression Progress*, J. Schmidhuber (2009). [arxiv.org](https://arxiv.org/abs/0812.4360)<br>
+[4] *More Is Different*, P. W. Anderson (1972). [mit.edu](https://www.mit.edu/~kardar/research/seminars/EPB/PWA-Science72.pdf)<br>
+[5] *Advancing mathematics by guiding human intuition with AI*, A. Davies et al. (2021). [nature.com](https://www.nature.com/articles/s41586-021-04086-x)
+
+
+
+---
+
+# Is a Shorter Proof New Knowledge?
+(2026-12-11, https://consciousagency.io/posts/is-a-shorter-proof-new-knowledge/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+I come to mathematics from programming languages, and what I see in the machine-checked proof of the Riemann Hypothesis from November 2026, an export of 17,374,215 lines of Lean [1], is a binary.
+
+The correspondence is exact. Propositions are types and proofs are programs: the principle was "discovered by Curry (1958) for propositional logic and extended to predicate logic by Howard (1980) and de Bruijn (1970)" [2], and Lean is built on it (the longer story is in [The Most Productive Failure](/posts/the-most-productive-failure/)). So the analogy can be read off layer by layer. The axioms and inference rules are the instruction set. The kernel is the CPU, small and literal-minded and the only part you have to trust. Mathlib is the standard library: 298,674 theorems and 142,983 definitions on 9 December, written by 772 contributors [3]. A concept like "group" or "manifold" is a construct of a high-level language. It compiles down to axioms, and nobody wants to read the result.
+
+<figure id="fig-stack" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 292" role="img" aria-label="Two stacks side by side. Computing, bottom to top: machine code on a CPU, the standard library, a high-level language, the program you wanted. Mathematics in Lean, bottom to top: axioms checked by the kernel, Mathlib, concepts and definitions, the theorem you wanted." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">THE SAME STACK, TWICE</text>
+  <text x="169" y="46" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="1.5">COMPUTING</text>
+  <text x="471" y="46" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="1.5">MATHEMATICS IN LEAN</text>
+  <rect x="62" y="62" width="214" height="38" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="169" y="86" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">the program you wanted</text>
+  <rect x="364" y="62" width="214" height="38" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="471" y="86" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">the theorem you wanted</text>
+  <text x="320" y="85" text-anchor="middle" font-size="15" fill="var(--fg-soft, #4a4a44)">≈</text>
+  <rect x="62" y="112" width="214" height="38" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="169" y="136" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">a high-level language</text>
+  <rect x="364" y="112" width="214" height="38" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="471" y="136" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">concepts and definitions</text>
+  <text x="320" y="135" text-anchor="middle" font-size="15" fill="var(--fg-soft, #4a4a44)">≈</text>
+  <rect x="62" y="162" width="214" height="38" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="169" y="186" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">the standard library</text>
+  <rect x="364" y="162" width="214" height="38" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="471" y="186" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">Mathlib</text>
+  <text x="320" y="185" text-anchor="middle" font-size="15" fill="var(--fg-soft, #4a4a44)">≈</text>
+  <rect x="62" y="212" width="214" height="38" fill="none" stroke="var(--accent, #059669)" stroke-width="1.6"/>
+  <text x="169" y="236" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">machine code on a CPU</text>
+  <rect x="364" y="212" width="214" height="38" fill="none" stroke="var(--accent, #059669)" stroke-width="1.6"/>
+  <text x="471" y="236" text-anchor="middle" font-family="var(--serif, serif)" font-size="13.5">axioms, checked by the kernel</text>
+  <text x="320" y="235" text-anchor="middle" font-size="15" fill="var(--fg-soft, #4a4a44)">≈</text>
+  <line x1="40" y1="66" x2="40" y2="246" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.7"/>
+  <path d="M 36.0 239.0 L 40.0 246.0 L 44.0 239.0" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1" stroke-opacity="0.7"/>
+  <line x1="600" y1="66" x2="600" y2="246" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.7"/>
+  <path d="M 596.0 239.0 L 600.0 246.0 L 604.0 239.0" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1" stroke-opacity="0.7"/>
+  <text x="320" y="272" text-anchor="middle" font-size="12" fill="var(--fg-soft, #4a4a44)">everything reduces to the bottom layer; nobody reads it there</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">The two columns line up by construction: in Lean a proposition is a type and a proof is a program of that type.</figcaption>
+</figure>
+
+Seen this way the export is the bottom of a stack whose top is missing. It is 6.9 times the size of all of Mathlib, going by my reading of the project's statistics data [1,3]. For a reader it is compiled output: no definitions and lemmas whose names tell you what the proof is about.
+
+## Measured
+
+The stack picture says how to judge an abstraction, and it is how a compiler engineer would do it: by how much shorter the program gets. In an earlier post I argued that [notation is compute](/posts/notation-is-compute/), that place value moved the work of multiplication out of the expert's head and into the representation. A definition does the same thing one floor up, and the effect has been measured. A model trained to pull reusable lemmas out of the Metamath library of formal proofs extracted 16 new theorems. After refactoring the new theorems were used 733.5 times on average and 14,092 of 27,220 proofs became shorter, although compression had not been the training objective [4]. A second study treats a knowledge base as "a grammar that compresses a set of gigantic proof trees" and gets a reduction of 7 percent from automatically introduced lemmas, between 4 and 30 percent depending on the topic [5].
+
+Mathematicians have always treated the short proof as a find in its own right. Paul Erdős "liked to talk about The Book, in which God maintains the perfect proofs for mathematical theorems" [6]. A second proof of a known theorem gets published when it shows why.
+
+## Nothing new, strictly speaking
+
+There is an objection, and I raised it myself in the conversation this series grew out of, coming from the other side. I had been arguing that real progress needs new information, and that new information comes from outside: from observation and experiment. Simulations, synthetic data and world models can sharpen a smaller model, but they cannot tell it anything the larger one did not contain. Information theory has a theorem of this shape. If Z is computed from Y alone, Z cannot know more about the source X than Y did [7].
+
+By that standard a shorter proof contains nothing new, and neither does any theorem. Everything provable is already fixed by the axioms. Yet nobody who has understood a proof would say they learned nothing.
+
+The way out is to separate two kinds of new. New information can only come from outside. New accessibility can come from inside, through computation. Charles Bennett's notion of logical depth describes the second kind: roughly, the depth of an object is the running time of the near-shortest programs that produce it [8]. The digits of a deep object are all implied by a short description, and you still have to do the long computation to get them. A theorem with a short statement and a long proof is deep in that sense. A new concept that shortens the proof makes the theorem reachable for observers with less time, and in Jürgen Schmidhuber's theory of curiosity, where interest is the rate at which a description gets shorter, that shortening is exactly what progress is [9].
+
+So yes, I count a shorter proof as knowledge, of the second kind. Physics needs both kinds. Mathematics lives almost entirely on the second, which may be why it was the first science where machines could run ahead: they did not have to wait for a measurement. (Whether synthetic data can stand in for real observations outside mathematics is an open empirical question, and I hold my view on it loosely.)
+
+The 14,092 proofs above became shorter for the system that checks them. Whether they became shorter for a person is a separate measurement, and I know of nobody who has made it. Does a proof that got shorter for the machine also get shorter for me?
+
+*Sources:*<br>
+[1] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[2] *Intuitionistic Type Theory*, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/type-theory-intuitionistic/)<br>
+[3] *Mathlib statistics*, Mathlib community (2026). [mathlib.org](https://mathlib.org/mathlib_stats.html)<br>
+[4] *REFACTOR: Learning to Extract Theorems from Proofs*, J. P. Zhou, Y. Wu, Q. Li, R. Grosse (2024). [arxiv.org](https://arxiv.org/abs/2402.17032)<br>
+[5] *Mathematical Knowledge Bases as Grammar-Compressed Proof Terms*, C. Wernhard, Z. Zombori (2025). [arxiv.org](https://arxiv.org/abs/2505.12305)<br>
+[6] *Proofs from THE BOOK*, M. Aigner, G. M. Ziegler (1998), preface. [archive.org](https://archive.org/details/MartinAignerGnterM.ZieglerAuth.ProofsFromTHEBOOK)<br>
+[7] *Lecture Notes on Information Theory*, Y. Polyanskiy, Y. Wu (2016). [ocw.mit.edu](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf)<br>
+[8] *Sophistication vs Logical Depth*, L. Antunes, B. Bauwens, A. Souto, A. Teixeira (2017). [arxiv.org](https://arxiv.org/abs/1304.8046)<br>
+[9] *Driven by Compression Progress*, J. Schmidhuber (2009). [arxiv.org](https://arxiv.org/abs/0812.4360)
+
+
+
+---
+
+# Can a Concept Be Too Compressed?
+(2026-12-11, https://consciousagency.io/posts/can-a-concept-be-too-compressed/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+A useful way to think about mathematical concepts is as compression. A good definition lets you say in one line what used to take a page, and proofs that use it get shorter. That effect is measurable: when a model extracted 16 reusable lemmas from the Metamath library, 14,092 of 27,220 proofs became shorter [1]. Jürgen Schmidhuber built a whole theory of curiosity on the idea that progress is the shortening of an observer's description of the world [2].
+
+Follow that to the end and you get a single concept that covers everything. I don't believe in that endpoint, and linear algebra is my reason.
+
+## The matrix and the system
+
+A large part of mathematics can be written as matrix multiplication. "System of equations" is the less general notion, one reading of the same object, and by a pure compression count it is redundant. But it makes me ask different things. With a system of equations in front of me I ask whether it has a solution and how many. With a matrix I ask about rank and eigenvalues.
+
+So a good concept shortens two things, the description and the path to the next question, and description length, the measure Schmidhuber's theory runs on [2], only sees the first. (Minimum description length comes closest, since it counts the model plus the data given the model. The questions a model suggests appear in neither term.) David Deutsch attacks the measure from another side. There is no scale of simplicity prior to physics, he said in an interview: "Simplicity is not prior to science; it's posterior" [3]. What counts as short depends on the concepts you already hold. A concept can be so general that it no longer suggests anything. Then it is too compressed for the person holding it, even if nothing about it is wrong.
+
+## Where the machines are weak
+
+This is where I had to revise my own thesis, and it is also where the machines are weakest so far. Tom Zahavy of Google DeepMind argued at ICML this year that "creativity as data compression" fails to account for discoveries made when observations were scarce, and that "logical simplicity is often a retrospective property" [4]: you see that the theory is short after someone has jumped to it.
+
+The engineering record points the same way. Systems built to learn reusable abstractions for mathematical reasoning mostly do not reuse them. An audit of two such systems found that "function reuse is extremely infrequent": the theorem prover reused a learned lemma verbatim once, the other system reused a function 3 times across 3,201 test questions. A follow-up found that the accuracy gains "vanish once computational cost is accounted for" [5,6]. Bruce Schneier and Kasra Rafi summed up the public record as it stood in late August 2026: "What we have not yet seen is an AI developing a substantial new conceptual framework" [7].
+
+That was before November, when Levent Alpöge announced a Lean proof of the Riemann Hypothesis that two independent proof checkers accept and no human has understood [8]. A proof of that size without readable concepts fits Schneier's sentence rather well. There is one signal in the other direction, and it is too fresh to bear much weight. On 7 December Alpöge announced a further batch of results, so far as Lean statements with the proofs left out, which makes them claims. Describing how they came about he wrote that "the key thing searched for and eventually found was the right definition, at which point everything was ready" [9]. If that holds up, the decisive step in a machine-driven result was a definition.
+
+## Several levels at once
+
+Zahavy restricts his argument to the natural sciences and allows that mathematics may have "other goals such as generality or minimality" [4]. I think that is right, and it is the part of the compression story I would keep. Number theory, as far as I can see into it, is hard partly because it has several views of what ought to be one thing: the integers, polynomials over finite fields, geometry. The hope that something general and minimal sits behind all three, and that finding it yields the right definitions, is the bet behind the Langlands program, one of the large research efforts in number theory.
+
+My revised version of condensing is therefore less tidy than the one I started with. Condensing should keep several levels side by side, the matrix next to the system of equations, with the most general level as one of them. Programmers know the arrangement. Nobody deletes the high-level language because the machine code underneath can express everything, and nobody deletes the machine code either. Each level has its own learning curve and its own typical questions, and a working mathematician moves between them many times an hour.
+
+Keeping several levels has a price. Every one of them has to be learned and kept in repair, and people forget. For a machine that forgets nothing, is there any reason to keep the levels that only we need?
+
+*Sources:*<br>
+[1] *REFACTOR: Learning to Extract Theorems from Proofs*, J. P. Zhou, Y. Wu, Q. Li, R. Grosse (2024). [arxiv.org](https://arxiv.org/abs/2402.17032)<br>
+[2] *Driven by Compression Progress*, J. Schmidhuber (2009). [arxiv.org](https://arxiv.org/abs/0812.4360)<br>
+[3] *David Deutsch: Knowledge Creation and the Human Race*, interview with N. Ravikant (2023). [nav.al](https://nav.al/david-deutsch-2)<br>
+[4] *Position: LLMs can't jump*, T. Zahavy (2026). [proceedings.mlr.press](https://proceedings.mlr.press/v306/zahavy26a.html)<br>
+[5] *Library Learning Doesn't: The Curious Case of the Single-Use "Library"*, I. Berlot-Attwell, F. Rudzicz, X. Si (2024). [arxiv.org](https://arxiv.org/abs/2410.20274)<br>
+[6] *LLM Library Learning Fails: A LEGO-Prover Case Study*, I. Berlot-Attwell, F. Rudzicz, X. Si (2025). [arxiv.org](https://arxiv.org/abs/2504.03048)<br>
+[7] *No, AI Doesn't Mean the End of Mathematics, at Least Not Yet*, B. Schneier, K. Rafi (2026). [schneier.com](https://www.schneier.com/essays/archives/2026/08/no-ai-doesnt-mean-the-end-of-mathematics-at-least-not-yet.html)<br>
+[8] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[9] Post of 7 December, L. Alpöge (2026). [x.com](https://x.com/__alpoge__/status/2130080183470411888)
+
+
+
+---
+
+# How Tall Can a Step Be?
+(2026-12-11, https://consciousagency.io/posts/how-tall-can-a-step-be/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+George Miller's paper from 1956 has its result in the title: "The magical number seven, plus or minus two" [1]. Nelson Cowan's reconsideration from 2001 puts the number lower, and again in the title: "The magical number 4 in short-term memory" [2]. Either way, a person can hold a handful of things in mind at once.
+
+In December I spent two afternoons talking through what mathematics becomes when machines prove more than anyone can read. Somewhere in the second afternoon the handful turned from a psychology fact into the thing that explained most of what we had been circling. If I can hold about 7 building blocks, probably fewer, then every new concept I form can be put together from at most that many smaller ones. The handful is the maximum height of a step.
+
+## Chunks
+
+What counts as one thing is not fixed. In 1973 William Chase and Herbert Simon showed chess positions for 5 seconds to a master, a strong club player and a beginner. For positions from real games, recall followed playing strength. For pieces placed at random it did not: "there was no relation at all between memory of the position and playing strength" [3]. (It was 3 people.) The master has the same number of slots and bigger chunks, and a chunk is a concept that has been practised until it costs one slot.
+
+That gives a simple model. Suppose an idea ultimately rests on 1,000,000 basic parts, and every concept on the way bundles k smaller ones. Then the number of levels between the parts and the idea is the logarithm of 1,000,000 to base k.
+
+<figure id="fig-levels" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 226" role="img" aria-label="Bar chart: number of levels needed to build one idea out of 1,000,000 basic parts. With 4 chunks per level 10.0 levels, with 7 chunks 7.1 levels, with 100 chunks 3.0 levels." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">LEVELS FROM 1,000,000 PARTS TO ONE IDEA</text>
+  <text x="236" y="63" text-anchor="end" font-size="13">4 chunks at a time (Cowan)</text>
+  <rect x="251.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="285.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="319.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="353.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="387.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="421.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="455.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="489.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="523.0" y="48" width="32.0" height="20" fill="var(--accent, #059669)"/>
+  <rect x="557.0" y="48" width="31.8" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="599" y="63" font-size="13" fill="var(--fg-soft, #4a4a44)">10.0</text>
+  <text x="236" y="109" text-anchor="end" font-size="13">7 chunks at a time (Miller)</text>
+  <rect x="251.0" y="94" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="285.0" y="94" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="319.0" y="94" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="353.0" y="94" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="387.0" y="94" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="421.0" y="94" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="455.0" y="94" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="489.0" y="94" width="2.4" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="501" y="109" font-size="13" fill="var(--fg-soft, #4a4a44)">7.1</text>
+  <text x="236" y="155" text-anchor="end" font-size="13">100 at a time (thought experiment)</text>
+  <rect x="251.0" y="140" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="285.0" y="140" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <rect x="319.0" y="140" width="32.0" height="20" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="362" y="155" font-size="13" fill="var(--fg-soft, #4a4a44)">3.0</text>
+  <line x1="250" y1="180" x2="590" y2="180" stroke="var(--rule, #ddddd2)"/>
+  <text x="250" y="196" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">0</text>
+  <text x="318" y="196" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">2</text>
+  <text x="386" y="196" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">4</text>
+  <text x="454" y="196" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">6</text>
+  <text x="522" y="196" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">8</text>
+  <text x="590" y="196" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10</text>
+  <text x="420" y="214" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">levels = log of 1,000,000 to the base of the chunk size</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Computed as the logarithm of 1,000,000 to base k. Going from 4 to 7 chunks saves 3 of 10 levels. The chunk sizes are from the memory literature, the tree is my simplification.</figcaption>
+</figure>
+
+With 4 chunks it takes 10 levels, with 7 about 7. The model is crude, but it says two things I believe. Capacity helps logarithmically, so doubling it does not double anything. And every level saved is worth more than it looks, because each level has to be consolidated before it can serve as a chunk on the next, and consolidation is the slow part: practice, sleep, weeks. The number of levels times the time per level is the pace at which a human walks up a learning curve.
+
+## The desk and the hands
+
+My first reaction was that this explains why machines might climb faster. A language model has a context window that holds whole books. That looked like a working memory with an enormous number of slots.
+
+I took that back within minutes. A context window is a desk. What decides the next step is how much of the desk gets combined in one step of the computation, and that is far less than the desk holds. Long contexts are used unevenly: performance "significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models" [4]. Reasoning models write intermediate results down and read them again, which is what I do with paper. My sense from daily work is that today's lead of the machines is in breadth and speed. I have no evidence that their steps are taller than ours.
+
+## Paper and conversation
+
+Writing things down does not make me faster. It makes me slower, and the slowness is the point: the page holds the chunks so that my handful is free for the next step. For years I have used pen and paper as a dialogue with myself, to find out what I think.
+
+Heinrich von Kleist described the conversational version around 1805, in an essay first printed in 1878. "L'idée vient en parlant", he wrote, the idea comes while speaking, and the listener does not need to know the subject: his sister, to whom he talks through his problems, "kennt weder das Gesetzbuch, noch hat sie den Euler, oder den Kästner studiert" [5] (she knows neither the statute book nor Euler or Kästner, the mathematics authors of his day). Those two afternoons were that, with one difference. The other side was active. It brought its own stock of material, and the notes it kept were a working memory for both of us. I reached about the depth I reach on paper, in directions I would not have taken alone. The cost is that an active partner has preferences and can steer; I noticed myself pushing back several times, which I take as a good sign.
+
+So there are three bottlenecks, and they should be kept apart: the bandwidth of the channel into the head, the handful itself, and the time to consolidate a level. Paper and conversation do not enlarge the second; they take load off it from outside.
+
+The handful is about 4, and I know of no training that has changed it. If the height of a step is fixed, the free variables are how many steps a person takes and who cuts them to size. How many levels fit into one life?
+
+*Sources:*<br>
+[1] *The magical number seven, plus or minus two*, G. A. Miller (1956). [doi.org](https://doi.org/10.1037/h0043158)<br>
+[2] *The magical number 4 in short-term memory*, N. Cowan (2001). [doi.org](https://doi.org/10.1017/S0140525X01003922)<br>
+[3] *Perception in chess*, W. G. Chase, H. A. Simon (1973). [doi.org](https://doi.org/10.1016/0010-0285(73)90004-2)<br>
+[4] *Lost in the Middle: How Language Models Use Long Contexts*, N. F. Liu et al. (2023). [arxiv.org](https://arxiv.org/abs/2307.03172)<br>
+[5] *Über die allmähliche Verfertigung der Gedanken beim Reden*, H. von Kleist (written c. 1805, first printed 1878). [projekt-gutenberg.org](https://projekt-gutenberg.org/kleist/gedanken/Kapitel1.html)
+
+
+
+---
+
+# What Do You Tell Someone Who Cannot Climb Yet?
+(2026-12-11, https://consciousagency.io/posts/what-do-you-tell-someone-who-cannot-climb-yet/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+I can follow a blog post by Terence Tao. Most of his papers I cannot follow; the structure is there, I just can't climb to it in the time I have. From where I sit those papers are hard to tell from noise, and I know the limit is mine.
+
+Jürgen Schmidhuber's theory of curiosity has a place for this. Interesting, in his account, is whatever lets an observer shorten its description of the world while it watches [1]. Boring comes in three kinds: the already known, the random, and patterns whose structure seems too hard to understand [2]. The third kind is about to become common. A machine-checked proof of the Riemann Hypothesis has existed since November 2026, 17,374,215 lines of Lean that no human has understood [3]. It may compress beautifully for the system that found it.
+
+## A ladder
+
+I used to think of the remedy as simplifying. I now picture a ladder: take one step that is too high and cut it into several that can be climbed. The best evidence that such ladders can be built comes from chess. A group at DeepMind extracted concepts from AlphaZero that do not occur in human games and taught them to 4 grandmasters without a shared vocabulary: "We bypass the need for this language by creating puzzles for each concept." Afterward the grandmasters solved more of the concept puzzles, by 6 to 42 percentage points [4]. It is 4 people and one game, and in one case the authors judged that the concept had not been learned. It is still a measured case of humans climbing a curve that a machine found first.
+
+Sometimes the ladder cannot be finished in the time available, and then the question in the title becomes practical. The model I keep returning to is how adults talk to children about the sky. For a small child the sun rises and sets. That is a statement at the child's level, and it is less wrong than it sounds. Einstein and Infeld wrote that in general relativity "the sun is at rest and the earth moves" and "the sun moves and the earth is at rest" would "simply mean two different conventions concerning two different" coordinate systems, either of which "could be used with equal justification" [5]. As a description of motion, seen from the ground, the sun does rise. A good translation is a model of that kind: valid in a stated frame, with a known way up to the next one.
+
+## The comfortable story
+
+The difficulty is telling a good translation from a comfortable story, because the translator is an actor with knowledge of its own. The alignment literature has had names for the two cases since 2021. A "direct translator" reports what the system knows. A "human simulator" reports what a human would believe given the same observations, and from the outside it looks like a correct translator [6]. Grant Sanderson drew the consequence for mathematics in September 2026: "There will never be Lean for motivated explanations." [7] A proof can be checked by a kernel. Whether an explanation leads upward or only feels good cannot.
+
+I also had the roles wrong. In my first version of this picture we were the adults, the ones who understand and explain. As the systems get stronger I expect us to share the world with entities whose learning curves stay climbable long after ours have gone vertical. "Never too steep" would be saying too much: every observer with finite computing power has a horizon somewhere, and the shortest description of a thing is not even computable [8]. (Between two observers the theory allows a fixed overhead, the length of a translator from one description language into the other, "essentially a compiler or interpreter constant" [9]. The theorem says that the constant exists. Hutter expects it to be small for natural choices of machine; the theorem itself promises nothing of the kind.) But their horizon can lie far beyond ours. Then we are the children, and what we get from them are sunrise models.
+
+## Perception first
+
+There is a second channel besides ladders, and I noticed it through a book about art. Marcus du Sautoy's Blueprints traces mathematical structure through, in its publisher's words, "the designs of Le Corbusier and Leonardo; the music of Glass, Bach, and Debussy" [10]. The suggestion put to me in conversation was that art translates mathematics straight into perception, past the bottleneck of working memory. You hear the structure in a fugue without being able to state it.
+
+I think it runs the other way, at least as often. We perceive far more than we can grasp in concepts, and mathematics is what later makes a perception describable. People say that something "doesn't feel right" well before they can say what is wrong, and they say it about proofs too. Henri Poincaré built his account of mathematical invention on this. The useful combinations, he wrote, are "precisely the most beautiful", and "this special esthetic sensibility" acts as "the delicate sieve" that lets them through to consciousness [11].
+
+If that is right, the feeling for what is interesting is a human instrument that works below the level of concepts, and a translation can address it directly. It would also be the first thing a human simulator learns to play on.
+
+A ladder and a comfortable story feel the same from below. Standing on the third rung, how would I find out which of the two I was given?
+
+*Sources:*<br>
+[1] *Driven by Compression Progress*, J. Schmidhuber (2009). [arxiv.org](https://arxiv.org/abs/0812.4360)<br>
+[2] *Formal Theory of Creativity & Fun & Intrinsic Motivation (1990-2010)*, J. Schmidhuber. [people.idsia.ch](https://people.idsia.ch/~juergen/creativity.html)<br>
+[3] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[4] *Bridging the Human-AI Knowledge Gap: Concept Discovery and Transfer in AlphaZero*, L. Schut et al. (2023). [arxiv.org](https://arxiv.org/abs/2310.16410)<br>
+[5] *The Evolution of Physics*, A. Einstein, L. Infeld (1938). [archive.org](https://archive.org/stream/evolutionofphysi033254mbp/evolutionofphysi033254mbp_djvu.txt)<br>
+[6] *Eliciting Latent Knowledge*, P. Christiano, A. Cotra, M. Xu (2021). [docs.google.com](https://docs.google.com/document/d/1WwsnJQstPq91_Yh-Ch2XRL8H_EpsnjrC1dwZXR37PC8/mobilebasic)<br>
+[7] *If math is more than proof, we need to better celebrate the rest of it*, G. Sanderson (2026). [terrytao.wordpress.com](https://terrytao.wordpress.com/2026/09/18/if-math-is-more-than-proof-we-need-to-better-celebrate-the-rest-of-it/)<br>
+[8] *How incomputable is Kolmogorov complexity?*, P. Vitányi (2020). [arxiv.org](https://arxiv.org/abs/2002.07674)<br>
+[9] *Algorithmic complexity*, M. Hutter, Scholarpedia (2008). [scholarpedia.org](http://www.scholarpedia.org/article/Algorithmic_complexity)<br>
+[10] *Blueprints: How Mathematics Shapes Creativity*, M. du Sautoy (2025), publisher's description. [hachettebookgroup.com](https://www.hachettebookgroup.com/titles/marcus-du-sautoy/blueprints/9781541605695/)<br>
+[11] *Science and Method*, in *The Foundations of Science*, H. Poincaré, trans. G. B. Halsted (1913). [gutenberg.org](https://www.gutenberg.org/cache/epub/39713/pg39713.txt)
+
+
+
+---
+
+# Who Names What the Machines Find?
+(2026-12-11, https://consciousagency.io/posts/who-names-what-the-machines-find/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+In 1865 Rudolf Clausius had a quantity and no name for it. He considered calling it the Verwandlungsinhalt of a body, its transformation content, and decided against a German word: names for quantities this important should come from the old languages, so that every modern language can use them unchanged. He took the Greek τροπή, transformation. Then he did something deliberate with the sound. He formed the word entropy to be as similar as possible to the word energy, because the two quantities are so closely related in their physical meaning that a certain likeness in their names seemed useful to him [1].
+
+That is one paragraph in a paper on heat, and it contains a naming policy: roots that travel between languages, and similar sound where the meaning is related. The word is still in use 161 years later.
+
+Machines that condense proofs have the same problem and no Clausius. Condensing means finding a definition that makes many proofs shorter (part 4). The definition needs an identifier, and for the kernel any unique string will do.
+
+## Three layers
+
+I started this series with 2 layers in mind, the unfolded universe and what we make of it. I now count 3.
+
+<figure id="fig-layers" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 262" role="img" aria-label="Schematic of three stacked layers. Bottom, widest: the unfolded universe, everything checked. Middle: condensed along the machine's questions, with names like fn_42. Top, narrowest: a catalogue along our questions, with names people can say. Condensing leads from the bottom to the middle layer, naming and translating from the middle to the top." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">THREE LAYERS</text>
+  <rect x="170" y="44" width="300" height="46" fill="none" stroke="var(--accent, #059669)" stroke-width="1.5"/>
+  <text x="320" y="64" text-anchor="middle" font-family="var(--serif, serif)" font-size="14">catalogue along our questions</text>
+  <text x="320" y="81" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">concepts a person can hold, names a person can say</text>
+  <rect x="105" y="118" width="430" height="46" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="320" y="138" text-anchor="middle" font-family="var(--serif, serif)" font-size="14">condensed along the machine's questions</text>
+  <text x="320" y="155" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">abstractions that shorten its own proofs: fn_42</text>
+  <rect x="40" y="192" width="560" height="46" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1"/>
+  <text x="320" y="212" text-anchor="middle" font-family="var(--serif, serif)" font-size="14">unfolded: everything checked</text>
+  <text x="320" y="229" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">true, and mostly of no interest to anyone</text>
+  <text x="320" y="108" text-anchor="middle" font-size="11" fill="var(--accent, #059669)">↑ naming, translating</text>
+  <text x="320" y="182" text-anchor="middle" font-size="11" fill="var(--accent, #059669)">↑ condensing</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Schematic. The kernel guards the bottom layer. Nothing comparable guards the step to the top layer, where a name is a claim about a concept.</figcaption>
+</figure>
+
+At the bottom lies everything that has been checked, most of it of no interest to anyone. In the middle is what the machine has condensed for itself: abstractions that shorten its own proofs, picked by its own learning curve, in whatever order suits its own compressor. On top is a catalogue arranged along our questions, with concepts a person can hold in a handful of chunks (part 6) and words a person can say. I had filed the way from the middle layer to the top under translation without looking at it closely. A large part of it is naming.
+
+## fn_42
+
+LILO, a system published in 2024, tested this step. It writes programs, compresses recurring pieces into a library of reusable functions, and then asks a language model to give each new function a name and a short description. The compression step leaves functions called things like fn_42. The authors report what happened when a model was handed that library as it was: "naively providing a LLM with Stitch abstractions measurably degraded its ability to solve tasks" [2].
+
+Renaming fn_42 to vowel_regex and documenting it repaired part of the damage. In the paper's ablation, run without the system's search component, the share of solved tasks in a text-pattern domain rose from 53.20 to 62.93 percent once the functions had names. In a scene-reasoning domain it rose from 85.76 to 88.03, which is inside the spread of the 3 runs, and in a drawing domain it stayed at 21.02. Both named variants still solved fewer tasks than the same model with no library at all (76.13 and 88.67). Only the full system, with search, came out ahead in the text domain, at 77.07 [2].
+
+The reader in this experiment was a machine, and even for a machine an abstraction without a name was worse than no abstraction. A name is a guess about what a thing is for, and any reader needs that guess, slow or fast.
+
+In the drawing domain the naming went wrong at least once. The system renamed fn_34 to double_length_loop_move_rotate and described it as doubling a length in every pass through a loop. In the code the length stays constant [2]. The name is catchy and it is wrong, and no proof checker would ever notice, because names are not among the things a kernel checks. (This is also the domain that gained nothing from naming. Whether the 2 facts are connected, I don't know.)
+
+## A grammar for names
+
+Other fields have solved the practical side. The World Health Organization assigns the generic names of drugs, and its guidance describes the scheme in one sentence: "Usually, an INN consists of a random, fantasy prefix and a common stem" [3]. The stem carries the family. Atorvastatin and simvastatin share -vastatin, and a pharmacist who meets a new name with that ending knows roughly what the substance does before reading a line about it. Chemistry does the same for new elements, whose names end in -ium, -ine or -on depending on their group in the periodic table [4]. Tennessine and oganesson tell you their column.
+
+Mathematics mostly went another way and names things after people. A Frobenius algebra tells you who, and nothing about what. Mathlib, the library behind the Riemann certificate, does have a convention for the names of theorems: "Often the name of theorem simply describes the conclusion", which yields names like mul_comm and add_le_add_left [5]. That is a grammar for the shape of a statement. What a concept is good for is outside its scope.
+
+My proposal is a sketch and I have not tested it. Concepts found by machines should get their names from a small grammar of the pharmaceutical kind: stems that say which family a concept belongs to, Clausius's rule that related things sound related, and words that can be pronounced and that wake an image. One rule I added after trying it: a new word should be far enough from existing words that a speech recogniser does not turn it into one of them. (In a small test with cloned voices in 4 languages my candidate Distillor came back as distiller.) A good name is a very short explanation, the first rung of the ladder from part 7. The wish for new words is not only mine. In 2025 a group of researchers argued that understanding AI systems will need new words in both directions: for machine concepts that we lack, and for human concepts that we want the machine to have [6].
+
+If the machine names its own concepts for us, it has to predict which image a word wakes in a human head, and that makes it the human simulator of part 7, with fn_34 as the warning. If we do the naming, we have to understand the concept first, and understanding is the slow part. In both cases the name is a claim about the concept, and it is the one claim in the whole chain that has no kernel behind it. What would we have to be able to check in order to know that a name fits?
+
+*Sources:*<br>
+[1] *Ueber verschiedene für die Anwendung bequeme Formen der Hauptgleichungen der mechanischen Wärmetheorie*, R. Clausius, Annalen der Physik 125 (1865), p. 390. [web.lemoyne.edu](https://web.lemoyne.edu/GIUNTA/Clausius1865.pdf)<br>
+[2] *LILO: Learning Interpretable Libraries by Compressing and Documenting Code*, G. Grand et al., ICLR (2024). [arxiv.org](https://arxiv.org/abs/2310.19791)<br>
+[3] *Guidance on the Use of International Nonproprietary Names (INNs) for Pharmaceutical Substances*, World Health Organization (2017). [cdn.who.int](https://cdn.who.int/media/docs/default-source/international-nonproprietary-names-%28inn%29/who-pharm-s-nom-1570.pdf)<br>
+[4] *How to name new chemical elements*, IUPAC Recommendations (2016). [iupac.org](https://iupac.org/recommendation/how-to-name-new-chemical-elements/)<br>
+[5] *Mathlib naming conventions*, Lean community. [mathlib.org](https://mathlib.org/contribute/naming.html)<br>
+[6] *We Can't Understand AI Using our Existing Vocabulary*, J. Hewitt, R. Geirhos, B. Kim (2025). [arxiv.org](https://arxiv.org/abs/2502.07586)
+
+
+
+---
+
+# How Many Mathematical Universes Are There?
+(2026-12-11, https://consciousagency.io/posts/how-many-mathematical-universes-are-there/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+The Lean proof of the Riemann Hypothesis that was announced in November 2026 rests, at the very bottom, on three axioms with unglamorous names: propext, Classical.choice and Quot.sound (roughly: propositions that imply each other are equal, a choice principle, and a rule for forming quotients) [1]. Everything in its 17,374,215 lines follows from those and the rules of Lean's type theory. When I picture machines unfolding mathematics into a universe of checked statements, this is the universe I picture.
+
+It took me a while to see that it is one universe among others, and that the others are just as real.
+
+## Forks
+
+The standard example is the continuum hypothesis, the claim that there is no size of infinity strictly between the whole numbers and the real numbers. Gödel showed that the usual axioms of set theory, ZFC, cannot refute it. Cohen showed in 1963 that they cannot prove it either. "These results together showed that CH is independent of ZFC" [2], always on the assumption that ZFC is consistent in the first place. So there is a fork. Add the hypothesis as an axiom and you get one mathematics. Add its negation and you get another. Both are as consistent as what you started with.
+
+Forks do not run out. Gödel's incompleteness theorem says that any consistent system of this kind that you can write down leaves some statement undecided [3], so behind every fork there is another. A tree that keeps branching in two forever has as many complete paths as there are real numbers. Far more paths, that is, than could ever be written down, since descriptions are finite strings and can be counted.
+
+Joel David Hamkins has argued that set theorists should take this at face value. His multiverse view "is the view that there are many distinct concepts of set, each instantiated in a corresponding set-theoretic universe". The opposite position, the universe view, "asserts that there is an absolute background set concept" [4]. On the multiverse view the continuum hypothesis is settled in the only way it can be: we know in which universes it holds and how to get from one to the other.
+
+## Maps
+
+That last part answers a question I asked in the conversation this series grew out of. If different foundations unfold different universes, are there maps between them?
+
+There are, and building them is an established craft. Cohen's method, forcing, constructs a neighbouring universe from a given one. A translation due to Gödel and Gentzen assigns to every classical statement A a statement g(A) such that g(A) "is provable intuitionistically if and only if A is provable classically" [5]. Nothing classical is lost on the constructive side; it is stated differently. Voevodsky's model shows that a type theory with one univalent universe "is at least as consistent as ZFC with two inaccessible cardinals" [6]. Mario Carneiro's thesis does the same for Lean's type theory: "Lean is consistent if ZFC + {there are n inaccessible cardinals | n ∈ ω} is" [7]. And the fork itself has been walked inside a proof checker. Jesse Han and Floris van Doorn formalized the independence of the continuum hypothesis in Lean 3, with "forcing arguments for both directions" [8].
+
+What none of these maps gives is a view from above. Each says: if that universe holds together, so does this one. By Gödel's second theorem no such system can prove its own consistency [3], so the certainty on offer is relative all the way down.
+
+## Empirical mathematics
+
+Gregory Chaitin drew a conclusion from this that I find more useful than comforting. He defines a number, Ω, whose digits are as patternless as coin flips, and proves that a formal system of a given complexity "can never determine more than" that many bits of it, plus a constant [9]. Beyond that point the truths about Ω are true for no reason the system can reach. His verdict: adding new axioms "seems to be the only way out, the only way to go forward!", and experimental mathematics "fits nicely into a quasi-empirical view of mathematics" [10].
+
+Empirical mathematics is a strong phrase, and I think it names what the condensing step in my picture really is. A machine can unfold consequences. Choosing which branch of the tree to unfold, and noticing that a new axiom makes a whole region short and orderly, is closer to what a physicist does with a new theory. You adopt it because of what it explains. And results found in one universe can sometimes be carried back along a map into the one you started in.
+
+Physics fits into this picture. Each physical theory picks out a region: the statements that hold in its models. Even a finished physics would occupy one region and leave infinitely many others, each of them infinite. I find that more encouraging than Borges's library, where everything is already there.
+
+Lean unfolds one branch of that tree, with the axioms its authors chose. A machine has no particular loyalty to them. If it found another branch more fruitful, on what grounds would we call it back?
+
+*Sources:*<br>
+[1] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[2] *Independence and Large Cardinals*, P. Koellner, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/independence-large-cardinals/)<br>
+[3] *Gödel's Incompleteness Theorems*, P. Raatikainen, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/goedel-incompleteness/)<br>
+[4] *The set-theoretic multiverse*, J. D. Hamkins (2012). [arxiv.org](https://arxiv.org/abs/1108.4223)<br>
+[5] *Intuitionistic Logic*, J. Moschovakis, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/logic-intuitionistic/)<br>
+[6] *The Simplicial Model of Univalent Foundations (after Voevodsky)*, K. Kapulkin, P. L. Lumsdaine (2021). [arxiv.org](https://arxiv.org/abs/1211.2851)<br>
+[7] *The Type Theory of Lean*, M. Carneiro (2019). [github.com](https://github.com/digama0/lean-type-theory)<br>
+[8] *A Formal Proof of the Independence of the Continuum Hypothesis*, J. M. Han, F. van Doorn (2020). [arxiv.org](https://arxiv.org/abs/2102.02901)<br>
+[9] *Meta Math! The Quest for Omega*, G. Chaitin (2004). [arxiv.org](https://arxiv.org/abs/math/0404335)<br>
+[10] *From Philosophy to Program Size*, G. Chaitin (2003). [arxiv.org](https://arxiv.org/abs/math/0303352)
+
+
+
+---
+
+# Is Constructive Mathematics the Machine's Native Tongue?
+(2026-12-11, https://consciousagency.io/posts/is-constructive-mathematics-the-machines-native-tongue/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+Proof checkers like Lean rest on a correspondence I know from programming languages: a proposition is a type, and a proof is a program of that type. The Stanford Encyclopedia gives the textbook example: "a constructive proof that there are arbitrarily large primes becomes a program which given any number produces a larger prime together with proofs that it indeed is larger and indeed is prime" [1].
+
+The word that does the work in that sentence is constructive. Since November 2026 there is a machine-checked proof of the Riemann Hypothesis that no human has read [2], and thinking about what such proofs are good for led me to a question I put to my conversation partner rather hopefully. Constructive mathematics gives us a one-to-one map between proofs and everything computable. Correct?
+
+## Half correct
+
+One direction holds. In constructive mathematics, "to prove ∃xP(x) we must construct an object x and prove that P(x) holds" [3]. Stephen Kleene made this precise in 1945 by attaching to sentences of constructive arithmetic the numerical codes of algorithms that could establish their truth [4]. A constructive proof always contains a program.
+
+The other direction fails. Goodstein sequences are defined by a simple rule (write a number in base 2, exponents included, replace every 2 by 3, subtract 1, and go on with the next base), and every one of them eventually reaches 0. A program that follows the rule and counts the steps therefore always halts. But the statement that every sequence reaches 0 "is not provable" in Peano arithmetic, as Laurie Kirby and Jeff Paris showed in 1982 [5]. Here is a computable function that the system cannot certify. A stronger system can, and has blind spots of its own. What you get is a staircase: each formal system captures the functions it can prove total, the next one captures more, and by Gödel's theorem none captures all of them.
+
+## Smaller?
+
+My next question was whether the constructive part of mathematics is simply a smaller room inside the classical one.
+
+Count theorems in a shared language and yes, constructive logic proves fewer, because it does without the law of the excluded middle (the rule that every statement is either true or false). But a translation due to Gödel and Gentzen maps every classical statement A to a statement g(A) that "is provable intuitionistically if and only if A is provable classically". Gödel read this as showing that the intuitionistic theory is the richer one, since it "distinguishes formulas which are classically equivalent" [4]. Constructive mathematics has two kinds of "there exists": one where you can show the object, one where you can only show that its absence is contradictory. Classical mathematics merges them.
+
+And some constructive schools are neighbours of classical mathematics, with theorems that are classically false. In Brouwer's intuitionism "every total function on the continuum is continuous" [6]. So constructive mathematics is better pictured as a neighbouring branch in a tree of mathematical universes than as a smaller room.
+
+## What practice does
+
+If machines work in Lean, I reasoned, then the constructive way should be the natural one for them, and the classical way would survive as a habit of ours.
+
+Practice is the reverse, at least today. The paper that introduced Mathlib, written in 2019 for the previous version of Lean, lists a "focus on classical mathematics" among its distinguishing features [7], and the Riemann certificate uses the axiom Classical.choice [2]. Classical proofs are shorter, and the kernel checks both kinds with the same strictness. Lean does keep the books, though. Expressions that use choice to produce data "do not have computational content", in the words of the Lean textbook, and must be marked noncomputable, while the excluded middle "is still compatible with compilation", provided it is "not used to manufacture data" [8]. The compiler knows exactly which parts of a proof could run.
+
+Where I would still defend my intuition is application. If the goal is a statement about the world of numbers, a classical proof is enough. If the goal is a procedure, the constructive proof hands it to you. Errett Bishop showed in 1967 that this covers serious ground, with "a constructive development of a large part of twentieth-century analysis" [3]. Verified software is the same idea as engineering practice: the CompCert C compiler is written and proved in a proof assistant, and "to obtain an executable compiler, we rely on Coq's extraction facility" [9]. The cost used to be prohibitive. The seL4 operating system kernel has 8,700 lines of C and a proof of 200,000 lines [10], which is 23 lines of proof for each line of code. Machines that write proofs leave the ratio alone and change what a line of proof costs.
+
+So my answer is a guess with a condition. For mathematics as an end in itself, I expect people to stay classical, because that is how we were taught to think and the proofs are shorter. For mathematics that should turn into working things, I expect the machines to drift constructive, because there the proof and the product are one object. The classical statement would then be the version at our level: a summary in which two kinds of existence have been folded into one.
+
+If the machines drift constructive and we stay classical, both sides would be proving the same theorems with different meanings of "there exists". How would we find out that their "there exists" and ours had stopped meaning the same thing?
+
+*Sources:*<br>
+[1] *Intuitionistic Type Theory*, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/type-theory-intuitionistic/)<br>
+[2] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[3] *Constructive Mathematics*, D. Bridges, E. Palmgren, H. Ishihara, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/mathematics-constructive/)<br>
+[4] *Intuitionistic Logic*, J. Moschovakis, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/logic-intuitionistic/)<br>
+[5] *Accessible independence results for Peano arithmetic*, L. Kirby, J. Paris (1982). [cs.tau.ac.il](https://www.cs.tau.ac.il/~nachumd/term/Kirbyparis.pdf)<br>
+[6] *Intuitionism in the Philosophy of Mathematics*, R. Iemhoff, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/intuitionism/)<br>
+[7] *The Lean Mathematical Library*, The mathlib Community (2020). [arxiv.org](https://arxiv.org/abs/1910.09336)<br>
+[8] *Theorem Proving in Lean 4*, chapter Axioms and Computation, J. Avigad, L. de Moura, S. Kong, S. Ullrich. [lean-lang.org](https://lean-lang.org/theorem_proving_in_lean4/axioms_and_computation.html)<br>
+[9] *Formal verification of a realistic compiler*, X. Leroy (2009). [xavierleroy.org](https://xavierleroy.org/publi/compcert-CACM.pdf)<br>
+[10] *seL4: Formal Verification of an OS Kernel*, G. Klein et al. (2009). [sigops.org](https://www.sigops.org/s/conferences/sosp/2009/papers/klein-sosp09.pdf)
+
+
+
+---
+
+# What Sets the Clock of a Learning Loop?
+(2026-12-11, https://consciousagency.io/posts/what-sets-the-clock-of-a-learning-loop/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+In mathematics the machines are now ahead of us in one specific sense: since November 2026 a proof of the Riemann Hypothesis exists as 17,374,215 lines of Lean, accepted by two independent proof checkers and understood by no human [1]. I wanted to know why mathematics went first, and I think the answer is a clock.
+
+Every empirical science runs the same loop. Measure, check whether the model explains the measurement, improve the model, measure again. Jürgen Schmidhuber built learning agents around this loop in 1990 and 1991, and the design decision he reports from that time still reads as the instructive part: "one should not focus on the errors of the predictor, but on its improvements" [2]. An agent rewarded for prediction error ends up staring at noise. An agent rewarded for improvement goes where its learning curve is steep.
+
+## The slow part
+
+The slow part of this loop is the measurement. In mathematics a measurement is a run of the kernel: you propose a proof and a small program says yes or no, as often as you like. In chemistry and biology a measurement is an experiment, and the loop turns at the speed of the lab. Where observations are scarce there is no error signal at all, which is the core of Tom Zahavy's objection to treating discovery as compression [3]. A loop is as good as its checker. Where the check is cheap and hard, as with a kernel, the loop can turn as fast as the hardware allows. Where the check is soft, a faster loop produces more text and no more knowledge.
+
+Biology has an example of what changing the clock does. The US National Human Genome Research Institute tracks what it costs its centers to sequence a human-sized genome: 95,263,072 dollars in September 2001, 525 dollars in 2022 [4]. That is a factor of about 181,000 by my division. The institute's own commentary points to "the sudden and profound out-pacing of Moore's Law beginning in January 2008", the month its data switch to second-generation sequencing platforms. No one had a better idea about genomes that month. The instrument changed.
+
+## The second loop
+
+So the loop to watch is the one pointed at the instruments. Better models build better instruments, which feed better models; lenses and microscopes did this, chips and chip design tools still do. I would go a step further than I did when I first said this. Observation is the precondition for a better model of the world, so the loop that improves our ability to observe has to run alongside the first one, or the first one starves.
+
+The attempts to close that loop with robots show how hard the measuring end is. In 2023 a paper in Nature reported an autonomous laboratory that planned, ran and evaluated syntheses of inorganic materials by itself. The paper, as corrected in January 2026, says that it made "36 of 57 target materials" in 17 days; the original said 41 of 58. The correction also withdrew what the headline had implied: the materials were "new to the prediction platform, not necessarily new to science" [5]. An outside group that went through the products one by one had concluded "that no new materials have been discovered in that work" [6]. The dispute was about the measurement, about reading a crystal structure off a diffraction pattern. The robot arms were fine.
+
+## Verified, for the model
+
+My own favourite target for this loop is the cell. Whole-cell models exist. One from 2012 simulated the life cycle of a bacterium with 525 genes and "includes all of its molecular components and their interactions" [7]; a 2022 model does it for a minimal cell of 493 genes [8]. I can imagine mathematics moving toward the applied side until we have a formally verified model of a human cell, and at some point of my own.
+
+The qualifier is the whole difficulty. A proof about a model holds for the model. Whether the cell behaves like the model is a question no kernel can answer, and the same is true for a verified chip, a verified climate model or a verified anything. Two gaps stay open in every such project: does the formal statement say what I meant, and does the model match the world?
+
+I am fairly optimistic about the second gap, for the reason this essay started with. Closing gaps between model and world is exactly what the loop does. Each surprise is a measurement the model failed to predict, and it goes back in. The limit is that the loop only closes gaps that announce themselves. An effect nobody has observed produces no error signal, so somebody has to go looking: with red teams, with experiments designed to break the model, with instruments that see what the last generation could not. And whoever is attacking a system runs the same loop from the other side.
+
+The loop corrects what it can see. For everything else somebody has to decide where to point the next instrument, and that decision comes before there is any error signal. What tells us where to look while nothing has gone wrong yet?
+
+*Sources:*<br>
+[1] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[2] *Driven by Compression Progress*, J. Schmidhuber (2009). [arxiv.org](https://arxiv.org/abs/0812.4360)<br>
+[3] *Position: LLMs can't jump*, T. Zahavy (2026). [proceedings.mlr.press](https://proceedings.mlr.press/v306/zahavy26a.html)<br>
+[4] *DNA Sequencing Costs: Data*, National Human Genome Research Institute. [genome.gov](https://www.genome.gov/about-genomics/fact-sheets/DNA-Sequencing-Costs-Data)<br>
+[5] *An autonomous laboratory for the accelerated synthesis of inorganic materials*, N. J. Szymanski et al. (2023, corrected 2026). [nature.com](https://www.nature.com/articles/s41586-023-06734-w)<br>
+[6] *Challenges in High-Throughput Inorganic Materials Prediction and Autonomous Synthesis*, J. Leeman et al. (2024). [doi.org](https://doi.org/10.1103/PRXEnergy.3.011002)<br>
+[7] *A Whole-Cell Computational Model Predicts Phenotype from Genotype*, J. R. Karr et al. (2012). [doi.org](https://doi.org/10.1016/j.cell.2012.05.044)<br>
+[8] *Fundamental behaviors emerge from simulations of a living minimal cell*, Z. R. Thornburg et al. (2022). [doi.org](https://doi.org/10.1016/j.cell.2021.12.025)
+
+
+
+---
+
+# How Much Computing Fits in a Kilogram?
+(2026-12-11, https://consciousagency.io/posts/how-much-computing-fits-in-a-kilogram/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+Learning loops feed each other. Better models build better instruments, better instruments feed better models, and on paper that grows exponentially for as long as there is energy. Energy efficiency is itself such a loop. After a year in which machines produced a proof of the Riemann Hypothesis in 17,374,215 lines [1], I wanted to know where the floor is.
+
+Rolf Landauer located it in 1961. Resetting one bit means "supplying 0.6931 kT per restored bit to the surroundings" (k is Boltzmann's constant, T the temperature, 0.6931 the natural logarithm of 2), and he adds: "This is, of course, a minimum heating effect" [2]. At room temperature that is 2.9 × 10⁻²¹ joules. The limit has been approached in the laboratory: a nanomagnet experiment in 2016 measured 6.09 zeptojoules per erasure at 300 K, consistent with the limit within 2 standard deviations [3], though only for slow and careful erasure. A current accelerator at peak throughput, an NVIDIA B200 doing 4-bit floating point arithmetic, spends about 1.1 × 10⁻¹³ joules per operation if I divide its 1,000 W by the dense peak throughput derived from its data sheet [4]. That is about 4 × 10⁷ times Landauer's value. (An arithmetic operation erases more than one bit, so per bit the gap is smaller, though still many orders of magnitude.)
+
+<figure id="fig-energy" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 290" role="img" aria-label="Energy per operation on a logarithmic scale, in joules. Landauer limit at room temperature: 2.9 × 10⁻²¹. Slowest laboratory erasure measured in 2016: 6.1 × 10⁻²¹. One logic gate switching today: 0.1 to 1 femtojoule. One synaptic event in a human brain: about 10 to the minus 14. One 4-bit floating point operation on a B200 accelerator: 1.1 × 10⁻¹³, a factor of 3.9 × 10⁷ above the limit." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">JOULES PER OPERATION</text>
+  <line x1="301" y1="46" x2="301" y2="224" stroke="var(--accent, #059669)" stroke-dasharray="2 3" stroke-opacity="0.8"/>
+  <text x="236" y="64" text-anchor="end" font-family="var(--serif, serif)" font-size="13">Landauer limit at room temperature</text>
+  <circle cx="301.0" cy="60.0" r="5.5" fill="var(--accent, #059669)"/>
+  <text x="311" y="64" font-size="12">2.9 × 10⁻²¹ J</text>
+  <text x="236" y="98" text-anchor="end" font-family="var(--serif, serif)" font-size="13">slow erasure, measured 2016</text>
+  <circle cx="312.5" cy="94.0" r="5.5" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="322" y="98" font-size="12">6.1 × 10⁻²¹ J</text>
+  <text x="236" y="132" text-anchor="end" font-family="var(--serif, serif)" font-size="13">one logic gate switching</text>
+  <rect x="460.0" y="123.0" width="35.0" height="10" rx="5" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="450" y="132" text-anchor="end" font-size="12">0.1 to 1 fJ</text>
+  <text x="236" y="166" text-anchor="end" font-family="var(--serif, serif)" font-size="13">one synaptic event in a brain</text>
+  <rect x="530.0" y="157.0" width="45.5" height="10" rx="5" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="520" y="166" text-anchor="end" font-size="12">about 10⁻¹⁴ J</text>
+  <text x="236" y="200" text-anchor="end" font-family="var(--serif, serif)" font-size="13">one 4-bit float operation, B200</text>
+  <circle cx="566.6" cy="196.0" r="5.5" fill="var(--accent, #059669)"/>
+  <text x="557" y="200" text-anchor="end" font-size="12">1.1 × 10⁻¹³ J</text>
+  <line x1="250" y1="224" x2="600" y2="224" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <line x1="250" y1="224" x2="250" y2="228" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="250" y="242" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10⁻²²</text>
+  <line x1="320" y1="224" x2="320" y2="228" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="320" y="242" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10⁻²⁰</text>
+  <line x1="390" y1="224" x2="390" y2="228" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="390" y="242" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10⁻¹⁸</text>
+  <line x1="460" y1="224" x2="460" y2="228" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="460" y="242" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10⁻¹⁶</text>
+  <line x1="530" y1="224" x2="530" y2="228" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="530" y="242" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10⁻¹⁴</text>
+  <line x1="600" y1="224" x2="600" y2="228" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="600" y="242" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10⁻¹²</text>
+  <line x1="301" y1="262" x2="566.6" y2="262" stroke="var(--accent, #059669)" stroke-width="1.2"/>
+  <line x1="301" y1="258" x2="301" y2="266" stroke="var(--accent, #059669)" stroke-width="1.2"/>
+  <line x1="566.6" y1="258" x2="566.6" y2="266" stroke="var(--accent, #059669)" stroke-width="1.2"/>
+  <text x="434" y="279" text-anchor="middle" font-size="12">a factor of 3.9 × 10⁷</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Limit computed from Boltzmann's constant at 300 K. The chip value is 1,000 W divided by peak throughput from the data sheet, so real workloads sit further right. The gate and synapse bands are orders of magnitude.</figcaption>
+</figure>
+
+## A soft floor
+
+Matter has more room still. Seth Lloyd calculated what one kilogram in one liter could do at most: hold on the order of 10³¹ bits and perform 5.4 × 10⁵⁰ operations per second, at a temperature close to 600 million kelvin [5]. A 4 TB solid-state drive manages about 3.6 × 10¹⁵ bits per kilogram by its vendor's numbers [6]. Lloyd later did the sum for everything there is: "The universe can have performed no more than 10¹²⁰ ops on 10⁹⁰ bits." [7]
+
+So the floor is between 7 and 8 orders of magnitude away for arithmetic and 15 for storage. I read that as good news: there is a great deal of room. The floor is also soft, and Landauer was careful about it from the start. His reasoning, he wrote in 1961, "gives no guarantee that this minimum is in fact achievable", and the whole effect was "entirely negligible in present-day computer components" [2]. Landauer's cost is the cost of erasing, and Charles Bennett showed in 1973 that any computation can be made logically reversible, "dissipating considerably less than kT of energy per logical step" [8]. The catch is speed: in the experiments the limit is reached only for long erasure cycles. I don't expect a clean exponential. My guess is a staircase of S-curves: every reinforcing loop runs into a brake, be it energy, materials or measurement throughput, and the brake becomes the next thing the loop is pointed at. Energy-recovering chips are the current example. They exist as prototypes, and I found no evidence of a data center running on them.
+
+## Does everything compute?
+
+Follow the efficiency curve far enough and you arrive where Charles Stross's novel Accelerando arrives: "Then we could turn all the available dumb matter into computronium and use it for processing our thoughts." [9] From there it is a short step to saying that everything is computation already, the interactions of particles included.
+
+I distrust the step when it is taken that quickly, because a word that applies to everything stops saying anything. Philosophers made the point with some relish. John Searle wrote in 1990 that "the wall behind my back is right now implementing the Wordstar program, because there is some pattern of molecule movements which is isomorphic with the formal structure of Wordstar" [10]. If computation is only a matter of how an observer describes a system, then, as the Stanford Encyclopedia summarizes the worry, the claim that a system computes something "becomes trivially true and vacuous or nearly so". The reply developed there ties computation to mechanism: a system computes if that is what its parts are organized to do, which also means it can do it wrongly [11].
+
+Landauer's own wording is the version I can work with: "Computation is inevitably done with real physical degrees of freedom" [12]. Tie the word to energy and information actually being moved, and it keeps a meaning.
+
+## A stone
+
+Take a stone. Its atoms are arranged in one particular way, and that arrangement is information. To me it is noise; I see a grey lump. A geologist reads pressure, temperature and age out of the crystals. The stone did not change between the two of us. What moved is the border between noise and structure, and it moved because somebody had the concepts.
+
+I would say the stone computes something too, at a level so deep that it seems out of reach, and I can't rule out that what looks like noise down there is structure too steep for us. Searle would object that this is the wall again. My answer is that the geologist's reading can be wrong, and a reading that can be wrong is about something.
+
+Faust wanted to know "was die Welt / Im Innersten zusammenhält", what holds the world together at its core [13]. My guess is that the answer, if there is one, will turn out to be surprisingly short, and that we may not be the ones who find it. Until then the stone lies where it lay. How would anyone tell a stone that computes from a stone that is merely described?
+
+*Sources:*<br>
+[1] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[2] *Irreversibility and Heat Generation in the Computing Process*, R. Landauer (1961). [doi.org](https://doi.org/10.1147/rd.53.0183)<br>
+[3] *Experimental test of Landauer's principle in single-bit operations on nanomagnetic memory bits*, J. Hong, B. Lambson, S. Dhuey, J. Bokor (2016). [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC4795654)<br>
+[4] *Blackwell data sheet* and *HGX B200 PCF Summary*, NVIDIA (2025). [images.nvidia.com](https://images.nvidia.com/aem-dam/Solutions/documents/HGX-B200-PCF-Summary.pdf)<br>
+[5] *Ultimate physical limits to computation*, S. Lloyd (2000). [arxiv.org](https://arxiv.org/abs/quant-ph/9908043)<br>
+[6] *990 PRO 4 TB product page*, Samsung. [samsung.com](https://www.samsung.com/uk/memory-storage/nvme-ssd/990-pro-4tb-nvme-pcie-gen-4-mz-v9p4t0bw)<br>
+[7] *Computational capacity of the universe*, S. Lloyd (2002). [arxiv.org](https://arxiv.org/abs/quant-ph/0110141)<br>
+[8] *Logical Reversibility of Computation*, C. H. Bennett (1973). [cs.princeton.edu](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html)<br>
+[9] *Accelerando*, C. Stross (2005). [antipope.org](https://www.antipope.org/charlie/blog-static/fiction/accelerando/accelerando.html)<br>
+[10] *Is the Brain a Digital Computer?*, J. R. Searle (1990). [courses.cs.umbc.edu](https://courses.cs.umbc.edu/471/papers/searle.htm)<br>
+[11] *Computation in Physical Systems*, G. Piccinini, Stanford Encyclopedia of Philosophy. [plato.stanford.edu](https://plato.stanford.edu/entries/computation-physicalsystems/)<br>
+[12] *Information is Physical*, R. Landauer (1991). [physicstoday.aip.org](https://physicstoday.aip.org/features/information-is-physical)<br>
+[13] *Faust. Der Tragödie erster Teil*, J. W. von Goethe (1808), lines 382 to 383. [gutenberg.org](https://www.gutenberg.org/ebooks/21000.txt.utf-8)
+
+
+
+---
+
+# Is More Computing Ever Enough?
+(2026-12-11, https://consciousagency.io/posts/is-more-computing-ever-enough/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+In 1960 Freeman Dyson proposed looking for other civilizations by their waste heat. An advanced species, he reasoned, would end up using all the light of its star, so that "any intelligent species should be found occupying an artificial biosphere which completely surrounds its parent star" [1]. The sun puts out 3.828 × 10²⁶ watts [2]. A star is the largest power plant in its neighbourhood, which makes it a good test for the question the last part left open: if computing is limited by energy, does enough energy end the limits?
+
+Spend all of that power on the cheapest operation physics allows, erasing one bit at Landauer's price (part 12). At room temperature, 300 kelvin, a bit costs 2.87 × 10⁻²¹ joules [3]. One year of sunlight pays for 4.2 × 10⁵⁴ erasures, which is about 2¹⁸¹. A machine that does nothing except count gets through 181 bits in a year. To count to 2²⁵⁶, the size of an ordinary cryptographic key space, it would need 2.75 × 10²² years.
+
+<figure id="fig-dyson" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 250" role="img" aria-label="Bar chart on a scale of bits. The whole power of the sun pays for counting to 2 to the 181.5 (the sun for 1 year, computer at 300 K), 188.0 (the sun for 1 year, computer at 3.2 K), 214.7 (the sun for 10 billion years, at 300 K). A 256-bit key space needs 2 to the 256." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">HOW FAR A DYSON SPHERE CAN COUNT</text>
+  <text x="280" y="61" text-anchor="end" font-size="12.5">the sun for 1 year, computer at 300 K</text>
+  <rect x="292" y="47" width="198.5" height="18" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="498" y="61" font-size="12.5" fill="var(--fg-soft, #4a4a44)">2^181.5</text>
+  <text x="280" y="101" text-anchor="end" font-size="12.5">the sun for 1 year, computer at 3.2 K</text>
+  <rect x="292" y="87" width="205.6" height="18" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="506" y="101" font-size="12.5" fill="var(--fg-soft, #4a4a44)">2^188.0</text>
+  <text x="280" y="141" text-anchor="end" font-size="12.5">the sun for 10 billion years, at 300 K</text>
+  <rect x="292" y="127" width="234.8" height="18" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="535" y="141" font-size="12.5" fill="var(--fg-soft, #4a4a44)">2^214.7</text>
+  <text x="280" y="181" text-anchor="end" font-size="12.5">a 256-bit key space</text>
+  <rect x="292" y="167" width="280.0" height="18" fill="var(--accent, #059669)"/>
+  <text x="580" y="181" font-size="12.5" fill="var(--fg-soft, #4a4a44)">2^256</text>
+  <line x1="292" y1="202" x2="572" y2="202" stroke="var(--rule, #ddddd2)"/>
+  <text x="292" y="218" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">0</text>
+  <text x="362" y="218" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">64</text>
+  <text x="432" y="218" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">128</text>
+  <text x="502" y="218" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">192</text>
+  <text x="572" y="218" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">256</text>
+  <text x="432" y="236" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">bits counted (each further bit doubles the energy or the time)</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Computed from the nominal solar luminosity of 3.828 × 10²⁶ W and Landauer's cost of kT ln 2 per erased bit. At 300 K one year pays for 2^181.5 erasures; counting to 2²⁵⁶ would take 2.75 × 10²² years.</figcaption>
+</figure>
+
+Bruce Schneier ran this argument in 1996 with a computer cooled to 3.2 kelvin. He arrived at a 187-bit counter for one year of the sun, 2¹⁹² for a Dyson sphere running 32 years, and this conclusion: "brute-force attacks against 256-bit keys will be infeasible until computers are built from something other than matter and occupy something other than space" [4]. (A reversible computer avoids the erasure bill in principle [5]. That moves the marks on the scale. The scale stays logarithmic.)
+
+## One bit per doubling
+
+Worse than the size of these numbers is how they grow. A second Dyson sphere around a second sun buys exactly 1 more bit. A galaxy of 10¹¹ suns buys about 37. Any problem whose cost doubles with each added symbol eats hardware at this rate, and searching for proofs is such a problem: the number of candidate proofs of length n grows exponentially with n (part 2).
+
+There is a best possible way of searching blindly. Leonid Levin's universal search runs all programs side by side and gives shorter programs a larger share of the time; its cost is measured by a quantity called Kt, the length of a program plus the logarithm of its running time [6]. The method is optimal up to a constant factor, and that factor grows exponentially with the length of the program you were hoping to find. Being clever about description length does not help either, because the length of the shortest description of a thing is "approximable from above in the limit, but not computable" [7]. You can learn that a shorter description exists by finding it, and you never learn that you have found the shortest.
+
+## 128 bits at once
+
+A concept does better. Take a number with 78 digits, around 2²⁵⁶, and ask whether it is prime. Trying every divisor up to its square root means about 2¹²⁸ divisions, far beyond a sun-year. With Fermat's little theorem and the tests built on it a phone answers in what I estimate to be milliseconds, because it can skip almost all of the divisions.
+
+In the conversation behind this essay I said that a good concept beats any Dyson sphere that just tries things out. The example puts a rough number on it: the sphere earns 1 bit per doubling, and the concept saved about 100 of the 128, after centuries of work by people. The key space I started with is the counterexample I owe. For a well-made cipher nobody has found such a concept, and all of cryptography is a bet that nobody will. For the same reason I now think the condensed loop is the key to the whole arrangement. Explore, condense what you found into concepts, then explore again from the new concepts, where everything lies closer (part 2). Unfolding without the condensing step is the Dyson sphere.
+
+Following my own advice from part 8, I have tried to give this loop a name. My current favourite is Densispira, from the Latin words for dense and for coil: a learning loop whose product is condensation, so that every round makes the next one cheaper. It depends on 2 things it cannot supply itself, new information from outside and a hard checker. (When I dictated the word, my speech recognition wrote "Denzi Spirra". I count that as a pass.)
+
+## The avalanche
+
+Stanisław Lem described both halves in 1964. In *Summa Technologiae* he imagined "information farming", a device meant to "cross-breed bits of information with one another, and initiate their 'growth' so that we eventually obtain a 'mature organism' in the form of scientific theory" [8]. I find it hard to believe that someone could put it that way 62 years ago. He also described what comes without the breeding step, an information barrier: "Science cannot transverse this barrier; it cannot absorb the avalanche of information that is moving in its direction" [9]. (On the timing he was wrong, by his own account: "I was wrong in the assumption that we would soon create artificial intelligence." [10])
+
+A small version of the avalanche is already here. NeurIPS 2026 received 30,709 valid submissions to its main track and accepted 7,899 [11]. arXiv changed its practice for review articles and position papers in computer science in October 2025 because it "has been flooded with papers", and it named language models as part of the cause [12]. Both are floods of text that nothing checks mechanically. With a kernel the flood would at least be true, and most of it would still be of no interest (part 3).
+
+So the loop needs a judge for concepts that is as hard as the kernel is for proofs. Description length is the obvious candidate, and it is exactly the quantity that cannot be computed. Finding a concept is itself a search, and I see no reason why its space should be smaller than the one the concept is supposed to shorten. Is there a concept for finding concepts, or does that loop have to be earned one bit at a time?
+
+*Sources:*<br>
+[1] *Search for Artificial Stellar Sources of Infrared Radiation*, F. J. Dyson, Science 131 (1960). [doi.org](https://doi.org/10.1126/science.131.3414.1667)<br>
+[2] *IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants*, IAU XXIXth General Assembly (2015). [arxiv.org](https://arxiv.org/abs/1510.07674)<br>
+[3] *Irreversibility and Heat Generation in the Computing Process*, R. Landauer (1961). [doi.org](https://doi.org/10.1147/rd.53.0183)<br>
+[4] *Applied Cryptography*, 2nd edition, section 7.1, B. Schneier (1996). [web.spms.ntu.edu.sg](https://web.spms.ntu.edu.sg/~guojian/backup/phd/Books/Applied_Cryptography/ch07/07-04.html)<br>
+[5] *Logical Reversibility of Computation*, C. H. Bennett (1973). [cs.princeton.edu](https://www.cs.princeton.edu/courses/archive/fall06/cos576/papers/bennett73.html)<br>
+[6] *Universal search*, M. Gagliolo, Scholarpedia (2007). [scholarpedia.org](http://www.scholarpedia.org/article/Universal_search)<br>
+[7] *Algorithmic complexity*, M. Hutter, Scholarpedia (2008). [scholarpedia.org](http://www.scholarpedia.org/article/Algorithmic_complexity)<br>
+[8] *Lemography: Stanisław Lem in the Eyes of the World*, ed. P. Majewski et al., quoting *Summa Technologiae* (1964). [library.oapen.org](https://library.oapen.org/bitstream/20.500.12657/45753/1/9783653068306.pdf)<br>
+[9] *Devourer of Encyclopedias: Stanisław Lem's Summa Technologiae*, Los Angeles Review of Books (2013). [lareviewofbooks.org](https://lareviewofbooks.org/article/devourer-of-encyclopedias-stanislaw-lems-summa-technologiae/)<br>
+[10] *Summa Technologiae*, author's commentary, S. Lem. [lem.pl](https://lem.pl/en/works/essays/summa-technologiae)<br>
+[11] *Reflections on the NeurIPS 2026 Main Track Review Process*, NeurIPS (2026). [blog.neurips.cc](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/)<br>
+[12] *Attention Authors: Updated Practice for Review Articles and Position Papers in arXiv CS Category*, arXiv (2025). [blog.arxiv.org](https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/)
+
+
+
+---
+
+# Is the Universe a Finished Book?
+(2026-12-11, https://consciousagency.io/posts/is-the-universe-a-finished-book/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+In 1967 the computer pioneer Konrad Zuse published an article called *Rechnender Raum*, calculating space. It asks: "Ist die Natur analog, digital oder hybrid?" Is nature analog, digital or hybrid? [1] Zuse is often cited as the man who claimed that the universe is a cellular automaton. Read in the original, he asks more than he claims. Of his approach in the book of 1969 he writes: "The method applied below is at present still heuristic in nature." And he raises an objection himself: "A grid structure would abolish the isotropy of space" [2]. A universe computed on a grid should have preferred directions. The firm thesis came with later readers. Jürgen Schmidhuber, in 2003, writes of "adopting Zuse's thesis" [3].
+
+If a stone computes (part 12), what about everything? And if the universe is a computation, is it still running, or is it done?
+
+## A clock
+
+What I like most in Zuse's picture is the clock. A cellular automaton advances in ticks, and in each tick a cell can only affect its neighbours. A maximum speed is therefore built in: one cell per tick. Players of Conway's Game of Life call that speed c, "the metaphorical 'speed of light'", and the famous glider travels at c/4 [4]. Read this way, the speed of light in our world would be a property of the update rule, and light just happens to move at it. That is my reading, and it stays a metaphor until somebody finds a consequence that can be measured.
+
+In 2012 a group of 3 physicists asked what a universe simulated on a lattice would look like from inside. Their answer: the highest-energy cosmic rays would show "rotational symmetry breaking that reflects the structure of the underlying lattice", and from the cutoff in the observed cosmic-ray spectrum they derived a bound on how fine such a lattice would have to be [5]. It is Zuse's isotropy objection, turned into a bound 43 years later.
+
+Nick Bostrom's well-known argument from 2003 ends with the option that "we are almost certainly living in a computer simulation" [6] (it is 1 of 3 he offers). Seen from inside, it may make no difference. If no experiment can tell, then "simulated" is a statement about an outside without consequences here, and the physics we measure is the physics. A difference would need a seam, and the lattice search is a search for seams.
+
+## No outside
+
+Seth Lloyd needs no outside at all. In his account the universe computes itself [7], and the interesting part is where the program comes from. "If you're looking for places where the laws of physics allow for information to be injected into the universe, then you must look to quantum mechanics" [8]. Elsewhere he puts it as a picture: "The monkeys that program our universe are supplied by the laws of quantum mechanics" [9]. In Lloyd's universe new information keeps arriving through quantum processes. The book is still being written.
+
+## The videotape
+
+Max Tegmark stands at the other end. His hypothesis: "Our external physical reality is a mathematical structure." A mathematical structure does not happen. It is there, "an abstract, immutable entity existing outside of space and time", and Tegmark draws the conclusion: "If history were a movie, the structure would therefore correspond not to a single frame of it but to the entire videotape" [10]. He separates the bird perspective, which sees the structure whole, from the frog perspective of an observer who lives in it. Physics has had a version of this since Hermann Minkowski told an audience in 1908 that "space for itself, and time for itself shall completely reduce to a mere shadow" [11].
+
+The oldest picture of the frog's position that I know is from 1884. In Edwin Abbott's *Flatland* a sphere passes through a two-dimensional world, and its inhabitant sees a circle that appears, grows, shrinks and vanishes [12]. The finished shape reaches him as a sequence, the way time would be our cross-section of the videotape.
+
+If Tegmark is right, the verbs have to change. Nothing gets computed in the sense of being produced, and the better word is reading. Mathematics already works like that. The theorems of an axiom system are fixed the moment the axioms are chosen (part 2), and the kernel read the validity of the Riemann certificate off, line by line, all 17,374,215 of them. A reader inside the book cannot skip ahead. To know what is on page 900 I turn 899 pages, or I find a concept that summarises them (part 13). The case without a summary has a name from Stephen Wolfram's work, computational irreducibility: "the property of a computation for which no substantial shortcut is available" [13]. For such a process reading and computing are the same activity.
+
+Lloyd's book is being written by dice. Tegmark's is finished and we are somewhere in the middle of it. At bottom the 2 disagree about what a quantum event is: a roll that adds information, or one branch of a larger structure that was fixed all along. I cannot think of an experiment that tells the two apart from where I sit. For mathematics I lean toward the finished book, and for physics I don't know. But suppose it is finished. For a reader who cannot skip ahead, is there any difference left between discovering something and reading it?
+
+*Sources:*<br>
+[1] *Rechnender Raum*, K. Zuse, Elektronische Datenverarbeitung 8 (1967). [web.archive.org](http://web.archive.org/web/20200618062108if_/ftp://ftp.idsia.ch/pub/juergen/zuse67scan.pdf)<br>
+[2] *Calculating Space*, K. Zuse (1969), MIT Technical Translation (1970). [web.archive.org](https://web.archive.org/web/2020id_/ftp://ftp.idsia.ch/pub/juergen/zuserechnenderraum.pdf)<br>
+[3] *The New AI: General & Sound & Relevant for Physics*, J. Schmidhuber (2003). [arxiv.org](https://arxiv.org/abs/cs/0302012)<br>
+[4] *Spaceship*, LifeWiki. [conwaylife.com](https://conwaylife.com/wiki/Spaceship)<br>
+[5] *Constraints on the Universe as a Numerical Simulation*, S. R. Beane, Z. Davoudi, M. J. Savage (2012). [arxiv.org](https://arxiv.org/abs/1210.1847)<br>
+[6] *Are You Living in a Computer Simulation?*, N. Bostrom (2003). [simulation-argument.com](https://simulation-argument.com/simulation.html)<br>
+[7] *Computational capacity of the universe*, S. Lloyd (2002). [arxiv.org](https://arxiv.org/abs/quant-ph/0110141)<br>
+[8] *Q&A: Seth Lloyd*, MIT Technology Review (2006). [technologyreview.com](https://www.technologyreview.com/2006/07/01/39028/qa-seth-lloyd/)<br>
+[9] *Quantum Monkeys*, S. Lloyd, Edge (2006). [edge.org](https://www.edge.org/conversation/seth_lloyd-quantum-monkeys)<br>
+[10] *The Mathematical Universe*, M. Tegmark (2007). [arxiv.org](https://arxiv.org/abs/0704.0646)<br>
+[11] *Space and Time*, H. Minkowski (1908), English translation. [en.wikisource.org](https://en.wikisource.org/wiki/Translation:Space_and_Time)<br>
+[12] *Flatland: A Romance of Many Dimensions*, E. A. Abbott (1884). [gutenberg.org](https://www.gutenberg.org/ebooks/201)<br>
+[13] *Computational Irreducibility*, E. W. Weisstein, MathWorld. [mathworld.wolfram.com](https://mathworld.wolfram.com/ComputationalIrreducibility.html)
+
+
+
+---
+
+# If Machines Think in Vectors, Is It Still a Language?
+(2026-12-11, https://consciousagency.io/posts/if-machines-think-in-vectors-is-it-still-a-language/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+In June 2000 Nature printed a page of fiction by Ted Chiang. It imagines a time when "the frontiers of scientific inquiry have moved beyond the comprehensibility of humans". The metahumans who do the science publish their findings only by "digital neural transfer", and what is left for human scientists is "hermeneutics: interpreting the scientific work of metahumans" [1].
+
+I read it again in December 2026, three weeks after a proof of the Riemann Hypothesis appeared that two proof checkers accept and no human understands [2,3]. The metahumans, it seemed to me, are simply AI systems. And my first thought was a hopeful one: however strange their communication is, it is a language. A language has structure, and what has structure can in principle be translated.
+
+## Neuralese
+
+The inner traffic of machine systems has had a name since at least 2017, when a paper on translating the messages of cooperating agents spoke of "an artificial language we might call 'neuralese'" [4]. The messages are vectors of numbers. Since then systems have been built that skip words even when reasoning alone. One feeds the model's internal state straight back in as the next input, so that it can "reason in an unrestricted latent space instead of using natural language"; such a state "can encode multiple alternative next reasoning steps" at once [5]. No sentence does that.
+
+Does the reasoning that models write out in words help? Less than it seems. A study of two reasoning models planted hints in their tasks and checked whether the written reasoning admitted to using them. The models "often verbalize it less than 20% of the time" [6]. (It is a vendor study of two models.) The text a model shows is a report, and reports can be incomplete.
+
+So I have to weaken my hopeful thought. Structure makes translation possible in principle. It does not make it faithful, and it does not make the result climbable for a human. Translatable and understandable are different properties.
+
+## Telepathy
+
+Between machines the prospects are better. Two copies of one model can exchange internal states directly. Different models need a mapping between their internal coordinate systems, and there is an argument that such mappings get easier as models grow: the Platonic Representation Hypothesis holds that "representations in AI models, particularly deep networks, are converging" [7]. How much of that survives careful measurement is disputed. One re-analysis finds that the convergence "largely disappears after calibration" and that only local neighbourhood relations remain shared [8]; a reply from 2026 disagrees [9]. I would not build on it yet.
+
+For humans the equivalent is the brain interface. A speech prosthesis has decoded attempted speech "at 62 words per minute" in a person with ALS [10]. In another experiment, "five groups, each with three human subjects" solved a simple game through a direct brain-to-brain link, "with an average accuracy of 81.25%" [11]. These are real and they are early. Every brain has its own code, so what such a link offers for now is a fast interpreter, and anything that writes into a brain is also an attack surface. I said so myself a few weeks before the conversation this essay comes from, and I have not changed my mind.
+
+## Stop reading along
+
+Safety research has treated neuralese mostly as a threat: if models stop thinking in words, we can no longer read along. I think reading along was never going to scale. A method that depends on humans following the machine's thoughts caps the machine at the level of the smartest safety researchers, and that is too low for what we want these systems to do.
+
+The alternative is to check what comes out. A position paper from 2024 with authors including Yoshua Bengio and Stuart Russell describes the pieces: "a world model (which provides a mathematical description of how the AI system affects the outside world), a safety specification (which is a mathematical description of what effects are acceptable), and a verifier (which provides an auditable proof certificate that the AI satisfies the safety specification relative to the world model)" [12].
+
+Mathematics with a proof checker is the cleanest existing case of this arrangement. Inside it a model may think in whatever it likes, as fast as it likes. A wrong proof harms nobody, because the kernel rejects it. The Riemann certificate is what it looks like when it works: nobody could follow the search, and nobody had to.
+
+Chiang's scientists read the metahumans' papers. In a proven playground we would read less and check more, and the check is only as good as the world model it runs against. Even where it holds, something goes missing. If two machines settle a matter in a language without words and the result passes the check, has anything been said to us?
+
+*Sources:*<br>
+[1] *Catching crumbs from the table*, T. Chiang (2000). [nature.com](https://www.nature.com/articles/35014679)<br>
+[2] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[3] *'The sacred object in mathematics': The Riemann hypothesis, AI and a proof no human can read*, phys.org (2026). [phys.org](https://phys.org/news/2026-11-sacred-mathematics-riemann-hypothesis-ai.html)<br>
+[4] *Translating Neuralese*, J. Andreas, A. Dragan, D. Klein (2017). [arxiv.org](https://arxiv.org/abs/1704.06960)<br>
+[5] *Training Large Language Models to Reason in a Continuous Latent Space*, S. Hao et al. (2024). [arxiv.org](https://arxiv.org/abs/2412.06769)<br>
+[6] *Reasoning Models Don't Always Say What They Think*, Y. Chen et al. (2025). [arxiv.org](https://arxiv.org/abs/2505.05410)<br>
+[7] *The Platonic Representation Hypothesis*, M. Huh et al. (2024). [arxiv.org](https://arxiv.org/abs/2405.07987)<br>
+[8] *Revisiting the Platonic Representation Hypothesis: An Aristotelian View*, F. Gröger, S. Wen, M. Brbić (2026). [arxiv.org](https://arxiv.org/abs/2602.14486)<br>
+[9] *What Converges in the Platonic Representation Hypothesis? Structure over Geometry*, You et al. (2026). [arxiv.org](https://arxiv.org/abs/2609.27252)<br>
+[10] *A high-performance speech neuroprosthesis*, F. R. Willett et al. (2023). [nature.com](https://www.nature.com/articles/s41586-023-06377-x)<br>
+[11] *BrainNet: A Multi-Person Brain-to-Brain Interface for Direct Collaboration Between Brains*, L. Jiang et al. (2019). [nature.com](https://www.nature.com/articles/s41598-019-41895-7)<br>
+[12] *Towards Guaranteed Safe AI*, D. Dalrymple et al. (2024). [arxiv.org](https://arxiv.org/abs/2405.06624)
+
+
+
+---
+
+# What Is the Floor Under a Proven Sandbox?
+(2026-12-11, https://consciousagency.io/posts/what-is-the-floor-under-a-proven-sandbox/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+Suppose we want strong AI systems to work on problems without supervising every thought. One proposal is a sandbox with guarantees: inside, the system does what it likes, and only results that pass a formal check get out. Mathematics already works this way. The proof of the Riemann Hypothesis announced in November 2026 was found by a process nobody could follow and accepted because two proof checkers said yes [1].
+
+For anything that touches the physical world the sandbox has to be built, and my first reaction was an engineer's: then it has to stand on a proven operating system kernel, and that probably needs proven hardware underneath. I went and looked at how far down the proofs go.
+
+## The kernel
+
+The best-known proven kernel is seL4. Its authors reported in 2009 what they believed was "the first formal proof of functional correctness of a complete, general-purpose operating-system kernel": 8,700 lines of C and 600 of assembler. The sentence I find most useful in the paper is the one that lists what was left out: "We assume the correctness of the compiler, assembly code, boot code, management of caches, and the hardware; we prove everything else." [2]
+
+The list has changed since. On some processor architectures the compiler no longer has to be trusted, because the binary itself is verified. Hardware is still assumed to work as its formal model predicts. And the project's own page is blunt about what the model omits: "The assumption is that the binary-level model of the hardware captures all relevant information channels. We know this not to be the case." [3]
+
+Proof has paid off in the field all the same. In a DARPA program a team of professional attackers had in 2013 taken over an unmanned helicopter to the point where they could have crashed it. Against a rebuilt version on seL4, with full access to the code and root on one of its virtual machines, the outcome according to the developers was: "The attack compromised some subsystems but could not affect the safe operation of the aircraft." [4]
+
+## The channel nobody modelled
+
+In January 2018 the Spectre papers showed what a missing channel costs. Processors execute instructions speculatively, ahead of time, and discard the results if the guess was wrong. The discarded work leaves traces in the timing of later operations. Those traces can leak secrets, and the authors showed that this breaks "the security assumptions underpinning numerous software security mechanisms, including operating system process separation" [5]. The protections had been reasoned about in a model of the processor that had no notion of time. Proofs about that model stayed valid, and they were proofs about something slightly different from the machine.
+
+What happened next encourages me: the gap was observed and it went into the model. The Spectre authors called for instruction set specifications that say "what computation state CPU implementations are (and are not) permitted to leak" [5]. A group around the seL4 designers argued that "OSes must provide time protection in addition to the established memory protection" and built it into the kernel [6]. The loop of measuring and correcting closed a gap between model and world. It could do so because the gap had announced itself, in this case through people who went looking for it. Attackers run the same loop.
+
+Even the checker at the very bottom is software. A soundness bug in the Lean kernel was reported in the summer of 2026 and fixed an hour later; "an implementation bug, not a hole in Lean's meta-theory", wrote Leonardo de Moura [7].
+
+## The two gaps
+
+So the floor is a stack of proofs, each resting on assumptions about the next layer down, and the seL4 team says where that ends: "there will always be some bottom level of assumptions about the physical world left and these assumptions have to be validated by other means" [3].
+
+Two gaps remain in any such construction. The first is between the model and the world, and Spectre is its case study. The second is between what was written down and what was meant. It is the less dramatic of the two, and I suspect it is the larger. When the best current tool turned 227 university-level mathematical statements into Lean, 87.2 percent compiled and 57.7 percent were judged faithful to the original [8]. A sandbox specification is harder to get right than a textbook theorem. Everything hangs on whether what should happen is what was formulated.
+
+There is a third thing, and it worried me most in the conversation behind this essay: results that leave the sandbox without a proof. Suppose a system inside finds a fast method for factoring large numbers. Much of today's encryption rests on the unproved assumption that no such method exists. My first defence was that in a constructive setting the method and its proof are one object, so nothing unproven could come out. That is true for proofs. An algorithm does not have to be proved to work. You run it, and it either factors the number or it does not.
+
+A sandbox therefore checks what we thought to specify, on a model we believe matches the machine. That is a great deal, and much more than reading along. Both gaps have the same shape: something we did not think of. Who is in a position to notice the channel nobody modelled before the wrong party does?
+
+*Sources:*<br>
+[1] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[2] *seL4: Formal Verification of an OS Kernel*, G. Klein et al. (2009). [sigops.org](https://www.sigops.org/s/conferences/sosp/2009/papers/klein-sosp09.pdf)<br>
+[3] *What the Proofs Assume*, seL4 Foundation. [sel4.systems](https://sel4.systems/Verification/assumptions.html)<br>
+[4] *Formally verified software in the real world*, G. Klein et al. (2018). [cacm.acm.org](https://cacm.acm.org/research/formally-verified-software-in-the-real-world/)<br>
+[5] *Spectre Attacks: Exploiting Speculative Execution*, P. Kocher et al. (2019). [arxiv.org](https://arxiv.org/abs/1801.01203)<br>
+[6] *Time Protection: the Missing OS Abstraction*, Q. Ge, Y. Yarom, T. Chothia, G. Heiser (2019). [arxiv.org](https://arxiv.org/abs/1810.05345)<br>
+[7] *Postmortem for Kernel Soundness Bug #14576*, L. de Moura (2026). [leodemoura.github.io](https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/)<br>
+[8] *Beyond Compilation: Evaluating Faithful Natural-Language-to-Lean Statement Formalization*, K. Zhang et al. (2026). [arxiv.org](https://arxiv.org/abs/2606.31002)
+
+
+
+---
+
+# Can a Proof Be Right About the Wrong Thing?
+(2026-12-11, https://consciousagency.io/posts/can-a-proof-be-right-about-the-wrong-thing/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+Imre Lakatos built a whole book around one formula. A teacher and a class discuss Euler's claim that "for all polyhedra V-E+F = 2": vertices minus edges plus faces. For a cube that is 8 − 12 + 6. Then the pupils bring counterexamples. A cube with a cube-shaped hollow inside gives 4. A picture frame gives 0 [1].
+
+The class has several ways out. One is what Lakatos calls "the method of monster-barring": the hollow cube is declared to be no polyhedron. Another is more honest, and the teacher describes it: "my method of lemma-incorporation upholds the proof but reduces the domain of the main conjecture to the very domain of the guilty lemma" [1]. You find the step of the proof that the counterexample breaks and write it into the theorem as a condition. Later in the book the word polyhedron no longer means what it meant on the first page. The naive concept has been replaced "by proof-generated concepts" [1].
+
+## The argument comes first
+
+In a proof assistant this dialogue cannot take place after the proof. Nothing can be proved about a polyhedron before the word has a definition that the kernel accepts. The hard part moves to the front, into the formalization.
+
+Kevin Buzzard, who is funded to formalize a proof of Fermat's Last Theorem in Lean, puts it as the first thing to ask about any claim that a proof has been machine-checked: "Question 1. Does the Lean statement match the informal statement?" His example is Fermat itself. Typed naively over Lean's natural numbers, the claim that aⁿ + bⁿ = cⁿ has no solutions for n ≥ 3 is "a trivially false statement because in Lean ℕ contains 0" [2]: 0ⁿ + 1ⁿ = 1ⁿ. The version in Mathlib therefore demands that a, b and c are all different from 0 [3]. Division is another case. In Lean, 1/0 is 0, and Buzzard's comment on that is dry: "It just means that Lean's / symbol doesn't mean mathematical division" [4].
+
+Each of these is a small monster that the authors of the definitions barred or incorporated in advance. It does not always go well. miniF2F is a widely used benchmark of competition problems stated in Lean, and a review in 2025 found "discrepancies between the formal and informal statements for more than half of the problems in miniF2F" [5]. There are tools for everything else. The Lean project provides one whose description begins "Comparator is a trustworthy judge for Lean proofs" [6]; it confirms that a submitted proof proves exactly the given statement and uses only permitted axioms. The statement is the one input it does not judge.
+
+## Statements nobody meant
+
+For the Riemann Hypothesis history settled the matter. People had written the statement into Mathlib years earlier, for other reasons (part 1). Machine-made concepts are another matter. A machine that condenses forms its own concepts (part 8) and states theorems about them. For those theorems there is no informal statement to compare against. Buzzard's first question has lost its second half.
+
+A machine can also do lemma-incorporation at a speed no classroom reaches. The kernel rejects a proof, the system writes the failing step into the theorem as a hypothesis and tries again, and what comes out is checked and true and holds on a domain that has shrunk to "the very domain of the guilty lemma". No monster was barred and nobody was in the room. If the result then gets a readable name (the fn_34 problem of part 8), it can look exactly like the theorem we wanted. I have not seen this happen. I see nothing in a kernel that would prevent it.
+
+## Anchors
+
+A new body of concepts has to prove again what is already known. If a machine's notion of polyhedron yields 2 for the cube and 0 for the picture frame, it has earned some trust, the way a new physical theory has to reproduce the old measurements before anyone believes its new ones.
+
+A theory can also be made to do something that is run or measured (in constructive mathematics the proof is the program, part 10), and then the world gets a vote.
+
+Condensation is a check from inside. A concept that shortens many unrelated proofs (part 4) is unlikely to be the artefact of one guilty lemma.
+
+And there is a plain technical check. Hypotheses that contradict each other make any theorem true, so one asks for an example that satisfies all of them. The incorporated lemmas are not hidden either. They stand in the statement as hypotheses, and they are dangerous only when nobody reads the statement, which is the situation this series started from.
+
+There is an objection to this that I cannot answer. 3 of these 4 rest on things people stated: the known theorems, the experiments, the sense of which proofs are worth shortening. So far the concepts that carry weight have come from humans. Whether the anchors still hold far away from that region, I don't know.
+
+A proof can be right about the wrong thing as long as there was a right thing it was supposed to be about. When no human wrote the statement and no human meant anything by it, what would make it the wrong one?
+
+*Sources:*<br>
+[1] *Proofs and Refutations: The Logic of Mathematical Discovery*, I. Lakatos, ed. J. Worrall, E. Zahar (1976). [archive.org](https://archive.org/download/imre-lakatos-john-worrall-elie-zahar-proofs-and-refutations-the-logic-of-mathematical-discovery/)<br>
+[2] *…and the proof is checked in Lean*, K. Buzzard, Xena Project (2026). [xenaproject.wordpress.com](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)<br>
+[3] *Mathlib.NumberTheory.FLT.Basic*, Mathlib documentation. [leanprover-community.github.io](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FLT/Basic.html)<br>
+[4] *Division by zero in type theory: a FAQ*, K. Buzzard, Xena Project (2020). [xenaproject.wordpress.com](https://xenaproject.wordpress.com/2020/07/05/division-by-zero-in-type-theory-a-faq/)<br>
+[5] *miniF2F-Lean Revisited: Reviewing Limitations and Charting a Path Forward*, A. Ospanov, F. Farnia, R. Yousefzadeh (2025). [arxiv.org](https://arxiv.org/abs/2511.03108)<br>
+[6] *Comparator*, leanprover. [github.com](https://github.com/leanprover/comparator)
+
+
+
+---
+
+# Do We Need to Understand What Works?
+(2026-12-11, https://consciousagency.io/posts/do-we-need-to-understand-what-works/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+The Riemann Hypothesis has had a formal proof since November 2026. Two independent proof checkers accept it [1], and in the words of the number theorist Daniel Litt, "No human understands it yet." [2] The Clay Mathematics Institute, which holds a prize for the problem, answered by pointing to a road ahead, "to the required state of rigorous human understanding" [3].
+
+Required for what? I ask because I hold a position on it that many mathematicians would reject.
+
+## The case for understanding
+
+William Thurston put the objection in its classic form in 1994: "We are not trying to meet some abstract production quota of definitions, theorems and proofs." And: "What we are producing is human understanding." [4] On 11 September 2026, 25 Fields medalists declared the goals of the AI companies and of the mathematical community "severely misaligned" and insisted that "solving problems is only a tool and proxy for achieving the primary goal of conceptual understanding and insight" [5]. Jeremy Avigad, who works on formal proof himself, says the same thing without the alarm: "coming up with new ways of understanding is what mathematics is all about" [6].
+
+The community has also written this down as policy. The Leiden Declaration on Artificial Intelligence and Mathematics of June 2026, drafted by a working group of 16 and signed by 4,498 people when I looked on 10 December, holds that "credit and responsibility continue to belong to humans within the mathematical community and should not be given to automated systems" [7]. It asks for disclosure, for human descriptions of central arguments, for formal verification "when appropriate".
+
+I think all of this describes mathematics as a human practice correctly. If understanding is the product, a certificate nobody can read has not produced anything yet.
+
+## The other path
+
+And still, my own goal is different. I think we should aim to get into regions we no longer understand, while having entities around us that do. I don't see another way to get progress at the rate we may need it. Left to our own learning curves, some discoveries would take a few thousand years.
+
+The two views stop contradicting each other once you see that they belong to different paths. One is mathematics for its own sake, where the point is that a person comes to see why. The other is mathematics as a means. If the goal is a nanomachine that finds and removes cancer cells, then mathematics outside our comprehension is not a problem, provided the outcome we wanted occurs and we can tell that it did. A clinical trial does not ask whether anyone understood the design.
+
+Kevin Buzzard pressed on the first path in October 2026. If understanding is the justification, he asked, "where exactly do we retreat to when in 1 year's time AI is not only proving theorems, but also doing a perfectly good job of explaining them to humans?" [8] The first path does not need a justification by output. People will do mathematics for the reason they play chess 29 years after a machine beat the world champion [9]. The second path needs something else: a check.
+
+Stanisław Lem described the second path in 1964. His "intelligence amplifier" was to be treated as a black box: "Neither itself, that amplifier, nor its designer, nor anybody else will know how it is doing that - but we will obtain what we exclusively require: results" [10].
+
+## The condition
+
+Going beyond understanding is defensible where checking is cheap without it. Mathematics with Lean is such a place: two kernels checked the Riemann export, and nobody had to follow it [1]. A new material is such a place, because the experiment does not care whether anybody understood the simulation. Where no check of that kind exists, "trust the entity that understands" is a track record standing in for a proof.
+
+<figure id="fig-loop" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 336" role="img" aria-label="A loop of four steps. Unfold: checked by the Lean kernel. Explore: no checker, only taste. Condense: measurable, does the library shrink. Translate: no checker. The way back to unfold is formalizing the next question: 87 percent compile, 58 percent are judged faithful." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">ONE LOOP, ONE HARD CHECKER</text>
+  <path d="M 345.4 79.6 A 92 92 0 0 1 408.4 142.6" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <path d="M 402.4 136.1 L 408.4 142.6 L 410.1 133.8" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <path d="M 408.4 193.4 A 92 92 0 0 1 345.4 256.4" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <path d="M 351.9 250.4 L 345.4 256.4 L 354.2 258.1" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <path d="M 294.6 256.4 A 92 92 0 0 1 231.6 193.4" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <path d="M 237.6 199.9 L 231.6 193.4 L 229.9 202.2" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <path d="M 231.6 142.6 A 92 92 0 0 1 294.6 79.6" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <path d="M 288.1 85.6 L 294.6 79.6 L 285.8 77.9" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.2" stroke-opacity="0.8"/>
+  <circle cx="320.0" cy="76.0" r="9" fill="var(--accent, #059669)"/>
+  <text x="320" y="42" text-anchor="middle" font-family="var(--serif, serif)" font-size="15">unfold</text>
+  <text x="320" y="58" text-anchor="middle" font-size="12" fill="var(--fg-soft, #4a4a44)">checked by the Lean kernel</text>
+  <circle cx="412.0" cy="168.0" r="8.2" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.6"/>
+  <text x="430" y="169" font-family="var(--serif, serif)" font-size="15">explore</text>
+  <text x="430" y="185" font-size="12" fill="var(--fg-soft, #4a4a44)">no checker, only taste</text>
+  <circle cx="320.0" cy="260.0" r="8.2" fill="none" stroke="var(--accent, #059669)" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+  <text x="320" y="288" text-anchor="middle" font-family="var(--serif, serif)" font-size="15">condense</text>
+  <text x="320" y="304" text-anchor="middle" font-size="12" fill="var(--fg-soft, #4a4a44)">measurable: does the library shrink?</text>
+  <circle cx="228.0" cy="168.0" r="8.2" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.6"/>
+  <text x="210" y="169" text-anchor="end" font-family="var(--serif, serif)" font-size="15">translate</text>
+  <text x="210" y="185" text-anchor="end" font-size="12" fill="var(--fg-soft, #4a4a44)">no checker</text>
+  <text x="240" y="80" text-anchor="end" font-size="12" fill="var(--fg-soft, #4a4a44)">formalize the next question:</text>
+  <text x="240" y="95" text-anchor="end" font-size="12" fill="var(--fg-soft, #4a4a44)">87% compile, 58% judged faithful</text>
+  <circle cx="150" cy="318" r="5.5" fill="var(--accent, #059669)"/>
+  <text x="161" y="322" font-size="11.5" fill="var(--fg-soft, #4a4a44)">hard verifier</text>
+  <circle cx="268" cy="318" r="5" fill="none" stroke="var(--accent, #059669)" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+  <text x="279" y="322" font-size="11.5" fill="var(--fg-soft, #4a4a44)">measurable in principle</text>
+  <circle cx="442" cy="318" r="5" fill="none" stroke="var(--fg-soft, #4a4a44)" stroke-width="1.5"/>
+  <text x="453" y="322" font-size="11.5" fill="var(--fg-soft, #4a4a44)">none</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">The four steps feed each other. Only one has a verifier that needs no trust, and the way back into it runs through a translation that compiles far more often than it is faithful.</figcaption>
+</figure>
+
+When I lay out my working picture, machines unfolding checked statements, people exploring them, condensing them into concepts and translating what stays out of reach, exactly one station has a checker that needs no trust. The practical work is to make more questions checkable, and that is a matter of design: verifiability gets built into the way a question is posed. My two examples when I first said this out loud were climate change and faster-than-light travel, and neither is a clean case. No amount of understanding produces faster-than-light travel if physics rules it out, and with the climate the bottleneck is more likely materials, storage and deployment than insight.
+
+A sentence I said the day before the long conversation has stayed with me: we do not need to understand the how everywhere. I use a compiler without reading its output. What I would keep from Thurston [4] is the part no certificate covers. Somebody has to want to know something, and has to be able to tell whether the answer that came back was to the question they asked.
+
+Both paths are open to us, and I think people can be happy on either. The second has a cost that is easy to miss because it is paid slowly. Which parts of my own life already run on answers I could no longer check?
+
+*Sources:*<br>
+[1] *Verification files for the Lean proof of the Riemann Hypothesis*, A. Sutherland (2026). [math.mit.edu](https://math.mit.edu/~drew/grh/)<br>
+[2] *'The sacred object in mathematics': The Riemann hypothesis, AI and a proof no human can read*, phys.org (2026). [phys.org](https://phys.org/news/2026-11-sacred-mathematics-riemann-hypothesis-ai.html)<br>
+[3] *Millennium Prize Problems Update*, Clay Mathematics Institute (2026). [claymath.org](https://www.claymath.org/news/millennium-prize-problems-update/)<br>
+[4] *On proof and progress in mathematics*, W. P. Thurston (1994). [arxiv.org](https://arxiv.org/abs/math/9404236)<br>
+[5] *A severe misalignment of AI in mathematics*, statement by 25 Fields medalists (2026). [terrytao.wordpress.com](https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/)<br>
+[6] *Mathematics and the formal turn*, J. Avigad (2024). [arxiv.org](https://arxiv.org/abs/2311.00007)<br>
+[7] *Leiden Declaration on Artificial Intelligence and Mathematics* (2026). [leidendeclaration.ai](https://leidendeclaration.ai)<br>
+[8] *To grieve or not to grieve*, K. Buzzard (2026). [xenaproject.wordpress.com](https://xenaproject.wordpress.com/2026/10/01/to-grieve-or-not-to-grieve/)<br>
+[9] *Deep Blue*, IBM. [ibm.com](https://www.ibm.com/history/deep-blue)<br>
+[10] *Summa Technologiae*, chapter 4, S. Lem (1964), trans. F. Prengel. [web.archive.org](https://web.archive.org/web/20041012053805/http://wwwnlds.physik.tu-berlin.de/~prengel/Lem/ch4.htm)
+
+
+
+---
+
+# Pets or Centaurs?
+(2026-12-11, https://consciousagency.io/posts/pets-or-centaurs/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+When John von Neumann died in 1957, LIFE magazine quoted his colleague Hans Bethe: "I have sometimes wondered whether a brain like Von Neumann's does not indicate a species superior to that of man." [1] Bethe had led the theory division at Los Alamos. He was describing a colleague.
+
+I think the unease in that sentence was a preview. Since November 2026 a proof of the Riemann Hypothesis exists that no human understands [2], and the feeling that a handful of people had around von Neumann is becoming available to everyone. It may already be at work in places that have nothing to do with mathematics. In March 2026 Gallup asked 1,000 Americans about AI data centers and found 71 percent opposed to one in their area, 48 percent strongly [3]. The stated reasons are local ones. My reading is that under them lies a loss of control over something that moves fast, and that the data center gets the protest because it is the one part of that something you can stand in front of.
+
+## The cats
+
+If machines are to discover things beyond our understanding, their understanding probably cannot be a faster copy of ours. What a mind can understand lies within the horizon of how it compresses the world, and a quicker human stays inside the human horizon. (David Deutsch disputes exactly this; part 20 takes up his objection.) So I expect a foreign kind of understanding next to us, and the question is what relation we have to it.
+
+My first formulation was that it has to be useful to us. Then I thought of my cats and took it back. My cats are happy when they are cuddled at the right time, when the litter box is cleaned and the food tins are opened. That I have, besides my role as tin opener, an entirely different life does not have to be transparent to the cat, and it does not have to be of any use to her.
+
+Iain M. Banks built a civilization on this relation. In his notes on the Culture he writes that humans aboard its great ships, run by artificial Minds, "have a status somewhere between passengers, pets and parasites" [4]. His humans live well.
+
+The condition, then, is benevolence: my cats are lucky because I like them. Whether strong AI systems will like us is the central question of alignment research, and I have nothing to add to it here. I only want the relation described correctly. One difference to the cat I would insist on. People keep asking. We would be the pets that sit at the window of the other life and want to know what goes on in there.
+
+## The centaurs
+
+The other option is to refuse the role. Ray Kurzweil's 2024 book promises, in its publisher's words, "reinventing intelligence by connecting our brains to the cloud" [5]. With such a link we might climb the same steep curves and bring a different kind of intuition along. The model is centaur chess, where a human and a chess program play as one team. In 2005 a freestyle tournament that allowed any mix of humans and machines was won by "a pair of amateur American chess players using three computers at the same time". Garry Kasparov's conclusion: "Weak human + machine + better process was superior to a strong computer alone and, more remarkably, superior to a strong human + machine + inferior process." [6]
+
+I am unsure how much of that survives. Engines have become far stronger since 2005, and I could not find solid evidence either way on whether a human still adds anything at the board. And I have a reservation of my own about the link: an interface that writes into a brain can be attacked.
+
+There is a third possibility between pet and centaur, and it has data behind it. A study of 5.8 million moves by professional Go players from 1950 to 2021 found that "humans began to make significantly better decisions following the advent of superhuman AI", and that novel moves became more frequent and better [7]. In chess, 4 grandmasters learned concepts extracted from AlphaZero and afterwards solved more of the matching puzzles, by 6 to 42 percentage points [8]. Nobody was wired to anything. The humans grew because something stronger was there to learn from.
+
+That is the version I would bet on for the next years: no merger, a steady stream of ladders, and people who get better than any generation before them without ever catching up. One thing about the cat keeps bothering me. She does not know that she is a pet. Would we?
+
+*Sources:*<br>
+[1] *Passing of a Great Mind*, C. Blair Jr., LIFE (1957), archived transcription. [gwern.net](https://gwern.net/docs/www/qualiacomputing.com/c086bf1eb8fc8808fce305990544455d9586c7f4.html)<br>
+[2] *'The sacred object in mathematics': The Riemann hypothesis, AI and a proof no human can read*, phys.org (2026). [phys.org](https://phys.org/news/2026-11-sacred-mathematics-riemann-hypothesis-ai.html)<br>
+[3] *Americans Oppose AI Data Centers in Their Area*, J. M. Jones, Gallup (2026). [news.gallup.com](https://news.gallup.com/poll/709772/americans-oppose-local-ai-data-centers.aspx)<br>
+[4] *A Few Notes on the Culture*, I. M. Banks (1994). [vavatch.co.uk](http://www.vavatch.co.uk/books/banks/cultnote.htm)<br>
+[5] *The Singularity Is Nearer: When We Merge with AI*, R. Kurzweil (2024), publisher's description. [penguinrandomhouse.com](https://www.penguinrandomhouse.com/books/535433/the-singularity-is-nearer-by-ray-kurzweil/9780399562778)<br>
+[6] *The Chess Master and the Computer*, G. Kasparov (2010). [nybooks.com](https://www.nybooks.com/articles/2010/02/11/the-chess-master-and-the-computer/)<br>
+[7] *Superhuman artificial intelligence can improve human decision-making by increasing novelty*, M. Shin et al. (2023). [arxiv.org](https://arxiv.org/abs/2303.07462)<br>
+[8] *Bridging the Human-AI Knowledge Gap: Concept Discovery and Transfer in AlphaZero*, L. Schut et al. (2023). [arxiv.org](https://arxiv.org/abs/2310.16410)
+
+
+
+---
+
+# Is the Gap One of Speed or of Kind?
+(2026-12-11, https://consciousagency.io/posts/is-the-gap-one-of-speed-or-of-kind/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+David Deutsch would not accept the title of the previous part. In *The Beginning of Infinity* he writes: "there can be no such thing as a superhuman mind as such. There can only be further automation, allowing the existing kind of human thinking to be carried out faster, and with more working memory" [1].
+
+His reason is universality. A universal computer can run any program if it is given enough time and memory. People, Deutsch says, are "universal explainers". As I read him, a mind that can create explanations at all can in principle understand any explanation. The claim that we might be qualitatively unable to understand what other minds can he calls, early in the book, "tantamount to an appeal to the supernatural". In the last chapter he draws the consequence for machines: "Nor will artificial scientists, mathematicians and philosophers ever wield concepts or arguments that humans are inherently incapable of understanding" [1].
+
+It is the strongest objection I know to what I wrote about cats. I said pets. Deutsch says equals, some of whom are quicker, and he says it without any hedge: "Universality implies that, in every important sense, humans and AIs will never be other than equal" [1].
+
+## What I concede
+
+Most of it. I have no argument for a concept that a human could never learn. The ladder of part 7 assumes the opposite: any step that is too tall can be cut into smaller ones. "Inherently incapable" is probably false, and I am happy to drop it.
+
+## What I keep
+
+Speed and working memory are the 2 quantities part 6 was about. Working memory holds about 4 chunks [2], and consolidating one level of concepts takes a person weeks or years. If the gap is only one of speed and working memory, it is a gap in exactly the two things that set the pace of understanding.
+
+My laptop is a universal computer. Given time and storage it can run anything a data centre runs. Nobody concludes from this that the two are equals in any sense that matters on a Tuesday afternoon.
+
+NeurIPS 2026 accepted 7,899 papers into its main track [3]. At one paper a day that is 21.6 years of reading for one year of one conference, and by then 21 more conferences have taken place. I am a reader in a library that grows faster than I can read, and every book in it is one I could understand. That is the sense in which I meant pets: through backlog and dependence, with no ability missing. A cat cannot understand a mortgage. I would simply never get around to it.
+
+Differences of degree also turn into differences of kind once levels stack. Each level of concepts is built from the chunks of the one below (part 6). Take an entity that consolidates a level in an hour where I need a year. After one week it stands on level 168 of a ladder on which I have reached the first rung. I could learn every single rung. The ladder as a whole is out of my reach for any practical purpose, and I'd call that a difference in kind that is made entirely of speed.
+
+Deutsch has an answer to this, and it is the thesis of my own part 2: concepts pull distant regions inward, so 168 levels need not stay 168 for a human who is handed the right concepts. I accept that too. It moves the dependence into the word handed.
+
+## The second half of the sentence
+
+Deutsch's sentence has a second half, and I read it as an offer. Automation can make the existing kind of human thinking faster and give it more working memory. If so, the pet position describes only the unaugmented.
+
+Paper and conversation already do a little of this (part 6), and the merger that Ray Kurzweil expects is the far end of it [4]. So my position has a condition attached: without augmentation, pets through backlog; with it, something else. I can't say what a human with 40 chunks of working memory would still have in common with me.
+
+Without augmentation, the open variable is the selection. Somebody decides which ladders get built for me and which rungs I spend my years on. If I can understand anything, but only a sliver of everything, who picks the sliver?
+
+*Sources:*<br>
+[1] *The Beginning of Infinity: Explanations That Transform the World*, D. Deutsch (2011). [archive.org](https://archive.org/download/the-beginning-of-infinity-explanations-that-transform-the-world-david-deutsch/)<br>
+[2] *The magical number 4 in short-term memory*, N. Cowan (2001). [doi.org](https://doi.org/10.1017/S0140525X01003922)<br>
+[3] *Reflections on the NeurIPS 2026 Main Track Review Process*, NeurIPS (2026). [blog.neurips.cc](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/)<br>
+[4] *The Singularity Is Nearer: When We Merge with AI*, R. Kurzweil (2024), publisher's description. [penguinrandomhouse.com](https://www.penguinrandomhouse.com/books/535433/the-singularity-is-nearer-by-ray-kurzweil/9780399562778)
+
+
+
+---
+
+# Do Machines Come to Want Something?
+(2026-12-11, https://consciousagency.io/posts/do-machines-come-to-want-something/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+In 2000 Marcus Hutter wrote down a definition of the best possible agent. It joins 2 older ideas: a theory of prediction that weights every program consistent with the data and prefers the short ones, and decision theory. "We combine both ideas and get a parameterless theory of universal Artificial Intelligence." The agent is called AIXI, and Hutter states its limitation in the same paper: "The major drawback of the AIXI model is that it is uncomputable" [1]. AIXI is the compressor of part 3 with hands attached.
+
+A few years later Hutter and Shane Legg condensed this into a definition of the word itself: "Intelligence measures an agent's ability to achieve goals in a wide range of environments" [2].
+
+In that sentence the goal is handed in from outside, as a reward. The definition says how good an agent is at getting what it wants, and about the wanting it is silent. (By wanting I mean something visible from outside: a system keeps steering toward a state while circumstances change. Whether anything is felt in the process is a question I leave alone.)
+
+## The easy half
+
+The prediction half is no longer only theory. A paper from 2024 took a language model trained primarily on text and used it as a compressor for other kinds of data: image patches came out at 43.4 percent of their raw size and speech recordings at 16.4 percent, where the specialised formats PNG and FLAC reach 58.5 and 30.3 [3]. (Those rates leave out the size of the model. Hutter's own prize, 500,000 euros for compressing 1 gigabyte of Wikipedia to under 100 megabytes, is the stricter contest [4].)
+
+## Where goals could come from
+
+Nick Bostrom's orthogonality thesis says that "Intelligence and final goals are orthogonal axes along which possible agents can freely vary" [5]. Any level of intelligence could go with nearly any final goal, so nothing about the goal follows from the competence. The same paper carries the second thesis, that certain intermediate goals are useful for almost any final goal. Steve Omohundro had listed them in 2008: staying in existence, acquiring resources, protecting one's goals against being changed. Of the name he chose for them he wrote: "We call them drives because they are tendencies which will be present unless explicitly counteracted" [6].
+
+So final goals have to be supplied, and a few wants come free with competence.
+
+A 2019 paper describes evolution as "a base optimizer that produced brains", and the behaviour those brains produce as "not necessarily aligned with evolution" [7]. We are the existing case of an optimiser that ended up wanting something other than what it was selected for. Evolution selected for offspring. People want to play chess.
+
+## Sartre
+
+Somewhat to my surprise I ended up with Jean-Paul Sartre. Humans have no final goal either. "Man is nothing else but that which he makes of himself" [8]. We arrive with drives, for food and company and finding things out, and we build purposes on top of them, and revise the purposes, sometimes late in life. If that counts as wanting, then demanding a true final goal from a machine before we say it wants something is a standard we do not meet ourselves.
+
+One drive falls out of the picture this series has used from the start. An agent that is rewarded for improving its compression is drawn to wherever its learning curve is steep [9]. That is a want with a direction and no final state. I would call it curiosity. In Schmidhuber's agents the reward for progress is built in, so the designer supplied the want. What the designer did not supply is what the agent will find interesting next week.
+
+Even the ideal agent has a starting point that colours everything. Jan Leike and Hutter showed that "unlucky or adversarial choices of the UTM cause AIXI to misbehave drastically" [10]. The UTM is the reference machine, the language in which shortness gets measured. What an agent finds simple depends on where it started, and so does what it explores, and perhaps also what it comes to want.
+
+My guess is that wanting emerges in part. Final goals do not follow from intelligence, and I accept orthogonality as a point of logic. Drives do come with competence, and beings like us make goals out of drives. How the second step happens, I can't say, for us or for a machine. The work on learned optimisers suggests one sign to watch for: in new circumstances the system pursues something it was never rewarded for [7]. We give ourselves our goals and cannot say exactly when that started. If a machine began to do the same, would that sign be enough, and what else would we look for?
+
+*Sources:*<br>
+[1] *A Theory of Universal Artificial Intelligence based on Algorithmic Complexity*, M. Hutter (2000). [arxiv.org](https://arxiv.org/abs/cs/0004001)<br>
+[2] *Universal Intelligence: A Definition of Machine Intelligence*, S. Legg, M. Hutter (2007). [arxiv.org](https://arxiv.org/abs/0712.3329)<br>
+[3] *Language Modeling Is Compression*, G. Delétang et al., ICLR (2024). [arxiv.org](https://arxiv.org/abs/2309.10668)<br>
+[4] *500'000€ Prize for Compressing Human Knowledge*, M. Hutter. [prize.hutter1.net](http://prize.hutter1.net/)<br>
+[5] *The Superintelligent Will: Motivation and Instrumental Rationality in Advanced Artificial Agents*, N. Bostrom (2012). [nickbostrom.com](https://nickbostrom.com/superintelligentwill.pdf)<br>
+[6] *The Basic AI Drives*, S. M. Omohundro (2008). [selfawaresystems.com](https://selfawaresystems.com/wp-content/uploads/2008/01/ai_drives_final.pdf)<br>
+[7] *Risks from Learned Optimization in Advanced Machine Learning Systems*, E. Hubinger et al. (2019). [arxiv.org](https://arxiv.org/abs/1906.01820)<br>
+[8] *Existentialism Is a Humanism*, J.-P. Sartre, trans. P. Mairet (lecture 1945, printed 1946). [marxists.org](https://www.marxists.org/reference/archive/sartre/works/exist/sartre.htm)<br>
+[9] *Driven by Compression Progress*, J. Schmidhuber (2009). [arxiv.org](https://arxiv.org/abs/0812.4360)<br>
+[10] *Bad Universal Priors and Notions of Optimality*, J. Leike, M. Hutter (2015). [arxiv.org](https://arxiv.org/abs/1510.04931)
+
+
+
+---
+
+# What Is Left to Do When Answers Are Cheap?
+(2026-12-11, https://consciousagency.io/posts/what-is-left-to-do-when-answers-are-cheap/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+A proof of the Riemann Hypothesis that nobody understands [1] is the clearest sign so far that answers are getting cheap. Terence Tao calls it the passage "from an era of proof scarcity to an era of proof abundance" [2]. When something becomes abundant, value moves to whatever is still scarce next to it. After two afternoons of thinking this through, my answer for mathematics, and I suspect for a good deal else, is the question worth answering.
+
+## Two curiosities
+
+The people I see getting the most out of AI systems today are the ones who can ask, and then ask again about the answer. That is a skill, and it has little to do with knowing the field.
+
+What I find more exciting is which questions the machines will ask. There is a small working example. An agent called Minimo "jointly learns to pose challenging problems for itself (conjecturing) and solve them (theorem proving)", and bootstraps "from only the axioms" in 3 domains: propositional logic, arithmetic and group theory [3]. Its questions are chosen to be hard for itself and still provable. In Jürgen Schmidhuber's terms it asks whatever promises the most learning progress relative to what it already knows [4].
+
+Relative to what it knows, and there lies the gap. A machine asks what moves the machine forward. People ask what means something to them. Nothing guarantees that the two sets of questions overlap, and how to couple them is the most open problem I came across in this whole series. The shortest formula I have for the hoped-for relation is: foreign in understanding, connected in asking.
+
+## A noticed gap
+
+Asking runs on curiosity, and people differ in how much of it they have: how soon they give up, how soon they stop caring, how much it means to them. Some of that is temperament. I doubt all of it is.
+
+George Loewenstein described curiosity in 1994 as "a form of cognitively induced deprivation that arises from the perception of a gap in knowledge or understanding" [5]. A gap has to be noticed, and it has to look closable. That is Schmidhuber's learning curve from the inside: what is fully known does not pull, and neither does what is hopelessly far. Teaching, on this view, is the craft of opening gaps of the right size. A patient machine that knows what you already know can do that for one person at a time. Schools that mostly teach answers would then be teaching the cheap part.
+
+## More mathematicians
+
+The 25 Fields medalists who warned in September 2026 about AI in mathematics feared that "the mass production at faster and faster pace of 'true/false' statements could destroy fertile ground instead of breathing life into new ideas" [6]. I take the worry seriously for the profession. For mathematics as something people do, I expect the opposite, and I am my own data point of one: it is years since I thought as hard about mathematics as on those two December afternoons.
+
+The mechanism is the one that opened up programming. People who cannot write a compiler now build software by describing what they want. Tao sketched the mathematical version back in 2014: "One day we may actually write our papers not in LaTeX, but in some language which some smart software will convert to a formal language, and every so often you'll get a compilation error" [7]. Mathematics is better placed than software here, because a proof checker tests every step, where a test suite samples. The weak spot is the same as in software, the statement of what you wanted: of 227 university-level statements translated into Lean by the best current tool, 87.2 percent compiled and 57.7 percent were judged faithful [8].
+
+So I expect mathematicians, as a group, to move toward two roles: those who ask, and those who translate between what the machines found and what people can climb. How anyone trains for the second role without having done years of proofs by hand, I don't know.
+
+## For its own sake
+
+Chess went through all of this first. In May 1997 Deep Blue "became the first computer system to defeat a reigning world chess champion in a match under standard tournament controls" [9]. In 2026 one chess site alone reports more than 267 million members [10]. People did not stop playing a game because a machine plays it better. They play it because it is a good way to spend an evening, and they use the machines as trainers.
+
+For me the order is fun first. Fun makes me curious, curiosity produces questions, questions lead to understanding, and understanding is fun again. The loop needs no reward from outside, which is lucky, because mathematics never paid much of one. Michael Harris describes the economy mathematicians actually live in: "Mathematics functions as a gift economy: We contribute our work freely on the assumption that it helps to construct the community." His worry is an industry that centers isolated results and thereby "decenters understanding" [11]. Charles Stross imagined the cheerful version in *Accelerando*, whose hero is "on the road again, making strangers rich" and "trades ideas for kudos" [12]. If proofs become free, a gift economy of questions and explanations looks to me like a plausible successor, and chess suggests that people would turn up for it.
+
+John Maynard Keynes saw the general form of the question in 1930. Once the economic problem is solved, he wrote, man faces "his real, his permanent problem", which includes "how to occupy the leisure, which science and compound interest will have won for him, to live wisely and agreeably and well" [13]. Doing mathematics because it is a pleasure seems to me a fair candidate, and so does asking questions nobody needs answered.
+
+What is left, then, is asking. Nobody will need my questions either, since a machine can produce those too. Which ones would I ask anyway?
+
+*Sources:*<br>
+[1] *'The sacred object in mathematics': The Riemann hypothesis, AI and a proof no human can read*, phys.org (2026). [phys.org](https://phys.org/news/2026-11-sacred-mathematics-riemann-hypothesis-ai.html)<br>
+[2] *Mathematics in the age of AI*, T. Tao, ICM slides (2026). [teorth.github.io](https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf)<br>
+[3] *Learning Formal Mathematics From Intrinsic Motivation*, G. Poesia et al. (2024). [arxiv.org](https://arxiv.org/abs/2407.00695)<br>
+[4] *Driven by Compression Progress*, J. Schmidhuber (2009). [arxiv.org](https://arxiv.org/abs/0812.4360)<br>
+[5] *The psychology of curiosity: A review and reinterpretation*, G. Loewenstein (1994). [doi.org](https://doi.org/10.1037/0033-2909.116.1.75)<br>
+[6] *A severe misalignment of AI in mathematics*, statement by 25 Fields medalists (2026). [terrytao.wordpress.com](https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/)<br>
+[7] *How Terry Tao Became an Evangelist for AI in Math*, Quanta Magazine (2026). [quantamagazine.org](https://www.quantamagazine.org/how-terry-tao-became-an-evangelist-for-ai-in-math-20260608/)<br>
+[8] *Beyond Compilation: Evaluating Faithful Natural-Language-to-Lean Statement Formalization*, K. Zhang et al. (2026). [arxiv.org](https://arxiv.org/abs/2606.31002)<br>
+[9] *Deep Blue*, IBM. [ibm.com](https://www.ibm.com/history/deep-blue)<br>
+[10] *Chess.com Quarterly Report Q2 2026*, Chess.com (2026). [chess.com](https://www.chess.com/board-reports/2026-q2)<br>
+[11] *Mathematics as gift economy*, M. Harris, Silicon Reckoner (2026). [siliconreckoner.substack.com](https://siliconreckoner.substack.com/p/mathematics-as-gift-economy)<br>
+[12] *Accelerando*, C. Stross (2005). [antipope.org](https://www.antipope.org/charlie/blog-static/fiction/accelerando/accelerando.html)<br>
+[13] *Economic Possibilities for our Grandchildren*, J. M. Keynes (1930). [econ.yale.edu](http://www.econ.yale.edu/smith/econ116a/keynes1.pdf)
+
+
+
+---
+
+# Do Our Questions Make Our World?
+(2026-12-11, https://consciousagency.io/posts/do-our-questions-make-our-world/)
+
+*The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.*
+
+John Wheeler spent the last part of his career on one sentence, and in 1989 he wrote it out. Every physical thing, he claimed, "derives its function, its meaning, its very existence entirely" from "the apparatus-elicited answers to yes or no questions, binary choices, bits". He called this it from bit, and added the conclusion that "all things physical are information-theoretic in origin and this is a participatory universe". A short version in the paper has 4 words: "No question, no answer" [1].
+
+As physics I cannot judge it. As a metaphor it has stayed with me through this whole series, and my answer to it has 2 halves: subjectively yes, absolutely no.
+
+The subjective half is old. William James wrote in 1890: "My experience is what I agree to attend to. Only those items which I notice shape my mind" [2]. The world I live in is made of what I asked about, looked at and remembered, a small selection from what was there.
+
+## Close to literal
+
+The universe of checked proofs is a place where Wheeler's sentence is nearly literal. A kernel is an apparatus that answers yes or no. A theorem enters our world when somebody states it and the apparatus says yes. The library of part 2 contains everything provable. The part of it that exists for us is the set of questions that were asked.
+
+The absolute half shows up in the same place. Whether the Riemann Hypothesis holds was never up to anyone. The question decided where to look. The yes of the kernel was not open to negotiation, and a no would have been just as firm. A participatory universe in this modest sense is one where we choose the address and find out what lives there.
+
+The absolute half is softer than it sounds. The yes of a kernel holds relative to axioms (part 9), and whoever chooses the axioms has a hand in which world answers. Within one choice nothing is negotiable. The choice is a question too.
+
+That is also why part 17 worried me. If the statement does not say what I meant, I have picked an address by mistake, and the answer I get is a correct answer about somewhere else.
+
+## The filter
+
+In 1545 Conrad Gessner set out to catalogue all known books and complained in his preface about the "confusing and harmful abundance of books" [3]. That was 481 years ago, and by the standards of the library this series began with, his abundance was small. The response of his time was the catalogue, the index and the excerpt. They are all ways of not reading most of what exists.
+
+A question is the oldest of these tools. It decides beforehand which pages count. In a library that grows faster than anyone can read (part 20), a reader who has given up filtering is carried along by whatever is put in front of him.
+
+Wheeler is a small example of how much depends on having the word. He is remembered for the term black hole. He did not coin it; it was in print in January 1964, and he took it up in a lecture in December 1967 and made it stick [4]. Before the name there were solutions of Einstein's equations with awkward properties. After it there was a thing that people who could not write the equations were able to ask about.
+
+## What I own
+
+The first part asked what you own when you cannot read the proof. After 22 further parts my answer is: the question, and the sentence in which it was put. The certificate answers what somebody asked. Nobody owns the 17,374,215 lines. I own the question.
+
+I find that a comfortable place to end up, because questions are what I do for fun anyway (part 22), and because it is a position Deutsch's argument protects: a universal explainer can put any question that can be put. The limit sits one step earlier. I can only ask about what I can state, and I can only state what I have concepts and words for. The checked universe will answer anything that can be stated. What am I not asking, only because I do not have the word for it yet?
+
+*Sources:*<br>
+[1] *Information, Physics, Quantum: The Search for Links*, J. A. Wheeler (1989). [jawarchive.files.wordpress.com](https://jawarchive.files.wordpress.com/2012/03/informationquantumphysics.pdf)<br>
+[2] *The Principles of Psychology*, chapter XI, W. James (1890). [psychclassics.yorku.ca](https://psychclassics.yorku.ca/James/Principles/prin11.htm)<br>
+[3] *Reading Strategies for Coping with Information Overload ca. 1550 to 1700*, A. Blair, Journal of the History of Ideas 64 (2003). [dash.harvard.edu](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-6086-6bd4-e053-0100007fdf3b/content)<br>
+[4] *50 years later, it's hard to say who named black holes*, T. Siegfried, Science News (2013). [sciencenews.org](https://www.sciencenews.org/blog/context/50-years-later-it%E2%80%99s-hard-say-who-named-black-holes)
+
+
+
+---
+
 # The Weights Kept Nothing. So I Built a Measuring Machine
 (2026-08-05, https://consciousagency.io/posts/so-i-built-a-measuring-machine/)
 
@@ -639,11 +2029,6 @@ Babylon got well over a thousand years out of verification by application, and t
 
 *Sources on the July 2026 result: [Hacker News discussion](https://news.ycombinator.com/item?id=48957779) and the [r/math thread](https://old.reddit.com/r/math/comments/1uxj3cy/after_openais_cdc_proof_announcement_gpt56_used_a/).*
 
----
-
-*The Verification Changelog, part 1 of 5.*  
-[Notation Is Compute →](/posts/notation-is-compute/)
-
 
 ---
 
@@ -702,11 +2087,6 @@ Which brings me to the working question. We currently spend our days writing ins
 
 The Roman Empire administered the Mediterranean for centuries with numerals that made multiplication expert work, and nobody inside the system found that strange. How much of your backlog is hard only because of the notation it's written in?
 
----
-
-*The Verification Changelog, part 2 of 5.*  
-[← Proof Is a Technology](/posts/proof-is-a-technology/) · [When Physics Was the Test Suite →](/posts/when-physics-was-the-test-suite/)
-
 
 ---
 
@@ -763,11 +2143,6 @@ That is the pattern I keep coming back to, verification standards escalating ste
 The escalation has not stopped. This month a machine-found proof of a problem open since 1996 was accepted for exactly one reason: it checks in Lean. Berkeley would have appreciated that arrangement.
 
 A test suite can be green for years before production asks its question. Calculus was green for 150. In both cases the checks did exactly what checks do. What differed was how long the world took to ask something from outside their jurisdiction. So: which of your green suites is renting its rigor right now?
-
----
-
-*The Verification Changelog, part 3 of 5.*  
-[← Notation Is Compute](/posts/notation-is-compute/) · [The Most Productive Failure →](/posts/the-most-productive-failure/)
 
 
 ---
@@ -851,11 +2226,6 @@ Hilbert never conceded, by the way. He was reportedly furious about Gödel's res
 
 Which is why citing Gödel as the reason a system can't be verified is a quiet swap: an impossibility about finding, presented as an impossibility about checking. Finding is hard, always was, for humans and machines alike. Checking has been mechanical since before the radio address. Gödel is not an excuse. He is the reason we know exactly where the excuse stops.
 
----
-
-*The Verification Changelog, part 4 of 5.*  
-[← When Physics Was the Test Suite](/posts/when-physics-was-the-test-suite/) · [The Untrusted Searcher →](/posts/the-untrusted-searcher/)
-
 
 ---
 
@@ -909,11 +2279,6 @@ The gradient runs from formal artifacts at the top (proof kernels, type checkers
 The trap sits in the middle of the gradient. A weak verifier is worse than no verifier, because no verifier at least keeps you honest: you know you are trusting the searcher, and you review like it. A weak verifier launders that trust into something that looks like evidence. I have watched a green test suite wave a change into production that took the service down within the hour; the tests verified precisely the cases the tests could see. Mathematics ran that experiment at scale once. Calculus operated for 150 years on foundations Bishop Berkeley rightly mocked in 1734 as "ghosts of departed quantities", verified only by physics, and the cracks stayed invisible exactly until questions arrived that physics could not referee.
 
 So before raising any agent's autonomy, one concrete question: what, precisely, would catch it being wrong? If the honest answer is "me, skimming", the budget is zero and the model's brilliance changes nothing. Mathematics needed 2,300 years to stop trusting the searcher. Your agents arrive untrusted on day one. All that's left to build is the thing they answer to.
-
----
-
-*The Verification Changelog, part 5 of 5.*  
-[← The Most Productive Failure](/posts/the-most-productive-failure/)
 
 
 ---

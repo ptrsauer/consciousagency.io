@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>What Do You Own When You Cannot Read the Proof? · Conscious Agency</title>
+<meta name="description" content="A machine-checked proof of the Riemann Hypothesis exists and no human understands it. What exactly do we have, and what is still missing?">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="Conscious Agency" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What Do You Own When You Cannot Read the Proof?",
+  "datePublished": "2026-12-11",
+  "author": {"@type": "Person", "name": "Peter Sauer"},
+  "url": "https://consciousagency.io/posts/what-do-you-own-when-you-cannot-read-the-proof/"
+}
+</script>
+
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/start/">start here</a> <a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
+</header>
+<main>
+
+<article class="essay">
+  <h1>What Do You Own When You Cannot Read the Proof?</h1>
+  <p class="margin meta"><time datetime="2026-12-11">11 December 2026</time><br>5 minutes<br><a href="/series/the-unfolded-universe/">The Unfolded Universe</a><br>part 1 of 23<br><span class="track" aria-hidden="true"><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>0 min before this part, 114 min after<br><a href="/posts/what-do-you-own-when-you-cannot-read-the-proof.md">as markdown</a></p>
+  <p class="subtitle">A machine-checked proof of the Riemann Hypothesis exists and no human understands it. What exactly do we have, and what is still missing?</p>
+  <p><em>The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.</em></p>
+<p>On 20 November 2026 Levent Alpöge published a note of 4 pages. Its claim: &ldquo;I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.&rdquo; [1] The note does not contain the proof. The proof is a Lean export of 175,187 files and 17,374,215 lines [2]. A day later the Lean FRO and the Mathlib Initiative confirmed that the statement being proved is the one Mathlib itself calls the Riemann Hypothesis, and wrote: &ldquo;We have full confidence that Alpöge&rsquo;s proof of the Riemann Hypothesis is correct.&rdquo; [3] By 27 November Andrew Sutherland at MIT had pushed the whole export through two independently written kernels. Both accepted it [2].</p>
+<p>The other half of the status report came from Daniel Litt, who called the proof &ldquo;exceedingly likely to be correct&rdquo;. The same press report quotes him with: &ldquo;No human understands it yet.&rdquo; [4] There is no human-readable proof, no peer review, no journal. The Clay Mathematics Institute spoke of &ldquo;a moment of enormous historic significance&rdquo; and in the same update of a journey &ldquo;to the required state of rigorous human understanding&rdquo; that &ldquo;will undoubtedly be arduous&rdquo; [5].</p>
+<figure id="fig-sizes" style="margin: 2.5rem auto; text-align: center;">
+<svg viewBox="0 0 640 194" role="img" aria-label="Lines of Lean code. Mathlib, the whole community library: 2.5 million lines. The machine-written proof of Fermat's Last Theorem from September 2026: 13 million lines. The Riemann Hypothesis export from November 2026: 17.4 million lines, 6.9 times Mathlib." style="max-width: 620px; width: 100%; height: auto;">
+<g font-family="var(--sans, sans-serif)" fill="var(--fg, #111)">
+  <text x="320" y="20" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)" letter-spacing="2">LINES OF LEAN</text>
+  <text x="250" y="62" text-anchor="end" font-family="var(--serif, serif)" font-size="13.5">Mathlib, the whole library</text>
+  <rect x="262" y="50" width="36.2" height="14" fill="var(--fg-soft, #4a4a44)"/>
+  <text x="306" y="62" font-size="12.5">2.5 million lines</text>
+  <text x="250" y="98" text-anchor="end" font-family="var(--serif, serif)" font-size="13.5">Fermat's Last Theorem, Sept 2026</text>
+  <rect x="262" y="86" width="186.3" height="14" fill="var(--accent, #059669)"/>
+  <text x="456" y="98" font-size="12.5">13 million</text>
+  <text x="250" y="134" text-anchor="end" font-family="var(--serif, serif)" font-size="13.5">Riemann Hypothesis, Nov 2026</text>
+  <rect x="262" y="122" width="249.0" height="14" fill="var(--accent, #059669)"/>
+  <text x="519" y="134" font-size="12.5">17.4 million</text>
+  <line x1="262" y1="154" x2="520" y2="154" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <line x1="262" y1="154" x2="262" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="262" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">0</text>
+  <line x1="333.7" y1="154" x2="333.7" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="334" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">5M</text>
+  <line x1="405.3" y1="154" x2="405.3" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="405" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">10M</text>
+  <line x1="477" y1="154" x2="477" y2="158" stroke="var(--fg-soft, #4a4a44)" stroke-opacity="0.5"/>
+  <text x="477" y="172" text-anchor="middle" font-size="11" fill="var(--fg-soft, #4a4a44)">15M</text>
+</g>
+</svg>
+<figcaption style="font-size: 0.85em; color: var(--fg-soft, #999); max-width: 34em; margin: 0.5rem auto 0;">Mathlib was written by 772 contributors. The two proofs were generated with a model, the first in 11 days according to its vendor.</figcaption>
+</figure>
+
+<h2>A certificate</h2>
+<p>What exists, then, is a certificate. A kernel is a small program that checks every step of a formal proof against the rules of the logic, and it is the only part of the system anyone has to trust. Two kernels by different authors said yes. That is strong evidence that the theorem is true, and no evidence at all about why. For scale: the export is 6.9 times the size of all of Mathlib, going by my reading of the project&rsquo;s statistics data [2,6], and larger than the 13 million lines that Anthropic reported for its Lean proof of Fermat&rsquo;s Last Theorem in September [7].</p>
+<p>In July I ended a series on this blog with the claim that a hard enough verifier makes trust in the searcher unnecessary (<a href="/posts/the-untrusted-searcher/">The Untrusted Searcher</a>). I did not expect the test case to arrive this soon or at this size. Terence Tao told the International Congress the same month that &ldquo;we will transition from an era of proof scarcity to an era of proof abundance&rdquo; [8]. In November 2025 he had already described what abundance leaves out: machine-generated proofs &ldquo;can produce proof artefacts which may indeed be completely correct and pass all verification tests, yet lack the penumbra of additional insight and understanding that the human-powered process organically generates&rdquo; [9].</p>
+<p>So the inventory is short. We own a yes, and we can build on it: every later Lean proof may cite the theorem and the kernel will accept the citation. We do not own the reasons, a method we could carry to the next problem, or a sentence that a number theorist could say to a student.</p>
+<h2>Four moves</h2>
+<p>I spent two afternoons in December pushing on the question of what mathematics becomes under these conditions, in a long conversation with an AI model that kept notes while we talked. My working picture has four moves. Machines unfold mathematics into a checked universe of statements, far larger than anyone can read. We explore that universe the way physicists explore the one outside, by observation. We condense what we find into a few concepts that explain a lot. And for whatever stays out of reach, someone translates: hands us models that are not wrong, but at our level.</p>
+<p>The weak point of the picture is at the entrance. To ask the checked universe a question I first have to state it formally, which is a translation from human into machine language, and the kernel cannot check that one. On 227 university-level statements the best current tool produced Lean that compiled in 87.2 percent of cases and was judged faithful to the original statement in 57.7 percent, because &ldquo;Lean 4 verifies that a generated declaration is well typed in Mathlib, but cannot check whether it states what the user intended&rdquo; [10]. A certificate is only as good as the sentence it certifies. Kevin Buzzard puts this first among the things to ask about any machine-checked claim: &ldquo;Question 1. Does the Lean statement match the informal statement?&rdquo; [11] In the Riemann case that sentence had been written by people, years earlier, in Mathlib, which is the reason the confirmation of 21 November mattered so much.</p>
+<p>This series takes the four moves one at a time, in 23 short essays, each around one question. Most of the picture held up when I pushed on it. Some of it turned around: I started out thinking of us as the adults who explain, and ended up less sure who the children are. The first question is the one in the title, and I mean it literally. Two kernels have accepted 17,374,215 lines that nobody has read. What exactly do we own now that we did not own on 19 November?</p>
+<p><em>Sources:</em><br>
+[1] Note of 20 November (remark.pdf), L. Alpöge (2026). <a href="https://alpo.ge/remark.pdf">alpo.ge</a><br>
+[2] <em>Verification files for the Lean proof of the Riemann Hypothesis</em>, A. Sutherland (2026). <a href="https://math.mit.edu/~drew/grh/">math.mit.edu</a><br>
+[3] <em>Lean verification of the Riemann Hypothesis</em>, Lean FRO and Mathlib Initiative (2026). <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">leanprover-community.github.io</a><br>
+[4] <em>&lsquo;The sacred object in mathematics&rsquo;: The Riemann hypothesis, AI and a proof no human can read</em>, phys.org (2026). <a href="https://phys.org/news/2026-11-sacred-mathematics-riemann-hypothesis-ai.html">phys.org</a><br>
+[5] <em>Millennium Prize Problems Update</em>, Clay Mathematics Institute (2026). <a href="https://www.claymath.org/news/millennium-prize-problems-update/">claymath.org</a><br>
+[6] <em>Mathlib statistics</em>, Mathlib community (2026). <a href="https://mathlib.org/mathlib_stats.html">mathlib.org</a><br>
+[7] <em>Formalizing Fermat&rsquo;s Last Theorem</em>, Anthropic (2026). <a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">anthropic.com</a><br>
+[8] <em>Mathematics in the age of AI</em>, T. Tao, ICM slides (2026). <a href="https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf">teorth.github.io</a><br>
+[9] <em>Discussion: AI-written mathematical proofs</em>, T. Tao, Lean Zulip (2025). <a href="https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Discussion.3A.20AI-written.20mathematical.20proofs.html">leanprover-community.github.io</a><br>
+[10] <em>Beyond Compilation: Evaluating Faithful Natural-Language-to-Lean Statement Formalization</em>, K. Zhang et al. (2026). <a href="https://arxiv.org/abs/2606.31002">arxiv.org</a><br>
+[11] <em>…and the proof is checked in Lean</em>, K. Buzzard, Xena Project (2026). <a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/">xenaproject.wordpress.com</a></p>
+</article>
+
+<nav class="series-box" aria-label="Continue The Unfolded Universe">
+  <p class="kicker">Continue · part 2 of 23</p>
+  <p class="next"><a href="/posts/how-big-is-the-library-of-everything-provable/">How Big Is the Library of Everything Provable?</a></p>
+  <p>Borges built a library that holds every book. The library of everything provable is a different building: larger, checked at the door, and with a center.</p>
+</nav>
+
+<nav class="pager" aria-label="More">
+  
+  
+  <p><a href="/series/the-unfolded-universe/">Contents of The Unfolded Universe</a></p>
+  
+</nav>
+
+</main>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
+</footer>
+</body>
+</html>

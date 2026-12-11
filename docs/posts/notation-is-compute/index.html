@@ -25,13 +25,13 @@
 <body>
 <header class="top">
   <a class="name" href="/">Conscious Agency</a>
-  <nav aria-label="Site"><a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
+  <nav aria-label="Site"><a href="/start/">start here</a> <a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
 </header>
 <main>
 
 <article class="essay">
   <h1>Notation Is Compute</h1>
-  <p class="margin meta"><time datetime="2026-07-22">22 July 2026</time><br>4 minutes<br>The Verification Changelog, part 2 of 5<br><a href="/posts/notation-is-compute.md">as markdown</a></p>
+  <p class="margin meta"><time datetime="2026-07-22">22 July 2026</time><br>4 minutes<br><a href="/series/the-verification-changelog/">The Verification Changelog</a><br>part 2 of 5<br><span class="track" aria-hidden="true"><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i></span>4 min before this part, 12 min after<br><a href="/posts/notation-is-compute.md">as markdown</a></p>
   <p class="subtitle">Multiplication in Roman numerals was expert work; in place-value it&#39;s a child&#39;s procedure. What Brahmagupta and al-Khwarizmi knew about spec design.</p>
   <p><em>Part 2 of five in <strong>The Verification Changelog</strong>: Five posts reading 2,500 years of mathematics as the release history of one technology, verification, and what that history means for anyone running AI agents unsupervised.</em></p>
 <p>Try multiplying CXLVII by XXXIX. In the Roman system, that is a job for a trained specialist with a counting board. Written as 147 × 39, it is homework for a ten-year-old. Same numbers, same result, wildly different cost. The whole difference sits in the data structure.</p>
@@ -69,13 +69,19 @@
 <h2>Where your specs still run on Roman numerals</h2>
 <p>Which brings me to the working question. We currently spend our days writing instructions for a new class of executor: models and agents. The dominant failure mode I see is prompting harder, stacking paragraphs of exhortation onto a representation that fights the task. The ninth-century answer is to change the notation. Give the executor a schema instead of prose wherever structure matters, and make acceptance criteria machine-checkable instead of adjectival. Design the spec so that following it is a mechanical procedure with a verifier at the end; the executor should never have to interpret. I keep one heuristic from this history: if a task needs your most experienced person every single time, the notation is wrong.</p>
 <p>The Roman Empire administered the Mediterranean for centuries with numerals that made multiplication expert work, and nobody inside the system found that strange. How much of your backlog is hard only because of the notation it&rsquo;s written in?</p>
-<hr />
-<p><em>The Verification Changelog, part 2 of 5.</em><br />
-<a href="/posts/proof-is-a-technology/">← Proof Is a Technology</a> · <a href="/posts/when-physics-was-the-test-suite/">When Physics Was the Test Suite →</a></p>
 </article>
+
+<nav class="series-box" aria-label="Continue The Verification Changelog">
+  <p class="kicker">Continue · part 3 of 5</p>
+  <p class="next"><a href="/posts/when-physics-was-the-test-suite/">When Physics Was the Test Suite</a></p>
+  <p>Calculus ran 150 years on undefined foundations and nothing collapsed. The reason is the oldest test-coverage story in engineering.</p>
+</nav>
+
 <nav class="pager" aria-label="More">
-  <p>Before: <a href="/posts/when-physics-was-the-test-suite/">When Physics Was the Test Suite</a></p>
-  <p>After: <a href="/posts/proof-is-a-technology/">Proof Is a Technology</a></p>
+  
+  <p>Previous part: <a href="/posts/proof-is-a-technology/">Proof Is a Technology</a></p>
+  <p><a href="/series/the-verification-changelog/">Contents of The Verification Changelog</a></p>
+  
 </nav>
 
 </main>

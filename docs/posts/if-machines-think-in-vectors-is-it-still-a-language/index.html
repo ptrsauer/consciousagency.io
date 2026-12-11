@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>If Machines Think in Vectors, Is It Still a Language? · Conscious Agency</title>
+<meta name="description" content="Ted Chiang imagined scientists reduced to interpreting what metahumans publish. If machine thought is a language, it has structure. Whether structure means we can read it is another matter.">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="alternate" type="application/rss+xml" title="Conscious Agency" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "If Machines Think in Vectors, Is It Still a Language?",
+  "datePublished": "2026-12-11",
+  "author": {"@type": "Person", "name": "Peter Sauer"},
+  "url": "https://consciousagency.io/posts/if-machines-think-in-vectors-is-it-still-a-language/"
+}
+</script>
+
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/">Conscious Agency</a>
+  <nav aria-label="Site"><a href="/start/">start here</a> <a href="/archive/">contents</a> <a href="/about/">about</a> <a href="/feed.xml">rss</a></nav>
+</header>
+<main>
+
+<article class="essay">
+  <h1>If Machines Think in Vectors, Is It Still a Language?</h1>
+  <p class="margin meta"><time datetime="2026-12-11">11 December 2026</time><br>5 minutes<br><a href="/series/the-unfolded-universe/">The Unfolded Universe</a><br>part 15 of 23<br><span class="track" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>75 min before this part, 39 min after<br><a href="/posts/if-machines-think-in-vectors-is-it-still-a-language.md">as markdown</a></p>
+  <p class="subtitle">Ted Chiang imagined scientists reduced to interpreting what metahumans publish. If machine thought is a language, it has structure. Whether structure means we can read it is another matter.</p>
+  <p><em>The Unfolded Universe is a series of 23 short essays on what mathematics becomes when machines prove more than anyone can read. The occasion: in November 2026 a proof of the Riemann Hypothesis, the most famous open question about the prime numbers, was announced. It is written in Lean, a language in which a small program, the kernel, checks every step of a proof. Two independently written kernels accepted it, and no human has understood it yet. Each part stands on its own; read in order, they form a staircase.</em></p>
+<p>In June 2000 Nature printed a page of fiction by Ted Chiang. It imagines a time when &ldquo;the frontiers of scientific inquiry have moved beyond the comprehensibility of humans&rdquo;. The metahumans who do the science publish their findings only by &ldquo;digital neural transfer&rdquo;, and what is left for human scientists is &ldquo;hermeneutics: interpreting the scientific work of metahumans&rdquo; [1].</p>
+<p>I read it again in December 2026, three weeks after a proof of the Riemann Hypothesis appeared that two proof checkers accept and no human understands [2,3]. The metahumans, it seemed to me, are simply AI systems. And my first thought was a hopeful one: however strange their communication is, it is a language. A language has structure, and what has structure can in principle be translated.</p>
+<h2>Neuralese</h2>
+<p>The inner traffic of machine systems has had a name since at least 2017, when a paper on translating the messages of cooperating agents spoke of &ldquo;an artificial language we might call &lsquo;neuralese&rsquo;&rdquo; [4]. The messages are vectors of numbers. Since then systems have been built that skip words even when reasoning alone. One feeds the model&rsquo;s internal state straight back in as the next input, so that it can &ldquo;reason in an unrestricted latent space instead of using natural language&rdquo;; such a state &ldquo;can encode multiple alternative next reasoning steps&rdquo; at once [5]. No sentence does that.</p>
+<p>Does the reasoning that models write out in words help? Less than it seems. A study of two reasoning models planted hints in their tasks and checked whether the written reasoning admitted to using them. The models &ldquo;often verbalize it less than 20% of the time&rdquo; [6]. (It is a vendor study of two models.) The text a model shows is a report, and reports can be incomplete.</p>
+<p>So I have to weaken my hopeful thought. Structure makes translation possible in principle. It does not make it faithful, and it does not make the result climbable for a human. Translatable and understandable are different properties.</p>
+<h2>Telepathy</h2>
+<p>Between machines the prospects are better. Two copies of one model can exchange internal states directly. Different models need a mapping between their internal coordinate systems, and there is an argument that such mappings get easier as models grow: the Platonic Representation Hypothesis holds that &ldquo;representations in AI models, particularly deep networks, are converging&rdquo; [7]. How much of that survives careful measurement is disputed. One re-analysis finds that the convergence &ldquo;largely disappears after calibration&rdquo; and that only local neighbourhood relations remain shared [8]; a reply from 2026 disagrees [9]. I would not build on it yet.</p>
+<p>For humans the equivalent is the brain interface. A speech prosthesis has decoded attempted speech &ldquo;at 62 words per minute&rdquo; in a person with ALS [10]. In another experiment, &ldquo;five groups, each with three human subjects&rdquo; solved a simple game through a direct brain-to-brain link, &ldquo;with an average accuracy of 81.25%&rdquo; [11]. These are real and they are early. Every brain has its own code, so what such a link offers for now is a fast interpreter, and anything that writes into a brain is also an attack surface. I said so myself a few weeks before the conversation this essay comes from, and I have not changed my mind.</p>
+<h2>Stop reading along</h2>
+<p>Safety research has treated neuralese mostly as a threat: if models stop thinking in words, we can no longer read along. I think reading along was never going to scale. A method that depends on humans following the machine&rsquo;s thoughts caps the machine at the level of the smartest safety researchers, and that is too low for what we want these systems to do.</p>
+<p>The alternative is to check what comes out. A position paper from 2024 with authors including Yoshua Bengio and Stuart Russell describes the pieces: &ldquo;a world model (which provides a mathematical description of how the AI system affects the outside world), a safety specification (which is a mathematical description of what effects are acceptable), and a verifier (which provides an auditable proof certificate that the AI satisfies the safety specification relative to the world model)&rdquo; [12].</p>
+<p>Mathematics with a proof checker is the cleanest existing case of this arrangement. Inside it a model may think in whatever it likes, as fast as it likes. A wrong proof harms nobody, because the kernel rejects it. The Riemann certificate is what it looks like when it works: nobody could follow the search, and nobody had to.</p>
+<p>Chiang&rsquo;s scientists read the metahumans&rsquo; papers. In a proven playground we would read less and check more, and the check is only as good as the world model it runs against. Even where it holds, something goes missing. If two machines settle a matter in a language without words and the result passes the check, has anything been said to us?</p>
+<p><em>Sources:</em><br>
+[1] <em>Catching crumbs from the table</em>, T. Chiang (2000). <a href="https://www.nature.com/articles/35014679">nature.com</a><br>
+[2] <em>Verification files for the Lean proof of the Riemann Hypothesis</em>, A. Sutherland (2026). <a href="https://math.mit.edu/~drew/grh/">math.mit.edu</a><br>
+[3] <em>&lsquo;The sacred object in mathematics&rsquo;: The Riemann hypothesis, AI and a proof no human can read</em>, phys.org (2026). <a href="https://phys.org/news/2026-11-sacred-mathematics-riemann-hypothesis-ai.html">phys.org</a><br>
+[4] <em>Translating Neuralese</em>, J. Andreas, A. Dragan, D. Klein (2017). <a href="https://arxiv.org/abs/1704.06960">arxiv.org</a><br>
+[5] <em>Training Large Language Models to Reason in a Continuous Latent Space</em>, S. Hao et al. (2024). <a href="https://arxiv.org/abs/2412.06769">arxiv.org</a><br>
+[6] <em>Reasoning Models Don&rsquo;t Always Say What They Think</em>, Y. Chen et al. (2025). <a href="https://arxiv.org/abs/2505.05410">arxiv.org</a><br>
+[7] <em>The Platonic Representation Hypothesis</em>, M. Huh et al. (2024). <a href="https://arxiv.org/abs/2405.07987">arxiv.org</a><br>
+[8] <em>Revisiting the Platonic Representation Hypothesis: An Aristotelian View</em>, F. Gröger, S. Wen, M. Brbić (2026). <a href="https://arxiv.org/abs/2602.14486">arxiv.org</a><br>
+[9] <em>What Converges in the Platonic Representation Hypothesis? Structure over Geometry</em>, You et al. (2026). <a href="https://arxiv.org/abs/2609.27252">arxiv.org</a><br>
+[10] <em>A high-performance speech neuroprosthesis</em>, F. R. Willett et al. (2023). <a href="https://www.nature.com/articles/s41586-023-06377-x">nature.com</a><br>
+[11] <em>BrainNet: A Multi-Person Brain-to-Brain Interface for Direct Collaboration Between Brains</em>, L. Jiang et al. (2019). <a href="https://www.nature.com/articles/s41598-019-41895-7">nature.com</a><br>
+[12] <em>Towards Guaranteed Safe AI</em>, D. Dalrymple et al. (2024). <a href="https://arxiv.org/abs/2405.06624">arxiv.org</a></p>
+</article>
+
+<nav class="series-box" aria-label="Continue The Unfolded Universe">
+  <p class="kicker">Continue · part 16 of 23</p>
+  <p class="next"><a href="/posts/what-is-the-floor-under-a-proven-sandbox/">What Is the Floor Under a Proven Sandbox?</a></p>
+  <p>A proven sandbox needs a proven kernel, a proven compiler and proven hardware. Each proof ends in assumptions about the layer below, and the last layer is the physical world.</p>
+</nav>
+
+<nav class="pager" aria-label="More">
+  
+  <p>Previous part: <a href="/posts/is-the-universe-a-finished-book/">Is the Universe a Finished Book?</a></p>
+  <p><a href="/series/the-unfolded-universe/">Contents of The Unfolded Universe</a></p>
+  
+</nav>
+
+</main>
+<footer class="bottom">
+  <p>Peter Sauer. No fonts downloaded, no scripts run, no cookies set. For machines: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">full text</a>, <a href="/feed.xml">feed</a>. <a href="/imprint/">Impressum</a>, <a href="/privacy/">privacy</a>.</p>
+</footer>
+</body>
+</html>
